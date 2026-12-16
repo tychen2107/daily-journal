@@ -99,8 +99,22 @@ function dkey(d){return d.getFullYear()+"-"+t(d.getMonth()+1)+"-"+t(d.getDate())
 function state(k){if(!local[k]||!Array.isArray(local[k].ink)||!Array.isArray(local[k].pieces))local[k]={ink:[],pieces:[],note:""};return local[k];}
 const setPressed=(b,on)=>b.setAttribute("aria-pressed",String(on));
 const make=(name,cls,text)=>{const n=document.createElement(name);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
-const fmtLunar=new Intl.DateTimeFormat("en-u-ca-chinese",{day:"numeric",month:"numeric",timeZone:"Asia/Taipei"});
-function lunar(d){const p=fmtLunar.formatToParts(d);const n=p.find(x=>x.type==="day")?.value;const m=p.find(x=>x.type==="month")?.value;return n==="1"?m+"/1":n||"";}
+const moonNames=['','正','二','三','四','五','六','七','八','九','十','十一','十二'];
+const moonNumerals=['零','一','二','三','四','五','六','七','八','九','十'];
+const fmtLunar=['en','zh-TW'].map(locale=>{try{const f=new Intl.DateTimeFormat(locale+'-u-ca-chinese-nu-latn',{day:'numeric',month:'numeric',timeZone:'Asia/Taipei'});return f.resolvedOptions().calendar==='chinese'&&typeof f.formatToParts==='function'?f:null;}catch{return null;}}).filter(Boolean);
+function lunarParts(d){
+ const civil=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12));
+ for(const fmt of fmtLunar){
+  const p=fmt.formatToParts(civil), rawMonth=p.find(x=>x.type==='month')?.value?.trim()||'', rawDay=p.find(x=>x.type==='day')?.value?.trim()||'';
+  const monthText=rawMonth.replace(/^(?:閏|闰|leap\s*)/i,'').replace(/\s*(?:bis|leap|月)$/i,'').trim();
+  const month=/^\d{1,2}$/.test(monthText)?Number(monthText):monthText==='一'?1:monthText==='冬'?11:monthText==='臘'||monthText==='腊'?12:moonNames.indexOf(monthText);
+  const day=/^\d{1,2}$/.test(rawDay)?Number(rawDay):0;
+  if(month>=1&&month<=12&&day>=1&&day<=30)return {month,day,leap:/閏|闰|bis|leap/i.test(rawMonth)};
+ }
+ return null;
+}
+function lunar(d){const v=lunarParts(d);return !v?'':v.day===1?(v.leap?'閏':'')+v.month+'/1':String(v.day).padStart(2,'0');}
+function lunarFull(d){const v=lunarParts(d);if(!v)return '';const n=v.day;const name=n<11?'初'+moonNumerals[n]:n<20?'十'+moonNumerals[n-10]:n===20?'二十':n<30?'廿'+moonNumerals[n-20]:'三十';return '農曆'+(v.leap?'閏':'')+moonNames[v.month]+'月'+name;}
 function pageKey(){return (view==="month"?"m:":"d:")+dkey(date).slice(0,view==="month"?7:10);}
 const cap=(n,a,b)=>Math.max(a,Math.min(b,n));
 function remember(){const stack=history.get(current)||[];const doc=state(current);stack.push(JSON.stringify({ink:doc.ink,pieces:doc.pieces}));if(stack.length>28)stack.shift();history.set(current,stack);$("undo").disabled=!stack.length;}
@@ -139,6 +153,8 @@ function showDate(){
  holidayLine.hidden=isMonth||!holiday.short;
  holidayLine.textContent=holiday.name;
  holidayLine.classList.toggle("is-makeup-workday",!holiday.off&&!!holiday.short);
+ const moonLine=$("dayLunar");
+ moonLine.textContent=isMonth?'':lunarFull(date);moonLine.hidden=!moonLine.textContent;
  $("year").textContent=date.getFullYear();$("weekdays").hidden=!isMonth;$("dategrid").hidden=!isMonth;$("daypaper").hidden=isMonth;page.dataset.view=view;
  setPressed($("month"),isMonth);setPressed($("day"),!isMonth&&!journalOnly);setPressed($("journalTab"),journalOnly);
  $("diaryFolio").hidden=journalOnly;$("diaryTools").hidden=journalOnly;
@@ -919,14 +935,17 @@ showDate();setMode("browse");
 {
  let pending=null,busy=false,cloudBases=null,cloudGuard=null,protectedPages=null;
  const message=text=>{$("backupStatus").textContent=text;};
+ let backupScopeChosen=false;
  function refreshPeriods(){
   const ctl=$("backupPeriod"),prior=ctl.value,{years,months}=DiaryBackup.periods(local);
   const opt=(value,label)=>{const item=make("option",null,label);item.value=value;return item;};
   const group=(label,keys,labels)=>{const g=make("optgroup");g.label=label;g.append(...keys.map(k=>opt(k,labels(k))));return g;};
   ctl.replaceChildren(opt("","整本手帳"),...(years.length?[group("依年份",years,k=>k+" 年")]:[]),...(months.length?[group("依月份",months,k=>k.replace("-"," 年 ")+" 月")]:[]));
-  if([...ctl.options].some(o=>o.value===prior))ctl.value=prior;
+  const requested=backupScopeChosen?prior:(months.includes(dkey(date).slice(0,7))?dkey(date).slice(0,7):months[0]||"");
+  if([...ctl.options].some(o=>o.value===requested))ctl.value=requested;
  }
- $("backupPanel").addEventListener("toggle",()=>{if($("backupPanel").open)refreshPeriods();});
+ $("backupPeriod").addEventListener("change",()=>{backupScopeChosen=true;});
+ $("backupPanel").addEventListener("toggle",()=>{if($("backupPanel").open){backupScopeChosen=false;refreshPeriods();}});
  window.addEventListener("today-backup-changed",()=>{if($("backupPanel").open)refreshPeriods();});
  const setBusy=v=>{busy=v;for(const id of ["backupExport","backupChoose","backupApply","backupCancel","backupSaveBefore","backupPeriod"])$(id).disabled=v;};
  function resetBackup(){

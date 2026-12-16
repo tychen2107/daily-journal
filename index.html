@@ -30,11 +30,11 @@
 <button type="submit">儲存 Google 設定</button></form></details>
 </details>
 <details id="backupPanel" class="google-calendar backup-panel" name="settings-options">
- <summary>備份與換機</summary>
- <p>備份包含貼紙、照片、小日記、打卡和待辦，不包含 Google 行程。初次搬家也可選擇舊版《今日亭好》的備份。</p>
- <div class="backup-scope"><label for="backupPeriod">收藏範圍</label><select id="backupPeriod"><option value="">整本手帳</option></select></div>
- <div class="bar backup-buttons"><button type="button" id="backupExport">下載手帳備份</button><button type="button" id="backupChoose">選擇備份檔</button></div>
- <p class="backup-scope-help">收藏多年的手帳，可以按年或按月分檔。每份都含該段日期的照片，之後可逐份匯回來。</p>
+ <summary>手動備份與換機</summary>
+ <p>可選單月、單年或整本。檔案會保留所選範圍的貼紙、手寫、照片、日記、打卡和待辦，不包含 Google 行程。</p>
+ <div class="backup-scope"><label for="backupPeriod">備份範圍</label><select id="backupPeriod" aria-describedby="backupScopeHelp"><option value="">整本手帳</option></select></div>
+ <div class="bar backup-buttons"><button type="button" id="backupExport">匯出含照片的備份</button><button type="button" id="backupChoose">匯入備份檔</button></div>
+ <p id="backupScopeHelp" class="backup-scope-help">匯出後可存到 Google Drive，不占 Firebase 空間。換機時可分批匯回，也能匯入舊版《今日亭好》的備份。</p>
  <input id="backupFile" type="file" accept=".json,application/json" hidden>
  <div id="backupPreview" hidden>
   <p id="backupCompare"></p><p id="backupConflicts" hidden></p>
@@ -61,6 +61,7 @@
 
 <section id="diaryFolio" class="folio" aria-label="日曆紙頁">
 <div class="folio-head"><div><span id="year"></span><h2 id="period"></h2></div><div class="nav"><button id="prev" aria-label="上一頁">‹</button><button id="next" aria-label="下一頁">›</button></div></div>
+<div id="dayLunar" class="day-lunar" hidden></div>
 <div id="dayHoliday" class="day-holiday" hidden></div>
 <div id="weekdays" class="week" aria-hidden="true"><b>日</b><b>一</b><b>二</b><b>三</b><b>四</b><b>五</b><b>六</b></div>
 <div id="page" class="page" data-view="month">

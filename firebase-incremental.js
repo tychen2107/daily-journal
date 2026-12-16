@@ -151,7 +151,7 @@ const DiaryCloud2=(()=>{
  }
  const CDN="https://www.gstatic.com/firebasejs/11.10.0/firebase-";
  const mod=async()=>Object.assign({},...await Promise.all([import(CDN+"app.js"),import(CDN+"auth.js"),import(CDN+"firestore.js")]));
- const explain=e=>({"auth/unauthorized-domain":"請先把本網站加進 Firebase Authentication 的授權網域。","auth/operation-not-allowed":"這個 Firebase 專案還沒啟用 Google 登入。","auth/popup-blocked":"請在 Chrome 或 Safari 直接打開網站，允許登入視窗。","auth/popup-closed-by-user":"已取消登入。","permission-denied":"Firebase 權限還沒開放，請確認規則與登入帳號。","resource-exhausted":"Firebase 用量目前已到上限；本機內容仍保留。","unavailable":"暫時連不上 Firebase；本機內容仍保留。"})[e?.code]||e?.message||"無法完成雲端操作。";
+ const explain=e=>({"auth/unauthorized-domain":"請先把本網站加進 Firebase Authentication 的授權網域。","auth/operation-not-allowed":"這個 Firebase 專案還沒啟用 Google 登入。","auth/popup-blocked":"請在 Chrome 或 Safari 直接打開網站，允許登入視窗。","auth/popup-closed-by-user":"已取消登入。","permission-denied":"Firebase 權限還沒開放，請確認規則與登入帳號。","resource-exhausted":"Firebase 用量已到上限，這次未能完成同步。手機上的內容仍保留，可從「手動備份與換機」匯出含照片的備份。","unavailable":"暫時連不上 Firebase；本機內容仍保留。"})[e?.code]||e?.message||"無法完成雲端操作。";
  function mount(target){
   if(!target||target.dataset.ready)return;target.dataset.ready="1";
   const e=(tag,s)=>{const n=document.createElement(tag);if(s)n.textContent=s;return n;}, b=s=>Object.assign(e("button",s),{type:"button"});
@@ -169,7 +169,7 @@ const DiaryCloud2=(()=>{
   results.append(monthBar,e("p","可一次預覽整個月，或自己勾選最多 45 頁。確認前不會改動本機。照片較多時可分批。"),grid,restore,next);
   const conflictBox=e("section"),conflictTitle=e("strong"),conflictList=e("ul");
   conflictBox.hidden=true;conflictBox.append(conflictTitle,e("p","原本的兩份都保留。請逐頁決定；清空整頁不會自動刪除雲端備份。"),conflictList);
-  status.setAttribute("role","status");box.append(e("summary","Firebase 雲端同步與備份"),e("p","開啟後，未修改的頁面會自動接收雲端變更；只上傳改過的頁面與新照片。同日期兩邊都改過會停下來讓你選。"),setup,bar,account,status,conflictBox,results);target.append(box);
+  status.setAttribute("role","status");box.append(e("summary","Firebase 雲端同步與備份"),e("p","登入並開啟雙向同步後，只傳有變更的手帳頁和新照片。同一天兩台都改過，會先讓你選。雲端滿了仍可在本機寫，並從「手動備份與換機」匯出。"),setup,bar,account,status,conflictBox,results);target.append(box);
   const msg=s=>status.textContent=s;
   const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f;}catch{return f;}};
   const save=(k,v)=>{try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));}catch{}};

@@ -285,3 +285,5 @@ footer a{color:#456b7a;text-underline-offset:.18em}
 .journal-cup[aria-pressed="true"]{background:#e3ecd8;border-color:#91a987}.journal-cup[aria-pressed="true"] svg{fill:#a9c3a0}
 .habit-edit{grid-template-columns:minmax(0,1fr) auto}.habit-edit-actions{display:flex;gap:.28rem;flex-wrap:wrap;justify-content:end}.habit-edit-actions button{white-space:nowrap}.habit-edit-actions button:last-child{color:#8b4f52}
 @media(max-width:360px){.habit-edit{grid-template-columns:minmax(0,1fr)}.habit-edit-actions{justify-content:start}}
+
+.day-lunar{padding:.1rem .7rem .4rem;font-size:.8rem;color:#587085}
