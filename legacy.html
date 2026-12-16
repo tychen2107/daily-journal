@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="今日亭好" />
+  <meta name="theme-color" content="#FAF7F2" />
+  <title>今日亭好，勻淡風輕</title>
+  <link rel="manifest" href="./legacy-manifest.json" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #FAF7F2;
+      --sage: #7E9A78;
+      --sage-dark: #637E5E;
+      --sage-light: #DCE6D8;
+      --sage-soft: #EEF3EC;
+      --cream-acrylic: #FFFDF8;
+      --oat-wash: #F2E8D5;
+      --text-main: #4F584D;
+      --text-sub: #828C7F;
+      --accent-gold: #C5A880;
+      --border-line: rgba(126, 154, 120, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Zen Maru Gothic', -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: env(safe-area-inset-top) 14px calc(32px + env(safe-area-inset-bottom)) 14px;
+      background-color: var(--bg-paper);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    /* 頂部標題區 */
+    .top-header {
+      text-align: center;
+      padding: 14px 6px 6px;
+    }
+
+    .title-clickable {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 2px 8px;
+      border-radius: 14px;
+    }
+
+    .title-clickable:active {
+      background: var(--sage-soft);
+    }
+
+    .main-title {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 0.04em;
+    }
+
+    .sub-caption {
+      margin-top: 2px;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    .status-pill-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--cream-acrylic);
+      border: 1.2px solid var(--border-line);
+      border-radius: 18px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      color: var(--sage-dark);
+      font-weight: 500;
+    }
+
+    .pill-action {
+      background: var(--cream-acrylic);
+      border: 1.2px solid var(--border-line);
+      border-radius: 16px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 分頁膠囊 (今日總覽 / 小日記) */
+    .segment-bar {
+      display: flex;
+      background: #F4EFE6;
+      border: 1.2px solid var(--border-line);
+      border-radius: 24px;
+      padding: 4px;
+      margin: 12px 0 14px;
+      gap: 4px;
+    }
+
+    .segment-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .segment-btn.active {
+      background: var(--sage);
+      color: #fff;
+    }
+
+    /* 框線區塊卡片 */
+    .framed-section {
+      border: 1.5px solid var(--border-line);
+      border-radius: 24px 20px 26px 22px;
+      background: var(--bg-paper);
+      padding: 16px 14px 14px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .section-heading-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(126, 154, 120, 0.25);
+    }
+
+    .section-heading-text {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      white-space: nowrap;
+    }
+
+    /* 壓克力奶油塗層底色 */
+    .acrylic-wash {
+      background: linear-gradient(180deg, rgba(244, 236, 219, 0.62) 0%, rgba(255, 253, 248, 0.85) 100%);
+      border-radius: 18px;
+      padding: 12px;
+    }
+
+    /* 首頁：日期摘要列 */
+    .summary-date-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1.4px solid var(--border-line);
+      border-radius: 20px;
+      background: var(--cream-acrylic);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      gap: 8px;
+    }
+
+    .summary-date-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .summary-date-sub {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .write-pill-btn {
+      background: var(--sage);
+      color: #fff;
+      border: none;
+      border-radius: 18px;
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* 每日喝水紀錄 */
+    .water-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .water-info-main {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .water-info-sub {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .outline-sm-btn {
+      background: var(--cream-acrylic);
+      border: 1.2px solid var(--border-line);
+      border-radius: 14px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .bottles-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+      gap: 8px;
+    }
+
+    .bottle-card {
+      background: var(--cream-acrylic);
+      border: 1.3px solid var(--border-line);
+      border-radius: 14px;
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .bottle-card.filled {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+    }
+
+    .bottle-ml-text {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-top: 3px;
+    }
+
+    .bottle-card.filled .bottle-ml-text {
+      color: var(--sage-dark);
+    }
+
+    /* 每日習慣小打卡 */
+    .habit-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+    }
+
+    .habit-card-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--cream-acrylic);
+      border: 1.3px solid var(--border-line);
+      border-radius: 16px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .habit-card-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .habit-title-txt {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .habit-hint-txt {
+      font-size: 0.74rem;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .circle-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.6px solid rgba(126, 154, 120, 0.55);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .habit-card-item.done .circle-check {
+      background: var(--sage);
+      border-color: var(--sage);
+    }
+
+    /* 待辦清單 */
+    .todo-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .todo-quick-pills {
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .quick-pill {
+      border: 1.2px solid var(--border-line);
+      background: var(--cream-acrylic);
+      color: var(--text-sub);
+      border-radius: 14px;
+      padding: 3px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quick-pill.active {
+      background: var(--sage);
+      color: #fff;
+      border-color: var(--sage);
+    }
+
+    .date-picker-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--cream-acrylic);
+      border: 1.2px solid var(--border-line);
+      border-radius: 14px;
+      padding: 2px 8px;
+      font-size: 0.76rem;
+      color: var(--sage-dark);
+      font-weight: 700;
+    }
+
+    .date-picker-wrap input[type="date"] {
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 0;
+      width: auto;
+      outline: none;
+    }
+
+    .todo-target-banner {
+      font-size: 0.78rem;
+      color: var(--sage-dark);
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .todo-item-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--cream-acrylic);
+      border: 1.2px solid var(--border-line);
+      border-radius: 14px;
+      padding: 9px 12px;
+      margin-bottom: 7px;
+    }
+
+    .todo-item-box.completed .todo-label {
+      text-decoration: line-through;
+      color: var(--text-sub);
+    }
+
+    .todo-label {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .todo-input-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    input[type="text"], input[type="number"], textarea {
+      border: 1.4px solid var(--border-line);
+      background: var(--cream-acrylic);
+      border-radius: 16px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      width: 100%;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--sage);
+    }
+
+    .add-circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--sage);
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .del-x-btn {
+      background: none;
+      border: none;
+      color: #A89F91;
+      font-size: 0.95rem;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    /* 小日記頁面 */
+    .two-col-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .date-box-card {
+      border: 1.5px solid var(--border-line);
+      border-radius: 22px;
+      background: var(--cream-acrylic);
+      padding: 12px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .date-big-num {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.15;
+      margin: 2px 0;
+    }
+
+    .weather-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    .weather-opt {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 2px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 0.72rem;
+      color: var(--text-sub);
+    }
+
+    .weather-opt.active {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage-dark);
+      font-weight: 700;
+    }
+
+    .mood-row-5 {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mood-opt {
+      flex: 1;
+      min-width: 54px;
+      text-align: center;
+      padding: 6px 4px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+
+    .mood-opt.active {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage-dark);
+      font-weight: 700;
+    }
+
+    .acrylic-pad-area {
+      background: linear-gradient(180deg, rgba(244, 236, 219, 0.72) 0%, rgba(255, 253, 248, 0.9) 100%);
+      border-radius: 18px;
+      padding: 10px;
+    }
+
+    textarea.diary-textarea {
+      background: transparent;
+      border: none;
+      min-height: 125px;
+      resize: vertical;
+      line-height: 1.65;
+      padding: 4px;
+    }
+
+    .char-count-right {
+      text-align: right;
+      font-size: 0.74rem;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    /* Modal 彈窗 */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(79, 88, 77, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-paper);
+      border: 2px solid var(--sage);
+      border-radius: 24px;
+      padding: 18px;
+      width: 100%;
+      max-width: 390px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      margin-bottom: 12px;
+    }
+
+    .modal-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin: 10px 0 4px;
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .save-btn {
+      background: var(--sage);
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 8px 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .footprint-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .fp-day-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 14px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .fp-day-btn.active-day {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+    }
+
+    .fp-wk {
+      font-size: 0.72rem;
+      color: var(--text-sub);
+    }
+
+    .fp-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.4px solid var(--border-line);
+      background: var(--cream-acrylic);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .fp-circle.has-mark {
+      background: var(--sage);
+      color: #fff;
+      border-color: var(--sage);
+    }
+
+    .date-step-btn {
+      background: var(--sage-soft);
+      border: 1px solid var(--border-line);
+      color: var(--sage-dark);
+      border-radius: 12px;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cal-mode-switch {
+      display: inline-flex;
+      background: var(--sage-soft);
+      border: 1px solid var(--border-line);
+      border-radius: 14px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .cal-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+
+    .cal-mode-btn.active {
+      background: var(--sage);
+      color: #fff;
+    }
+
+    .cal-month-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 0 6px;
+      padding: 0 4px;
+    }
+
+    .cal-month-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .cal-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+
+    .cal-cell {
+      aspect-ratio: 1 / 1;
+      max-height: 40px;
+      margin: 0 auto;
+      width: 100%;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-main);
+      border: 1px solid transparent;
+      position: relative;
+    }
+
+    .cal-cell.empty {
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .cal-cell.selected-cal {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+    }
+
+    .cal-cell.marked-cal {
+      background: rgba(126, 154, 120, 0.22);
+      color: var(--sage-dark);
+    }
+
+    .cal-dot-mark {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--sage);
+      margin-top: 1px;
+    }
+
+    .archive-stats-box {
+      background: var(--acrylic-wash);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+
+    .cal-year-month-selects {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cal-select {
+      border: 1.2px solid var(--border-line);
+      background: var(--cream-acrylic);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 4px 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .cal-select:focus {
+      border-color: var(--sage);
+    }
+
+    .habit-overview-box {
+      background: var(--acrylic-wash);
+      border-radius: 18px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .habit-overview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    .habit-matrix-wrap {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .habit-matrix-grid {
+      min-width: 280px;
+    }
+
+    .habit-matrix-days-head {
+      display: grid;
+      grid-template-columns: 96px repeat(7, 1fr);
+      gap: 4px;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.72rem;
+      color: var(--text-sub);
+      text-align: center;
+    }
+
+    .habit-matrix-row {
+      display: grid;
+      grid-template-columns: 96px repeat(7, 1fr);
+      gap: 4px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .habit-matrix-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .habit-matrix-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-right: 4px;
+    }
+
+    .habit-day-dot-btn {
+      width: 26px;
+      height: 26px;
+      margin: 0 auto;
+      border-radius: 50%;
+      border: 1.3px solid var(--border-line);
+      background: var(--cream-acrylic);
+      color: var(--text-sub);
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .habit-day-dot-btn.done-dot {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+    }
+
+    .habit-month-summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .habit-summary-card {
+      background: var(--cream-acrylic);
+      border: 1.2px solid var(--border-line);
+      border-radius: 14px;
+      padding: 9px 11px;
+    }
+
+    .habit-summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .habit-progress-bar {
+      height: 7px;
+      border-radius: 99px;
+      background: var(--sage-soft);
+      overflow: hidden;
+    }
+
+    .habit-progress-fill {
+      height: 100%;
+      background: var(--sage);
+      border-radius: 99px;
+      transition: width 0.2s ease;
+    }
+
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--sage);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 99;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+<div role="note" style="padding:10px 14px;text-align:center;font-size:15px">正在使用舊版《今日亭好》。原有紀錄保留在這裡。<a href="./">開啟新版貼貼日曆</a></div>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="title-clickable" id="editTitleBtn" title="點選編輯標題">
+        <h1 class="main-title" id="displayAppTitle">今日亭好，勻淡風輕</h1>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#828C7F" stroke-width="2" stroke-linecap="round">
+          <path d="M12 20h9"/>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+        </svg>
+      </div>
+      <div class="sub-caption">每天都值得被溫柔記住</div>
+
+      <div class="status-pill-row">
+        <div class="status-pill">
+          <span>✦</span>
+          <span id="checkinStatusText">今日簽到中</span>
+        </div>
+        <button class="pill-action" id="openBackupBtn">備份 / 還原</button>
+      </div>
+    </header>
+
+    <div class="segment-bar">
+      <button class="segment-btn active" data-page="home">✦ 今日總覽</button>
+      <button class="segment-btn" data-page="diary">✎ 小日記</button>
+    </div>
+
+    <main id="pageHome">
+      <section class="summary-date-card">
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <button class="date-step-btn" id="prevDayStepBtn" title="前一天">‹</button>
+            <span class="summary-date-title" id="homeDateTitle">11月21日 星期六</span>
+            <button class="date-step-btn" id="nextDayStepBtn" title="後一天">›</button>
+            <button class="outline-sm-btn hidden" id="backTodayBtn">回今天</button>
+          </div>
+          <div class="summary-date-sub" id="homeDiaryPreview">今天的小日記還沒寫喔，留幾句話...</div>
+        </div>
+        <button class="write-pill-btn" id="jumpToDiaryBtn">✎ 寫小日記</button>
+      </section>
+
+      <section class="framed-section">
+        <div class="section-heading-row">
+          <div class="section-heading-line"></div>
+          <span class="section-heading-text">小足跡</span>
+          <div class="section-heading-line"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:0.78rem;color:var(--text-sub);padding:0 2px;">
+          <div class="cal-mode-switch">
+            <button class="cal-mode-btn active" id="modeWeekBtn">近 7 日</button>
+            <button class="cal-mode-btn" id="modeMonthBtn">月曆檢視</button>
+          </div>
+          <span id="footprintSummaryCount" style="color:var(--sage-dark);font-weight:700;"></span>
+        </div>
+
+        <div id="weekFootprintPanel">
+          <div class="footprint-strip" id="footprintStrip"></div>
+        </div>
+
+        <div id="monthFootprintPanel" class="hidden">
+          <div class="cal-month-bar">
+            <button class="date-step-btn" id="prevMonthCalBtn" title="上一個月">‹ 上月</button>
+            <div class="cal-year-month-selects">
+              <select class="cal-select" id="calYearSelect" aria-label="選擇年份"></select>
+              <select class="cal-select" id="calMonthSelect" aria-label="選擇月份"></select>
+            </div>
+            <button class="date-step-btn" id="nextMonthCalBtn" title="下一個月">下月 ›</button>
+          </div>
+          <div class="cal-weekdays">
+            <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+          </div>
+          <div class="cal-days-grid" id="calDaysGrid"></div>
+        </div>
+      </section>
+
+      <section class="framed-section">
+        <div class="section-heading-row">
+          <div class="section-heading-line"></div>
+          <span class="section-heading-text">每日喝水紀錄</span>
+          <div class="section-heading-line"></div>
+        </div>
+        <div class="acrylic-wash">
+          <div class="water-top">
+            <div>
+              <div class="water-info-main" id="waterSummaryMain">喝水量：0 / 2000 ml · 0%</div>
+              <div class="water-info-sub" id="waterSummarySub">目前水壺：500 ml（共 4 壺）</div>
+            </div>
+            <button class="outline-sm-btn" id="openWaterBtn">水壺設定</button>
+          </div>
+          <div class="bottles-row" id="bottlesContainer"></div>
+        </div>
+      </section>
+
+      <section class="framed-section">
+        <div class="section-heading-row">
+          <div class="section-heading-line"></div>
+          <span class="section-heading-text">每日習慣小打卡</span>
+          <div class="section-heading-line"></div>
+        </div>
+        <div class="habit-meta-row">
+          <span id="habitCountText">完成 0 / 3</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button class="outline-sm-btn" id="toggleHabitOverviewBtn">足跡總覽</button>
+            <button class="outline-sm-btn" id="openHabitBtn">編輯習慣</button>
+          </div>
+        </div>
+        <div class="acrylic-wash">
+          <div id="homeHabitContainer"></div>
+        </div>
+
+        <div class="habit-overview-box hidden" id="habitOverviewPanel">
+          <div class="habit-overview-header">
+            <div class="cal-mode-switch">
+              <button class="cal-mode-btn active" id="habitViewWeekBtn">近 7 日足跡</button>
+              <button class="cal-mode-btn" id="habitViewMonthBtn">本月達成率</button>
+            </div>
+            <span id="habitOverviewCaption" style="font-weight:700;color:var(--sage-dark);"></span>
+          </div>
+          <div id="habitOverviewContent"></div>
+        </div>
+      </section>
+
+      <section class="framed-section">
+        <div class="section-heading-row">
+          <div class="section-heading-line"></div>
+          <span class="section-heading-text">待辦清單</span>
+          <div class="section-heading-line"></div>
+        </div>
+
+        <div class="todo-toolbar">
+          <div class="todo-quick-pills">
+            <button class="quick-pill active" id="pillToday">今天</button>
+            <button class="quick-pill" id="pillTomorrow">明天</button>
+          </div>
+          <div class="date-picker-wrap">
+            <span>選日期</span>
+            <input type="date" id="todoDatePicker" />
+          </div>
+        </div>
+
+        <div class="todo-target-banner">
+          <span id="todoTargetLabel">正在檢視：11月21日 (週六)</span>
+          <span id="todoRemainCount"></span>
+        </div>
+
+        <div class="acrylic-wash">
+          <div id="homeTodoListBox"></div>
+          <div class="todo-input-row">
+            <input type="text" id="homeTodoInput" placeholder="新增待辦小任務..." />
+            <button class="add-circle-btn" id="homeTodoAddBtn" title="新增">+</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <main id="pageDiary" class="hidden">
+      <div class="two-col-row">
+        <div class="date-box-card">
+          <div style="font-size:0.78rem;color:var(--text-sub);">日期</div>
+          <div style="font-size:0.78rem;color:var(--text-sub);margin-top:4px;" id="diaryYearMonth">2026年 11月</div>
+          <div class="date-big-num" id="diaryDayNum">21</div>
+          <div style="font-size:0.82rem;font-weight:700;color:var(--text-main);" id="diaryWeekday">星期六</div>
+        </div>
+
+        <div class="date-box-card" style="padding:10px 8px;">
+          <div style="font-size:0.84rem;font-weight:700;color:var(--sage-dark);margin-bottom:6px;">天氣</div>
+          <div class="weather-grid-4" id="diaryWeatherGrid"></div>
+          <input type="text" id="diaryWeatherNote" placeholder="輸入氣溫或天氣小記..." style="font-size:0.76rem;padding:6px 8px;border-radius:12px;" />
+        </div>
+      </div>
+
+      <section class="framed-section">
+        <div class="section-heading-row">
+          <div class="section-heading-line"></div>
+          <span class="section-heading-text">心情</span>
+          <div class="section-heading-line"></div>
+        </div>
+        <div class="mood-row-5" id="diaryMoodRow"></div>
+        <div class="acrylic-pad-area">
+          <input type="text" id="diaryMoodNote" placeholder="寫下一句今天的心情註解..." style="background:transparent;border:none;padding:4px;" />
+        </div>
+      </section>
+
+      <section class="framed-section">
+        <div class="section-heading-row">
+          <div class="section-heading-line"></div>
+          <span class="section-heading-text">今日小事</span>
+          <div class="section-heading-line"></div>
+        </div>
+        <div class="acrylic-pad-area">
+          <textarea class="diary-textarea" id="diaryStoryInput" placeholder="記錄今天發生的小美好、吃到喜歡的食物，或是想感謝的事..."></textarea>
+          <div class="char-count-right" id="diaryCharCount">0 字</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 編輯標題 Modal -->
+  <div class="modal-bg" id="titleModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>編輯專屬標題</span>
+        <button class="del-x-btn" onclick="closeModal('titleModal')">✕</button>
+      </div>
+      <label class="modal-label">自訂標題文字</label>
+      <input type="text" id="titleInput" maxlength="24" />
+      <label class="modal-label">快速套用</label>
+      <div class="preset-chips">
+        <button class="outline-sm-btn" onclick="setTitleVal('今日亭好，勻淡風輕')">今日亭好，勻淡風輕</button>
+        <button class="outline-sm-btn" onclick="setTitleVal('每日打卡小日記')">每日打卡小日記</button>
+      </div>
+      <div style="margin-top:14px;text-align:right;">
+        <button class="save-btn" id="saveTitleBtn">儲存標題</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 水壺設定 Modal -->
+  <div class="modal-bg" id="waterModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>水壺與飲水目標設定</span>
+        <button class="del-x-btn" onclick="closeModal('waterModal')">✕</button>
+      </div>
+      <label class="modal-label">水壺容量 (ml)</label>
+      <div class="preset-chips">
+        <button class="outline-sm-btn" onclick="setBottleVal(250)">250</button>
+        <button class="outline-sm-btn" onclick="setBottleVal(350)">350</button>
+        <button class="outline-sm-btn" onclick="setBottleVal(500)">500</button>
+        <button class="outline-sm-btn" onclick="setBottleVal(750)">750</button>
+      </div>
+      <input type="number" id="bottleInput" min="50" max="3000" step="50" />
+      <label class="modal-label">每日喝水目標 (ml)</label>
+      <input type="number" id="goalInput" min="200" max="6000" step="100" />
+      <div style="margin-top:14px;text-align:right;">
+        <button class="save-btn" id="saveWaterBtn">儲存設定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 習慣編輯 Modal -->
+  <div class="modal-bg" id="habitModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>編輯日常習慣（不限數量）</span>
+        <button class="del-x-btn" onclick="closeModal('habitModal')">✕</button>
+      </div>
+      <div class="todo-input-row" style="margin-top:0;margin-bottom:10px;">
+        <input type="text" id="newHabitNameInput" placeholder="新增習慣名稱..." />
+        <button class="add-circle-btn" id="addHabitConfirmBtn">+</button>
+      </div>
+      <div id="habitEditRows" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- 備份與還原 Modal -->
+  <div class="modal-bg" id="backupModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>備份與還原</span>
+        <button class="del-x-btn" onclick="closeModal('backupModal')">✕</button>
+      </div>
+      <div class="archive-stats-box" id="archiveStatsBox">
+        <span>已保存跨日紀錄</span>
+        <strong id="archiveCountText" style="color:var(--sage-dark);">0 天</strong>
+      </div>
+      <p style="font-size:0.82rem;color:var(--text-sub);line-height:1.55;margin-top:0;">
+        所有月份與年份的打卡、喝水、日記與待辦都會完整保存在此裝置瀏覽器中，<strong>不會因為換月或換日而自動清空</strong>。建議定期下載 .json 備份檔雙重保存，更換裝置或瀏覽器時也能一鍵還原！
+      </p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="save-btn" id="exportJsonBtn" style="width:100%;">下載備份檔 (.json)</button>
+        <label class="outline-sm-btn" style="text-align:center;padding:9px;cursor:pointer;">
+          匯入備份檔還原
+          <input type="file" id="importJsonFile" accept=".json" style="display:none;" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    const STORAGE_KEY = 'tingyun_journal_v4_data';
+
+    function toDateStr(dt) {
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseDateStr(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function shiftDateStr(str, diffDays) {
+      const dt = parseDateStr(str);
+      dt.setDate(dt.getDate() + diffDays);
+      return toDateStr(dt);
+    }
+
+    const defaultData = {
+      settings: {
+        appTitle: '今日亭好，勻淡風輕',
+        bottleMl: 500,
+        goalMl: 2000,
+        habits: [
+          { id: 'hb_1', name: '早起喝一杯溫水', hint: '', autoDiary: false },
+          { id: 'hb_2', name: '寫一篇小日記', hint: '填寫小日記時會自動打勾', autoDiary: true },
+          { id: 'hb_3', name: '伸展放鬆 10 分鐘', hint: '', autoDiary: false }
+        ]
+      },
+      days: {}
+    };
+
+    let appData = loadAppData();
+    const todayStr = toDateStr(new Date());
+    let selectedDate = todayStr;
+    let activeTodoDate = todayStr;
+
+    function loadAppData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          return {
+            settings: { ...defaultData.settings, ...(obj.settings || {}) },
+            days: obj.days || {}
+          };
+        }
+        const legacyRaw = localStorage.getItem('tingyun_daily_journal_v1');
+        if (legacyRaw) {
+          const leg = JSON.parse(legacyRaw);
+          const convertedDays = {};
+          Object.keys(leg.days || {}).forEach(k => {
+            const ld = leg.days[k];
+            convertedDays[k] = {
+              filledBottles: ld.cupsFilled || 0,
+              doneHabits: ld.completedHabits || [],
+              todos: ld.todos || [],
+              weather: '晴天',
+              weatherNote: ld.temp || '',
+              mood: '☺ 開心',
+              moodNote: ld.moodNote || '',
+              story: ld.diaryNote || ''
+            };
+          });
+          const merged = {
+            settings: {
+              appTitle: (leg.settings && leg.settings.appTitle) || defaultData.settings.appTitle,
+              bottleMl: (leg.settings && leg.settings.bottleMl) || defaultData.settings.bottleMl,
+              goalMl: (leg.settings && leg.settings.waterGoalMl) || defaultData.settings.goalMl,
+              habits: (leg.settings && leg.settings.habits) || defaultData.settings.habits
+            },
+            days: convertedDays
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+          return merged;
+        }
+        return JSON.parse(JSON.stringify(defaultData));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultData));
+      }
+    }
+
+    function persistAppData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    }
+
+    function ensureDay(dStr) {
+      if (!appData.days[dStr]) {
+        appData.days[dStr] = {
+          filledBottles: 0,
+          doneHabits: [],
+          todos: [],
+          weather: '晴天',
+          weatherNote: '',
+          mood: '開心',
+          moodNote: '',
+          story: ''
+        };
+      }
+      return appData.days[dStr];
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
+      setTimeout(() => box.classList.remove('show'), 1900);
+    }
+
+    const WEEK_CN = ['日', '一', '二', '三', '四', '五', '六'];
+    const WEATHER_ITEMS = [
+      { key: '晴天', icon: '☀' },
+      { key: '多雲', icon: '☁' },
+      { key: '雨天', icon: '☔' },
+      { key: '微風', icon: '≋' }
+    ];
+    const MOOD_ITEMS = ['☺ 開心', '☺ 平靜', '♡ 確幸', '☺ 放空', '☺ 疲憊'];
+
+    function hasDayFootprint(d) {
+      if (!d) return false;
+      return (
+        (d.filledBottles && d.filledBottles > 0) ||
+        (d.doneHabits && d.doneHabits.length > 0) ||
+        (d.story && d.story.trim().length > 0) ||
+        (d.moodNote && d.moodNote.trim().length > 0)
+      );
+    }
+
+    let footprintMode = 'week';
+    let calViewYear = parseDateStr(selectedDate).getFullYear();
+    let calViewMonth = parseDateStr(selectedDate).getMonth();
+
+    function updateArchiveStats() {
+      const daysObj = appData.days || {};
+      const keysWithData = Object.keys(daysObj).filter(k => {
+        const d = daysObj[k];
+        return hasDayFootprint(d) || (d && Array.isArray(d.todos) && d.todos.length > 0);
+      });
+      const el = document.getElementById('archiveCountText');
+      if (el) el.textContent = `累計 ${keysWithData.length} 天`;
+    }
+
+    function populateYearMonthSelects() {
+      const yearSel = document.getElementById('calYearSelect');
+      const monthSel = document.getElementById('calMonthSelect');
+      if (!yearSel || !monthSel) return;
+
+      const dataYears = Object.keys(appData.days || {})
+        .map(k => parseInt(k.split('-')[0], 10))
+        .filter(y => !Number.isNaN(y));
+      const baseYear = parseDateStr(todayStr).getFullYear();
+      const minYear = Math.min(baseYear - 3, calViewYear - 1, ...(dataYears.length ? dataYears : [baseYear]));
+      const maxYear = Math.max(baseYear + 2, calViewYear + 1, ...(dataYears.length ? dataYears : [baseYear]));
+
+      yearSel.innerHTML = '';
+      for (let y = minYear; y <= maxYear; y++) {
+        const opt = document.createElement('option');
+        opt.value = String(y);
+        opt.textContent = `${y}年`;
+        if (y === calViewYear) opt.selected = true;
+        yearSel.appendChild(opt);
+      }
+
+      monthSel.innerHTML = '';
+      for (let m = 0; m < 12; m++) {
+        const opt = document.createElement('option');
+        opt.value = String(m);
+        opt.textContent = `${m + 1}月`;
+        if (m === calViewMonth) opt.selected = true;
+        monthSel.appendChild(opt);
+      }
+    }
+
+    function renderMonthCalendar() {
+      populateYearMonthSelects();
+      const gridEl = document.getElementById('calDaysGrid');
+      gridEl.innerHTML = '';
+
+      const firstDayObj = new Date(calViewYear, calViewMonth, 1);
+      const startWeekday = firstDayObj.getDay();
+      const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+
+      let monthMarkedCount = 0;
+
+      for (let e = 0; e < startWeekday; e++) {
+        const emptyCell = document.createElement('div');
+        emptyCell.className = 'cal-cell empty';
+        gridEl.appendChild(emptyCell);
+      }
+
+      for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
+        const mm = String(calViewMonth + 1).padStart(2, '0');
+        const dd = String(dayNum).padStart(2, '0');
+        const dateKey = `${calViewYear}-${mm}-${dd}`;
+        const marked = hasDayFootprint(appData.days[dateKey]);
+        if (marked) monthMarkedCount++;
+
+        const cell = document.createElement('div');
+        cell.className = 'cal-cell' +
+          (dateKey === selectedDate ? ' selected-cal' : '') +
+          (marked ? ' marked-cal' : '');
+        cell.innerHTML = `
+          <span>${dayNum}</span>
+          ${marked ? '<span class="cal-dot-mark"></span>' : ''}
+        `;
+        cell.onclick = () => {
+          selectedDate = dateKey;
+          activeTodoDate = dateKey;
+          renderAll();
+        };
+        gridEl.appendChild(cell);
+      }
+
+      document.getElementById('footprintSummaryCount').textContent =
+        `${calViewMonth + 1}月有足跡 ${monthMarkedCount} 天`;
+    }
+
+    function refreshFootprintView() {
+      const isMonth = footprintMode === 'month';
+      document.getElementById('modeWeekBtn').classList.toggle('active', !isMonth);
+      document.getElementById('modeMonthBtn').classList.toggle('active', isMonth);
+      document.getElementById('weekFootprintPanel').classList.toggle('hidden', isMonth);
+      document.getElementById('monthFootprintPanel').classList.toggle('hidden', !isMonth);
+
+      if (isMonth) {
+        renderMonthCalendar();
+      } else {
+        renderFootprintStrip();
+      }
+      updateArchiveStats();
+    }
+
+    document.getElementById('modeWeekBtn').onclick = () => {
+      footprintMode = 'week';
+      refreshFootprintView();
+    };
+    document.getElementById('modeMonthBtn').onclick = () => {
+      footprintMode = 'month';
+      const dt = parseDateStr(selectedDate);
+      calViewYear = dt.getFullYear();
+      calViewMonth = dt.getMonth();
+      refreshFootprintView();
+    };
+    document.getElementById('prevMonthCalBtn').onclick = () => {
+      calViewMonth--;
+      if (calViewMonth < 0) {
+        calViewMonth = 11;
+        calViewYear--;
+      }
+      renderMonthCalendar();
+    };
+    document.getElementById('nextMonthCalBtn').onclick = () => {
+      calViewMonth++;
+      if (calViewMonth > 11) {
+        calViewMonth = 0;
+        calViewYear++;
+      }
+      renderMonthCalendar();
+    };
+
+
+    document.getElementById('calYearSelect').addEventListener('change', e => {
+      const y = parseInt(e.target.value, 10);
+      if (!Number.isNaN(y)) {
+        calViewYear = y;
+        renderMonthCalendar();
+      }
+    });
+
+    document.getElementById('calMonthSelect').addEventListener('change', e => {
+      const m = parseInt(e.target.value, 10);
+      if (!Number.isNaN(m)) {
+        calViewMonth = m;
+        renderMonthCalendar();
+      }
+    });
+
+    let habitOverviewOpen = false;
+    let habitOverviewMode = 'week'; // 'week' | 'month'
+
+    function isHabitDoneOnDay(hb, dayObj) {
+      if (!dayObj) return false;
+      const hasStory = Boolean((dayObj.story || '').trim() || (dayObj.moodNote || '').trim());
+      const doneList = Array.isArray(dayObj.doneHabits) ? dayObj.doneHabits : [];
+      return hb.autoDiary ? (hasStory || doneList.includes(hb.id)) : doneList.includes(hb.id);
+    }
+
+    function renderHabitOverview() {
+      const panel = document.getElementById('habitOverviewPanel');
+      const toggleBtn = document.getElementById('toggleHabitOverviewBtn');
+      if (!panel || !toggleBtn) return;
+
+      panel.classList.toggle('hidden', !habitOverviewOpen);
+      toggleBtn.classList.toggle('active', habitOverviewOpen);
+      if (!habitOverviewOpen) return;
+
+      document.getElementById('habitViewWeekBtn').classList.toggle('active', habitOverviewMode === 'week');
+      document.getElementById('habitViewMonthBtn').classList.toggle('active', habitOverviewMode === 'month');
+
+      const habits = appData.settings.habits || [];
+      const contentEl = document.getElementById('habitOverviewContent');
+      const captionEl = document.getElementById('habitOverviewCaption');
+      contentEl.innerHTML = '';
+
+      if (habits.length === 0) {
+        captionEl.textContent = '';
+        contentEl.innerHTML = `<div style="font-size:0.78rem;color:var(--text-sub);text-align:center;padding:6px;">還沒有習慣可以統計喔</div>`;
+        return;
+      }
+
+      if (habitOverviewMode === 'week') {
+        const last7Keys = [];
+        for (let i = 6; i >= 0; i--) {
+          last7Keys.push(shiftDateStr(todayStr, -i));
+        }
+        captionEl.textContent = '點圓點可切換該日打卡';
+
+        let headHtml = `<div class="habit-matrix-days-head"><span>習慣</span>`;
+        last7Keys.forEach(k => {
+          const dt = parseDateStr(k);
+          headHtml += `<span>${WEEK_CN[dt.getDay()]}<br>${dt.getDate()}</span>`;
+        });
+        headHtml += `</div>`;
+
+        let rowsHtml = '';
+        habits.forEach(hb => {
+          rowsHtml += `<div class="habit-matrix-row"><div class="habit-matrix-name" title="${hb.name}">${hb.name}</div>`;
+          last7Keys.forEach(k => {
+            const dObj = appData.days[k];
+            const done = isHabitDoneOnDay(hb, dObj);
+            rowsHtml += `
+              <button type="button" class="habit-day-dot-btn ${done ? 'done-dot' : ''}" data-hkey="${k}" data-hid="${hb.id}" title="${k} ${hb.name}">
+                ${done ? '✓' : '·'}
+              </button>
+            `;
+          });
+          rowsHtml += `</div>`;
+        });
+
+        contentEl.innerHTML = `<div class="habit-matrix-wrap"><div class="habit-matrix-grid">${headHtml}${rowsHtml}</div></div>`;
+
+        contentEl.querySelectorAll('.habit-day-dot-btn').forEach(btn => {
+          btn.onclick = () => {
+            const k = btn.dataset.hkey;
+            const hid = btn.dataset.hid;
+            const targetDay = ensureDay(k);
+            if (!Array.isArray(targetDay.doneHabits)) targetDay.doneHabits = [];
+            const idx = targetDay.doneHabits.indexOf(hid);
+            if (idx >= 0) targetDay.doneHabits.splice(idx, 1);
+            else targetDay.doneHabits.push(hid);
+            persistAppData();
+            renderHabitsUI(ensureDay(selectedDate));
+            refreshFootprintView();
+            renderHabitOverview();
+          };
+        });
+      } else {
+        const curDt = parseDateStr(selectedDate);
+        const y = curDt.getFullYear();
+        const m = curDt.getMonth();
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        captionEl.textContent = `${y}年 ${m + 1}月（共 ${daysInMonth} 天）`;
+
+        const listDiv = document.createElement('div');
+        listDiv.className = 'habit-month-summary-list';
+
+        habits.forEach(hb => {
+          let doneDays = 0;
+          for (let dNum = 1; dNum <= daysInMonth; dNum++) {
+            const key = `${y}-${String(m + 1).padStart(2, '0')}-${String(dNum).padStart(2, '0')}`;
+            if (isHabitDoneOnDay(hb, appData.days[key])) doneDays++;
+          }
+          const pct = Math.round((doneDays / daysInMonth) * 100);
+
+          const card = document.createElement('div');
+          card.className = 'habit-summary-card';
+          card.innerHTML = `
+            <div class="habit-summary-top">
+              <span>${hb.name}</span>
+              <span style="color:var(--sage-dark);">${doneDays} / ${daysInMonth} 天（${pct}%）</span>
+            </div>
+            <div class="habit-progress-bar">
+              <div class="habit-progress-fill" style="width:${pct}%;"></div>
+            </div>
+          `;
+          listDiv.appendChild(card);
+        });
+
+        contentEl.appendChild(listDiv);
+      }
+    }
+
+    document.getElementById('toggleHabitOverviewBtn').onclick = () => {
+      habitOverviewOpen = !habitOverviewOpen;
+      renderHabitOverview();
+    };
+    document.getElementById('habitViewWeekBtn').onclick = () => {
+      habitOverviewMode = 'week';
+      renderHabitOverview();
+    };
+    document.getElementById('habitViewMonthBtn').onclick = () => {
+      habitOverviewMode = 'month';
+      renderHabitOverview();
+    };
+
+    function renderFootprintStrip() {
+      const strip = document.getElementById('footprintStrip');
+      strip.innerHTML = '';
+      let activeDays = 0;
+      for (let i = 6; i >= 0; i--) {
+        const k = shiftDateStr(todayStr, -i);
+        const dt = parseDateStr(k);
+        const marked = hasDayFootprint(appData.days[k]);
+        if (marked) activeDays++;
+
+        const btn = document.createElement('div');
+        btn.className = 'fp-day-btn' + (k === selectedDate ? ' active-day' : '');
+        btn.innerHTML = `
+          <span class="fp-wk">${WEEK_CN[dt.getDay()]}</span>
+          <div class="fp-circle ${marked ? 'has-mark' : ''}">${dt.getDate()}</div>
+        `;
+        btn.onclick = () => {
+          selectedDate = k;
+          activeTodoDate = k;
+          renderAll();
+        };
+        strip.appendChild(btn);
+      }
+      if (footprintMode === 'week') {
+        document.getElementById('footprintSummaryCount').textContent = `近7日有足跡 ${activeDays} 天`;
+      }
+    }
+
+    function renderAll() {
+      if (!appData || !appData.settings) {
+        appData = JSON.parse(JSON.stringify(defaultData));
+      }
+      if (!Array.isArray(appData.settings.habits) || appData.settings.habits.length === 0) {
+        appData.settings.habits = JSON.parse(JSON.stringify(defaultData.settings.habits));
+      }
+      if (!appData.settings.bottleMl || appData.settings.bottleMl <= 0) {
+        appData.settings.bottleMl = defaultData.settings.bottleMl;
+      }
+      if (!appData.settings.goalMl || appData.settings.goalMl <= 0) {
+        appData.settings.goalMl = defaultData.settings.goalMl;
+      }
+
+      const title = (appData.settings.appTitle || '今日亭好，勻淡風輕').trim();
+      document.getElementById('displayAppTitle').textContent = title;
+      document.title = title;
+
+      const curObj = parseDateStr(selectedDate);
+      const curDay = ensureDay(selectedDate);
+      const isTodaySelected = selectedDate === todayStr;
+
+      document.getElementById('checkinStatusText').textContent =
+        isTodaySelected ? '今日簽到中' : `檢視 ${curObj.getMonth() + 1}/${curObj.getDate()}`;
+      document.getElementById('backTodayBtn').classList.toggle('hidden', isTodaySelected);
+
+      document.getElementById('homeDateTitle').textContent =
+        `${curObj.getMonth() + 1}月${curObj.getDate()}日 星期${WEEK_CN[curObj.getDay()]}${isTodaySelected ? ' · 今天' : ''}`;
+      const preview = (curDay.story || '').trim();
+      document.getElementById('homeDiaryPreview').textContent =
+        preview ? preview.slice(0, 28) + (preview.length > 28 ? '...' : '') : '這天的小日記還沒寫喔，留幾句話...';
+
+      document.getElementById('diaryYearMonth').textContent =
+        `${curObj.getFullYear()}年 ${curObj.getMonth() + 1}月`;
+      document.getElementById('diaryDayNum').textContent = curObj.getDate();
+      document.getElementById('diaryWeekday').textContent = `星期${WEEK_CN[curObj.getDay()]}`;
+
+      refreshFootprintView();
+      renderWaterUI(curDay);
+      renderHabitsUI(curDay);
+      renderHabitOverview();
+      renderTodosUI();
+      renderDiaryUI(curDay);
+      persistAppData();
+    }
+
+    function renderWaterUI(todayDay) {
+      const { bottleMl, goalMl } = appData.settings;
+      const totalBottles = Math.max(1, Math.ceil(goalMl / bottleMl));
+      const currentMl = todayDay.filledBottles * bottleMl;
+      const pct = Math.min(100, Math.round((currentMl / goalMl) * 100));
+
+      document.getElementById('waterSummaryMain').textContent =
+        `喝水量：${currentMl} / ${goalMl} ml · ${pct}%`;
+      document.getElementById('waterSummarySub').textContent =
+        `目前水壺：${bottleMl} ml（共 ${totalBottles} 壺）`;
+
+      const container = document.getElementById('bottlesContainer');
+      container.innerHTML = '';
+      for (let i = 1; i <= totalBottles; i++) {
+        const isFilled = i <= todayDay.filledBottles;
+        const card = document.createElement('div');
+        card.className = 'bottle-card' + (isFilled ? ' filled' : '');
+        card.innerHTML = `
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="${isFilled ? '#7E9A78' : 'none'}" stroke="#7E9A78" stroke-width="1.8">
+            <path d="M10 2h4v3l2 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-3V2z"/>
+          </svg>
+          <div class="bottle-ml-text">${i * bottleMl}</div>
+        `;
+        card.onclick = () => {
+          todayDay.filledBottles = (todayDay.filledBottles === i) ? i - 1 : i;
+          persistAppData();
+          renderWaterUI(todayDay);
+          refreshFootprintView();
+        };
+        container.appendChild(card);
+      }
+    }
+
+    function renderHabitsUI(todayDay) {
+      const habits = appData.settings.habits;
+      const hasStory = Boolean((todayDay.story || '').trim() || (todayDay.moodNote || '').trim());
+      let doneCount = 0;
+
+      const box = document.getElementById('homeHabitContainer');
+      box.innerHTML = '';
+
+      if (habits.length === 0) {
+        box.innerHTML = `<div style="font-size:0.82rem;color:var(--text-sub);text-align:center;padding:6px;">尚未新增習慣，點「編輯習慣」建立吧</div>`;
+        document.getElementById('habitCountText').textContent = '完成 0 / 0';
+        return;
+      }
+
+      const doneList = Array.isArray(todayDay.doneHabits) ? todayDay.doneHabits : [];
+      todayDay.doneHabits = doneList;
+      habits.forEach(hb => {
+        const checked = hb.autoDiary
+          ? (hasStory || doneList.includes(hb.id))
+          : doneList.includes(hb.id);
+        if (checked) doneCount++;
+
+        const row = document.createElement('div');
+        row.className = 'habit-card-item' + (checked ? ' done' : '');
+        row.innerHTML = `
+          <div>
+            <div class="habit-title-txt">${hb.name}</div>
+            ${hb.hint ? `<div class="habit-hint-txt">${hb.hint}</div>` : ''}
+          </div>
+          <div class="circle-check">${checked ? '✓' : ''}</div>
+        `;
+        row.onclick = () => {
+          const idx = todayDay.doneHabits.indexOf(hb.id);
+          if (idx >= 0) todayDay.doneHabits.splice(idx, 1);
+          else todayDay.doneHabits.push(hb.id);
+          persistAppData();
+          renderHabitsUI(todayDay);
+          refreshFootprintView();
+        };
+        box.appendChild(row);
+      });
+
+      document.getElementById('habitCountText').textContent = `完成 ${doneCount} / ${habits.length}`;
+      renderHabitOverview();
+    }
+
+    function renderTodosUI() {
+      const tomorrowStr = shiftDateStr(todayStr, 1);
+      document.getElementById('pillToday').classList.toggle('active', activeTodoDate === todayStr);
+      document.getElementById('pillTomorrow').classList.toggle('active', activeTodoDate === tomorrowStr);
+      document.getElementById('todoDatePicker').value = activeTodoDate;
+
+      const dObj = parseDateStr(activeTodoDate);
+      const labelPrefix = activeTodoDate === todayStr ? '今天 · ' : (activeTodoDate === tomorrowStr ? '明天 · ' : '');
+      document.getElementById('todoTargetLabel').textContent =
+        `${labelPrefix}${dObj.getMonth() + 1}月${dObj.getDate()}日 (週${WEEK_CN[dObj.getDay()]})`;
+
+      const targetDay = ensureDay(activeTodoDate);
+      const listEl = document.getElementById('homeTodoListBox');
+      listEl.innerHTML = '';
+
+      const remaining = targetDay.todos.filter(t => !t.done).length;
+      document.getElementById('todoRemainCount').textContent =
+        targetDay.todos.length > 0 ? `未完成 ${remaining} 項` : '';
+
+      targetDay.todos.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'todo-item-box' + (item.done ? ' completed' : '');
+        row.innerHTML = `
+          <div style="display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;">
+            <div class="circle-check" style="width:20px;height:20px;font-size:0.75rem;${item.done ? 'background:var(--sage);border-color:var(--sage);' : ''}">${item.done ? '✓' : ''}</div>
+            <span class="todo-label">${item.text}</span>
+          </div>
+          <button class="del-x-btn" title="刪除">✕</button>
+        `;
+        row.querySelector('div').onclick = () => {
+          item.done = !item.done;
+          persistAppData();
+          renderTodosUI();
+        };
+        row.querySelector('.del-x-btn').onclick = () => {
+          targetDay.todos.splice(idx, 1);
+          persistAppData();
+          renderTodosUI();
+        };
+        listEl.appendChild(row);
+      });
+    }
+
+    function renderDiaryUI(todayDay) {
+      const wGrid = document.getElementById('diaryWeatherGrid');
+      wGrid.innerHTML = '';
+      WEATHER_ITEMS.forEach(w => {
+        const el = document.createElement('div');
+        el.className = 'weather-opt' + (todayDay.weather === w.key ? ' active' : '');
+        el.innerHTML = `<span style="font-size:0.95rem;">${w.icon}</span><span>${w.key}</span>`;
+        el.onclick = () => {
+          todayDay.weather = w.key;
+          persistAppData();
+          renderDiaryUI(todayDay);
+        };
+        wGrid.appendChild(el);
+      });
+
+      const mRow = document.getElementById('diaryMoodRow');
+      mRow.innerHTML = '';
+      MOOD_ITEMS.forEach(m => {
+        const el = document.createElement('div');
+        el.className = 'mood-opt' + (todayDay.mood === m ? ' active' : '');
+        el.textContent = m;
+        el.onclick = () => {
+          todayDay.mood = m;
+          persistAppData();
+          renderDiaryUI(todayDay);
+        };
+        mRow.appendChild(el);
+      });
+
+      document.getElementById('diaryWeatherNote').value = todayDay.weatherNote || '';
+      document.getElementById('diaryMoodNote').value = todayDay.moodNote || '';
+      document.getElementById('diaryStoryInput').value = todayDay.story || '';
+      document.getElementById('diaryCharCount').textContent = `${(todayDay.story || '').length} 字`;
+    }
+
+    function switchPage(pageName) {
+      document.querySelectorAll('.segment-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.page === pageName);
+      });
+      document.getElementById('pageHome').classList.toggle('hidden', pageName !== 'home');
+      document.getElementById('pageDiary').classList.toggle('hidden', pageName !== 'diary');
+    }
+
+    document.querySelectorAll('.segment-btn').forEach(b => {
+      b.onclick = () => switchPage(b.dataset.page);
+    });
+    document.getElementById('jumpToDiaryBtn').onclick = () => switchPage('diary');
+
+    document.getElementById('prevDayStepBtn').onclick = () => {
+      selectedDate = shiftDateStr(selectedDate, -1);
+      activeTodoDate = selectedDate;
+      renderAll();
+    };
+    document.getElementById('nextDayStepBtn').onclick = () => {
+      selectedDate = shiftDateStr(selectedDate, 1);
+      activeTodoDate = selectedDate;
+      renderAll();
+    };
+    document.getElementById('backTodayBtn').onclick = () => {
+      selectedDate = todayStr;
+      activeTodoDate = todayStr;
+      renderAll();
+    };
+
+    document.getElementById('pillToday').onclick = () => {
+      activeTodoDate = todayStr;
+      renderTodosUI();
+    };
+    document.getElementById('pillTomorrow').onclick = () => {
+      activeTodoDate = shiftDateStr(todayStr, 1);
+      renderTodosUI();
+    };
+    document.getElementById('todoDatePicker').addEventListener('change', e => {
+      if (e.target.value) {
+        activeTodoDate = e.target.value;
+        renderTodosUI();
+      }
+    });
+
+    function addTodoItem() {
+      const inp = document.getElementById('homeTodoInput');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      const targetDay = ensureDay(activeTodoDate);
+      if (!Array.isArray(targetDay.todos)) targetDay.todos = [];
+      targetDay.todos.push({ text: txt, done: false });
+      inp.value = '';
+      persistAppData();
+      renderTodosUI();
+      refreshFootprintView();
+    }
+    document.getElementById('homeTodoAddBtn').onclick = addTodoItem;
+    document.getElementById('homeTodoInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') addTodoItem();
+    });
+
+    document.getElementById('diaryWeatherNote').addEventListener('input', e => {
+      ensureDay(selectedDate).weatherNote = e.target.value;
+      persistAppData();
+    });
+    document.getElementById('diaryMoodNote').addEventListener('input', e => {
+      ensureDay(selectedDate).moodNote = e.target.value;
+      persistAppData();
+      renderHabitsUI(ensureDay(selectedDate));
+      refreshFootprintView();
+    });
+    document.getElementById('diaryStoryInput').addEventListener('input', e => {
+      const d = ensureDay(selectedDate);
+      d.story = e.target.value;
+      persistAppData();
+      document.getElementById('diaryCharCount').textContent = `${d.story.length} 字`;
+      document.getElementById('homeDiaryPreview').textContent =
+        d.story.trim() ? d.story.trim().slice(0, 28) + (d.story.trim().length > 28 ? '...' : '') : '這天的小日記還沒寫喔，留幾句話...';
+      renderHabitsUI(d);
+      refreshFootprintView();
+    });
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    document.getElementById('editTitleBtn').onclick = () => {
+      document.getElementById('titleInput').value = appData.settings.appTitle;
+      document.getElementById('titleModal').classList.add('open');
+    };
+    window.setTitleVal = function(v) {
+      document.getElementById('titleInput').value = v;
+    };
+    document.getElementById('saveTitleBtn').onclick = () => {
+      const v = document.getElementById('titleInput').value.trim();
+      if (v) {
+        appData.settings.appTitle = v;
+        persistAppData();
+        renderAll();
+        closeModal('titleModal');
+        showToast('已更新標題');
+      }
+    };
+
+    document.getElementById('openWaterBtn').onclick = () => {
+      document.getElementById('bottleInput').value = appData.settings.bottleMl;
+      document.getElementById('goalInput').value = appData.settings.goalMl;
+      document.getElementById('waterModal').classList.add('open');
+    };
+    window.setBottleVal = function(ml) {
+      document.getElementById('bottleInput').value = ml;
+    };
+    document.getElementById('saveWaterBtn').onclick = () => {
+      const b = parseInt(document.getElementById('bottleInput').value, 10);
+      const g = parseInt(document.getElementById('goalInput').value, 10);
+      if (b >= 50 && g >= 200) {
+        appData.settings.bottleMl = b;
+        appData.settings.goalMl = g;
+        persistAppData();
+        renderWaterUI(ensureDay(selectedDate));
+        closeModal('waterModal');
+        showToast('已儲存水壺設定');
+      }
+    };
+
+    function renderHabitModalRows() {
+      const wrap = document.getElementById('habitEditRows');
+      wrap.innerHTML = '';
+      appData.settings.habits.forEach((h, i) => {
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;gap:6px;align-items:center;';
+        row.innerHTML = `
+          <input type="text" value="${h.name}" />
+          <button class="del-x-btn" title="刪除">✕</button>
+        `;
+        row.querySelector('input').addEventListener('input', e => {
+          h.name = e.target.value;
+          persistAppData();
+          renderHabitsUI(ensureDay(selectedDate));
+        });
+        row.querySelector('.del-x-btn').onclick = () => {
+          appData.settings.habits.splice(i, 1);
+          persistAppData();
+          renderHabitModalRows();
+          renderHabitsUI(ensureDay(selectedDate));
+        };
+        wrap.appendChild(row);
+      });
+    }
+
+    document.getElementById('openHabitBtn').onclick = () => {
+      renderHabitModalRows();
+      document.getElementById('habitModal').classList.add('open');
+    };
+    document.getElementById('addHabitConfirmBtn').onclick = () => {
+      const inp = document.getElementById('newHabitNameInput');
+      const name = inp.value.trim();
+      if (!name) return;
+      appData.settings.habits.push({ id: 'hb_' + Date.now(), name, hint: '', autoDiary: false });
+      inp.value = '';
+      persistAppData();
+      renderHabitModalRows();
+      renderHabitsUI(ensureDay(selectedDate));
+    };
+
+    document.getElementById('openBackupBtn').onclick = () => {
+      updateArchiveStats();
+      document.getElementById('backupModal').classList.add('open');
+    };
+    document.getElementById('exportJsonBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `今日亭好_備份_${todayStr}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已下載備份檔');
+    };
+    document.getElementById('importJsonFile').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.settings && parsed.days) {
+            appData = parsed;
+            persistAppData();
+            renderAll();
+            closeModal('backupModal');
+            showToast('還原成功！');
+          } else {
+            alert('備份檔格式不正確');
+          }
+        } catch (err) {
+          alert('無法讀取備份檔');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

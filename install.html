@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e4edf0"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>加入主畫面｜貼貼日曆</title>
+<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" sizes="180x180" href="./icons-apple-touch-icon.png"><link rel="icon" href="./icons-icon-192.png" type="image/png">
+<link rel="stylesheet" href="./style.css?v=29"><script src="./pwa.js?v=31" defer></script>
+</head>
+<body><main>
+<header class="cover"><div><div class="eyebrow">我的紙上日子</div><h1>把手帳放到主畫面</h1><p>用網址就能開，不用註冊，也不用先安裝。</p></div><div class="mascot" aria-hidden="true"></div></header>
+<p class="bar backup-buttons"><a href="./">回到貼貼日曆</a><button type="button" id="shareDiary">分享網站網址</button><button type="button" id="installDiary" hidden>安裝網頁版</button></p>
+<p id="pwaStatus" role="status"></p>
+<section class="journal-card"><h2>Android</h2><p>用 Chrome 直接開網站，點右上角「⋮」，選「安裝應用程式」或「加到主畫面」。如果從 LINE 開，先用選單選「在其他瀏覽器開啟」。</p></section>
+<section class="journal-card"><h2>iPhone／iPad</h2><p>用 Safari 開網站，點分享按鈕，再選「加入主畫面」；如果看到「以網頁 App 開啟」，請開啟它。</p></section>
+<section class="journal-card"><h2>Android 原生版</h2><p>要用 Android 的原生桌面小工具，請到 GitHub 發行頁找 APK。上架後才會看到安裝檔；網頁版不提供原生小工具，iPhone／iPad 也不安裝 APK。</p><a href="https://github.com/tychen2107/daily-journal/releases/latest" target="_blank" rel="noopener noreferrer">查看 GitHub 是否已推出 Android APK</a></section>
+<section class="journal-card"><h2>原有手帳</h2><p>舊版《今日亭好》的資料仍在原瀏覽器。從舊版下載備份，再到新版的「設定 → 備份與換機」匯入；不用刪除或重新安裝。分享網址不會分享日記內容。</p><p><a href="./legacy.html">開啟舊版《今日亭好》</a> · <a href="./">貼貼日曆網址</a></p></section>
+<p id="pwaInstallState">安裝後，離線時仍可寫手帳；首次準備素材需要網路。Firebase 同步與 Google 行程需要網路。</p>
+</main></body></html>
