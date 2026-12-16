@@ -1,4 +1,5 @@
 "use strict";
+if(new URLSearchParams(location.search).has("native"))document.documentElement.dataset.diaryNativeApp="";
 const $=id=>document.getElementById(id),page=$("page"),overlay=$("drawing"),decor=$("decor"),hi=$("highlight"),pen=$("pen");
 const storeKey="ting-tape-diary-v1",svgNS="http://www.w3.org/2000/svg";
 const colors={
@@ -139,7 +140,7 @@ function renderGoogleEvents(){
   const rows=googleCal.entries(dkey(date));
   $("googleEntries").replaceChildren(...rows.map(e=>{
    const li=make("li",null);li.append(make("span","google-event-time",e.time));
-   const title=make(e.link?"a":"span",null,e.title);if(e.link){title.href=e.link;title.target="_blank";title.rel="noopener noreferrer";}li.append(title);return li;
+   const title=make(e.link?"a":"span","google-agenda-title",e.title);if(e.link){title.href=e.link;title.target="_blank";title.rel="noopener noreferrer";}li.append(title);return li;
   }));
  }
 }
@@ -176,9 +177,6 @@ function renderGrid(){
   const line=make("span","date-line");
   line.append(make("span","n",String(d.getDate())),make("span","lunar",lunar(d)));item.append(line);
   if(holiday.short){const badge=make("span","holiday-name",holiday.short);badge.id="holiday-"+dkey(d);badge.title=holiday.name;item.setAttribute("aria-describedby",badge.id);item.append(badge);}
-  const dayDoc=local["d:"+dkey(d)],memo=dayDoc?.note?.trim();
-  if(memo)item.append(make("span","snippet",memo.split("\n")[0]));
-  else if(dayDoc?.ink?.length||dayDoc?.pieces?.length||LittleJournal.has(dayDoc?.journal))item.append(make("span","snippet","·"));
   item.onclick=()=>{view="day";journalOnly=false;date=d;showDate();};nodes.push(item);
  }
  $("dategrid").replaceChildren(...nodes);
@@ -201,6 +199,74 @@ function openDiarySettings(section){
  if(section)$(section).open=true;
 }
 $("openDiarySettings").onclick=()=>openDiarySettings();
+const backgroundKey="ting-tape-diary-paper-v1";
+const paperBackgrounds=[
+ ["dot","奶油點陣"],["grid","細藍方格"],["lined","鋼筆橫線"],["rice","米白纖維紙"],
+ ["kraft","淡牛皮紙"],["kraft-grid","牛皮方格"],["linen","暖燕麥棉紙"],["mist","晨霧藍紙"],
+ ["white","白紙"],["ivory","象牙白"],["butter","奶油黃"],["petal","櫻花粉"],["mint","薄荷綠"],["sky","晴空藍"],["lavender","薰衣紫"],["pebble","暖石灰"]
+];
+function applyDiaryPaper(value){
+ const selected=paperBackgrounds.some(([id])=>id===value)?value:"dot";
+ if(selected==="dot")delete document.documentElement.dataset.diaryPaper;
+ else document.documentElement.dataset.diaryPaper=selected;
+ for(const btn of $("paperChoices").querySelectorAll("button"))setPressed(btn,btn.dataset.paper===selected);
+}
+const paperTiles=$("paperChoices");
+for(const [start,end,label] of [[0,8,"紙紋"],[8,16,"素色"]]){
+ const group=make("div","paper-tiles");group.setAttribute("aria-label",label);
+ paperTiles.append(make("p","paper-category",label),group);
+ for(const [id,label] of paperBackgrounds.slice(start,end)){
+  const button=make("button","paper-option");button.type="button";button.dataset.paper=id;
+  button.append(make("span","diary-paper-sample","17"),make("span","diary-paper-caption",label));
+  button.onclick=()=>{
+   try{localStorage.setItem(backgroundKey,id);}catch{$("paperStatus").textContent="目前無法儲存紙張設定。";return;}
+   applyDiaryPaper(id);$("paperStatus").textContent="已使用「"+label+"」。";
+   try{window.DiaryNative?.changed();}catch{}
+  };
+  group.append(button);
+ }
+}
+try{applyDiaryPaper(localStorage.getItem(backgroundKey));}catch{applyDiaryPaper("dot");}
+window.addEventListener("storage",e=>{if(e.key===backgroundKey)applyDiaryPaper(e.newValue);});
+const diaryTones=[
+ ["original","原本淡藍","#e6eff3","#dbe8ef"],
+ ["oat","暖燕麥","#f1e6d3","#ebe0cb"],
+ ["rose","霧豆沙","#f3e2e6","#f1dce2"],
+ ["mint","薄荷綠","#e0eee5","#deebe1"],
+ ["blue","晴空藍","#dcebf9","#dce9f8"],
+ ["iris","薰衣紫","#ebe3f3","#ebe0f5"],
+ ["honey","奶油黃","#f7eac2","#f4e7be"],
+ ["stone","暖石灰","#e9e5df","#e9e5df"]
+];
+for(const [axis,title,listId,swatch] of [
+ ["outer","最外面的背景","outerToneChoices",2],
+ ["frame","介面與月曆外框","frameToneChoices",3]
+]){
+ const storeKey="ting-tape-diary-"+axis+"-tone-v1";
+ const attr=axis==="outer"?"diaryOuterTone":"diaryFrameTone";
+ const list=$(listId);
+ function applyTone(value){
+  const id=diaryTones.some(t=>t[0]===value)?value:"original";
+  if(id==="original")delete document.documentElement.dataset[attr];
+  else document.documentElement.dataset[attr]=id;
+  for(const button of list.children)setPressed(button,button.dataset.tone===id);
+ }
+ for(const tone of diaryTones){
+  const [id,label]=tone, button=make("button","tone-option");
+  button.type="button";button.dataset.tone=id;
+  const chip=make("span","tone-chip");
+  chip.style.backgroundColor=tone[swatch];chip.setAttribute("aria-hidden","true");
+  button.append(chip,make("span","tone-label",label));
+  button.onclick=()=>{
+   try{localStorage.setItem(storeKey,id);}catch{$("appearanceStatus").textContent="目前無法儲存配色。";return;}
+   applyTone(id);$("appearanceStatus").textContent=title+"已換成「"+label+"」。";
+   if(axis==="frame")try{window.DiaryNative?.changed();}catch{}
+  };
+  list.append(button);
+ }
+ try{applyTone(localStorage.getItem(storeKey));}catch{applyTone("original");}
+ window.addEventListener("storage",e=>{if(e.key===storeKey)applyTone(e.newValue);});
+}
 $("closeDiarySettings").onclick=()=>$("diarySettings").close();
 function setMode(m,keepSelection=false){
  mode=m;page.dataset.mode=m;if(!keepSelection)selected=null;chosen=null;if(m!=="ink")inkIndex=-1;
@@ -482,18 +548,38 @@ for(const [key,label] of stickerCats){
 }
 $("stickerSearch").addEventListener("input",()=>{chosen=null;renderSwatches();$("swatches").scrollTop=0;});
 for(const b of $("tabs").children)b.onclick=()=>{if(group!==b.dataset.group){group=b.dataset.group;resetComposer();}chosen=null;renderSwatches();$("swatches").scrollTop=0;textStatus(guides.decor);};
+const snugNote=o=>o?.g==="notes"&&o.fit==="snug";
+const noteEm=o=>Number.isFinite(o?.noteEm)&&o.noteEm>=.2&&o.noteEm<=25?o.noteEm:null;
+const measureNote=document.createElement("canvas").getContext("2d");
+function noteWidth(o,em){
+ const realPage=page.clientWidth||380, px=realPage*em/100;
+ const lines=String(o.text||"").split("\n").map(line=>line.replace(/\t/g,"    "));
+ const family=document.querySelector(".font-sample.type-"+paperFonts[fontIndex(o.font)][1]);
+ if(measureNote)measureNote.font=(o.font==="sans"?"750 ":"400 ")+px+"px "+(family?getComputedStyle(family).getPropertyValue("--paper-face").trim()||"serif":"serif");
+ const longest=Math.max(...lines.map(line=>measureNote?measureNote.measureText(line).width:[...line].length*px));
+ const fraction=o.i===3?.68:1;
+ return cap(((longest+Math.max(px*.4,4))/fraction+px*1.6+4)/realPage*100,7,88);
+}
+function updateNoteUnit(){if(page.clientWidth)page.style.setProperty("--diary-note-unit",(page.clientWidth/100)+"px");}
+if(typeof ResizeObserver==="function")new ResizeObserver(updateNoteUnit).observe(page);
+else window.addEventListener("resize",updateNoteUnit);
+updateNoteUnit();
 function place([x,y]){
  if(!chosen)return;
  remember();const contents={...chosen};const {g}=contents;
  if(g==="pikmin"&&contents.i!==8)contents.bloom=Math.floor(Math.random()*3);
  const id=typeof crypto.randomUUID==="function"?crypto.randomUUID():Date.now()+"-"+Math.random();
- const w=(g==="notes"&&contents.fit==="snug")||g==="labels"?fitPieceText(contents.text,g,view,contents.i):g==="tape"?29:g==="postal"?(view==="month"?14:22):g==="notes"||g==="photos"?(view==="month"?24:36):(view==="month"?8:15);
+ if(snugNote(contents))contents.noteEm=view==="month"?3.25:3.65;
+ const w=snugNote(contents)?noteWidth(contents,contents.noteEm):g==="labels"?fitPieceText(contents.text,g,view,contents.i):g==="tape"?29:g==="postal"?(view==="month"?14:22):g==="notes"||g==="photos"?(view==="month"?24:36):(view==="month"?8:15);
  state(current).pieces.push({...contents,id,x:cap(x,38,962),y:cap(y,27,973),w,spin:0});
  selected=id;renderDecor();return safe();
 }
 function sizePiece(el,o){
  el.style.left=(o.x/10)+"%";el.style.top=(o.y/10)+"%";
  el.style.width=o.w+"%";el.style.setProperty("--spin",o.spin+"deg");
+ if(snugNote(o)&&noteEm(o)!=null){
+  el.dataset.noteReflow="";el.style.setProperty("--note-locked","calc(var(--diary-note-unit, 3.8px) * "+o.noteEm+")");
+ }else{delete el.dataset.noteReflow;el.style.removeProperty("--note-locked");}
 }
 const quick=$("quickEdit");
 function updateInspector(){
@@ -511,7 +597,8 @@ function selectPiece(id){
  selected=id;chosen=null;
  if(mode!=="decor")setMode("decor",true);
  else{renderDecor();renderSwatches();}
- textStatus("拖中間移動，拖圓把手旋轉縮放，也可以雙指操作。");
+ const piece=state(current).pieces.find(o=>o.id===id);
+ textStatus(snugNote(piece)?"拉便利貼左右的小把手可改行寬，字不會變大；圓把手仍可旋轉縮放。":"拖中間移動，拖圓把手旋轉縮放，也可以雙指操作。");
 }
 function renderDecor(){
  const display=state(current).pieces.map(o=>{
@@ -526,13 +613,33 @@ function renderDecor(){
   const grip=make("button","spin-grip","↻");grip.type="button";grip.tabIndex=-1;
   grip.setAttribute("aria-label","拖曳圓把手旋轉或縮放");
   grip.addEventListener("pointerdown",e=>activateGesture(e,o,true));
-  b.append(core,grip);return b;
+  b.append(core,grip);
+  if(snugNote(o)&&o.id===selected&&mode==="decor"){
+   for(const [side,direction] of [["left",-1],["right",1]]){
+    const edge=make("button","note-width-grip "+side,"↔");edge.type="button";
+    edge.setAttribute("aria-label","拖曳"+(side==="left"?"左":"右")+"側把手改變便利貼寬度");
+    edge.addEventListener("pointerdown",e=>activateGesture(e,o,direction));
+    edge.addEventListener("keydown",e=>{
+     if(!["ArrowLeft","ArrowRight"].includes(e.key))return;
+     e.preventDefault();e.stopPropagation();
+     const base=baseNoteEm(o,b,page.clientWidth);
+     pieceEdit(p=>{p.noteEm=base;p.noteManual=true;p.w=cap(p.w+(e.key==="ArrowRight"?3:-3)*direction,7,88);});
+     elementFor(o.id)?.querySelector(".note-width-grip."+side)?.focus();
+    });
+    b.append(edge);
+   }
+  }
+  return b;
  });
  decor.replaceChildren(...display);updateInspector();renderManager();
 }
+function baseNoteEm(o,node,width){
+ const text=node?.querySelector(".paper-text");
+ return noteEm(o)??cap((text?parseFloat(getComputedStyle(text).fontSize)||13:13)*100/Math.max(1,width),.2,25);
+}
 function coords(e){return {x:e.clientX,y:e.clientY};}
 function phaseStart(g){
- g.anchor={x:g.o.x,y:g.o.y,w:g.o.w,spin:g.o.spin};
+ g.anchor={x:g.o.x,y:g.o.y,w:g.o.w,spin:g.o.spin,noteEm:noteEm(g.o)};
  g.base=Array.from(g.points.values(),p=>({...p}));
  const r=g.bounds;g.center={x:r.left+g.o.x*r.width/1000,y:r.top+g.o.y*r.height/1000};
 }
@@ -545,13 +652,22 @@ function activateGesture(e,o,handle){
  phaseStart(gesture);try{page.setPointerCapture(e.pointerId);}catch{}page.dataset.gesture="true";
 }
 function addPointer(e){
- const g=gesture;if(!g||g.points.has(e.pointerId)||g.points.size>=2)return;
+ const g=gesture;if(!g||g.points.has(e.pointerId)||g.points.size>=2||typeof g.handle==="number")return;
  e.preventDefault();e.stopPropagation();g.points.set(e.pointerId,coords(e));phaseStart(g);page.setPointerCapture(e.pointerId);
 }
 page.addEventListener("pointermove",e=>{
  const g=gesture;if(!g||!g.points.has(e.pointerId))return;
  g.points.set(e.pointerId,coords(e));const next=Array.from(g.points.values()),[a,b]=g.base,[c,d]=next;
  if(!g.changed&&g.base.every((p,i)=>Math.hypot(next[i].x-p.x,next[i].y-p.y)<3))return;
+ if(typeof g.handle==="number"){
+  if(!g.changed){remember();g.changed=true;g.o.noteEm=baseNoteEm(g.o,g.node,g.bounds.width);g.o.noteManual=true;}
+  const theta=g.anchor.spin*Math.PI/180,cos=Math.cos(theta),sin=Math.sin(theta),dx=(c.x-a.x)*cos+(c.y-a.y)*sin;
+  const w=cap(g.anchor.w+g.handle*dx/g.bounds.width*100,7,88);
+  const centerShift=g.handle*(w-g.anchor.w)*g.bounds.width/200;
+  g.o.w=w;g.o.x=cap(g.anchor.x+centerShift*cos/g.bounds.width*1000,24,976);
+  g.o.y=cap(g.anchor.y+centerShift*sin/g.bounds.height*1000,25,975);
+  sizePiece(g.node,g.o);return;
+ }
  let edit;
  if(d)edit=TapeGeometry.pinch(a,b,c,d);
  else if(g.handle)edit=TapeGeometry.polar(g.center,a,c);
@@ -560,6 +676,7 @@ page.addEventListener("pointermove",e=>{
  g.o.x=cap(g.anchor.x+(edit.dx||0)/g.bounds.width*1000,24,976);
  g.o.y=cap(g.anchor.y+(edit.dy||0)/g.bounds.height*1000,25,975);
  g.o.w=cap(g.anchor.w*edit.ratio,5,88);
+ if(g.anchor.noteEm!=null)g.o.noteEm=cap(g.anchor.noteEm*g.o.w/g.anchor.w,.2,25);
  g.o.spin=((g.anchor.spin+edit.turn)%360+360)%360;
  sizePiece(g.node,g.o);
 });
@@ -584,8 +701,9 @@ function pieceEdit(fn){
  const data=state(current),idx=data.pieces.findIndex(x=>x.id===selected);if(idx<0)return;
  remember();fn(data.pieces[idx],data.pieces,idx);renderDecor();safe();
 }
-$("smaller").onclick=()=>pieceEdit(o=>o.w=cap(o.w*.82,5,88));
-$("bigger").onclick=()=>pieceEdit(o=>o.w=cap(o.w*1.22,5,88));
+const scaleSticker=(o,ratio)=>{const w=cap(o.w*ratio,5,88),em=noteEm(o);if(em!=null)o.noteEm=cap(em*w/o.w,.2,25);o.w=w;};
+$("smaller").onclick=()=>pieceEdit(o=>scaleSticker(o,.82));
+$("bigger").onclick=()=>pieceEdit(o=>scaleSticker(o,1.22));
 $("rotate").onclick=()=>pieceEdit(o=>o.spin=(o.spin+15)%360);
 function moveLayer(d){
  const arr=state(current).pieces,i=arr.findIndex(p=>p.id===selected),j=i+d;if(i<0||j<0||j>=arr.length)return;
@@ -646,12 +764,15 @@ function previewText(){
  if(!["notes","labels"].includes(group))return;
  const o=composerPiece(!$("composeText").value.trim());
  const material=userMaterial(o.g,o.i,o),w=fitPieceText(o.text,o.g,view,o.i);
+ const previewFont=14,previewPage=page.clientWidth||380;
+ if(snugNote(o)){material.classList.add("note-preview-reflow");material.style.setProperty("--note-locked",previewFont+"px");}
  for(const button of $("fontSamples").children){
   const [label,type]=paperFonts[Number(button.dataset.font)];setPressed(button,o.font===type);
   button.querySelector(".font-example").textContent=o.text.replace(/\s+/gu," ").slice(0,7)||"田馥甄";
   button.title=label;
  }
- $("paperPreview").style.setProperty("--preview-width",(o.fit==="snug"?Math.max(40,w*4.2):116)+"px");
+ const previewWidth=snugNote(o)?Math.max(52,noteWidth(o,100*previewFont/previewPage)*previewPage/100):o.fit==="snug"?Math.max(40,w*4.2):116;
+ $("paperPreview").style.setProperty("--preview-width",previewWidth+"px");
  const card=make("span","paper-preview-card");card.append(material);$("paperPreview").replaceChildren(card);
 }
 $("textCompose").onsubmit=e=>{
@@ -682,6 +803,7 @@ $("photoFile").onchange=async e=>{
   if(saved)textStatus("照片已貼好，可以拖曳移動，或按「修改」換相框。");
  }catch(err){if(request===latestPhoto)$("photoHint").textContent=err?.userPhoto||"無法存照片。請確認這個瀏覽器允許儲存資料。";}
 };
+document.fonts?.addEventListener?.("loadingdone",()=>{if(group==="notes")previewText();});
 function fitPieceText(text,g,view,i){
  const w=TapeGeometry.fitPaper(text,g,view).width;
  return g==="notes"&&i===3?Math.min(48,Math.max(view==="month"?20:28,w*1.26)):w;
@@ -776,10 +898,17 @@ $("editMaterialForm").onsubmit=e=>{
  if(piece.g==="postal"){piece.text=next.replace(/\s+/gu," ").slice(0,28);piece.color=+$("editColor").value;}
  else if(piece.g!=="photos"){
   const tag=piece.g==="labels",text=tag?next.replace(/\s+/gu," ").slice(0,12):next.slice(0,90),fit=tag?"snug":$("editFit").value;
-  if(fit==="snug"){
+  if(!tag&&fit==="snug"){
+   const newFont=paperFonts[+$("editFont").value]?.[1]||"hand";
+   if(piece.fit!=="snug"||piece.text!==text||piece.font!==newFont){
+    const em=noteEm(piece)??(view==="month"?3.25:3.65);
+    piece.noteEm=em;
+    if(!piece.noteManual||piece.fit!=="snug")piece.w=noteWidth({...piece,text,font:newFont},em);
+   }
+  }else if(fit==="snug"){
    const priorFit=tag||piece.fit==="snug",prev=fitPieceText(piece.text,piece.g,view,piece.i),target=fitPieceText(text,piece.g,view,piece.i);
    if(piece.text!==text||!priorFit)piece.w=cap((priorFit?piece.w/prev:1)*target,5,88);
-  }else if(piece.fit==="snug")piece.w=view==="month"?24:36;
+  }else if(piece.fit==="snug"){piece.w=view==="month"?24:36;delete piece.noteEm;delete piece.noteManual;}
   piece.text=text;piece.fit=fit;piece.color=+$("editColor").value;piece.font=paperFonts[+$("editFont").value]?.[1]||"hand";
  }
  $("editMaterial").close();renderDecor();if(safe())textStatus("已儲存這張素材的修改。");
