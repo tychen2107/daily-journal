@@ -411,3 +411,13 @@ footer a{color:#456b7a;text-underline-offset:.18em}
 .stamp-star-toggle{margin:.3rem 0 .1rem}
 .swatches button.stamp-favorite{position:relative}
 .swatches button.stamp-favorite:after{content:"★";position:absolute;top:1px;right:4px;color:#9b7839;font-size:.67em;pointer-events:none}
+
+.copy-sheet-bar{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;padding:.25rem .65rem .35rem;color:var(--muted);font-size:.77rem}
+[data-widget] .copy-sheet-bar{display:none!important}
+.copy-sheet-dialog form{padding:.25rem .85rem .55rem}
+.copy-sheet-dialog h2{font-size:1.18rem;margin:.25rem 0 .7rem}
+.copy-sheet-dialog p{font-size:.87rem;line-height:1.5}
+.copy-sheet-dialog label{display:block;font-weight:700;font-size:.86rem;margin-bottom:.32rem}
+.copy-sheet-dialog input{box-sizing:border-box;max-width:100%;min-height:44px;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--border);border-radius:.5rem;padding:.32rem .55rem}
+.copy-sheet-actions{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.55rem}
+.copy-sheet-dialog #copySheetSubmit{background:var(--wash);font-weight:780}

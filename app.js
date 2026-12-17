@@ -158,6 +158,8 @@ function showDate(){
  manageOpen=false;inkIndex=-1;if($("editMaterial").open)$("editMaterial").close();
  date=new Date(date.getFullYear(),date.getMonth(),date.getDate(),12);current=pageKey();selected=null;chosen=null;stroke=null;endGesture();
  const doc=state(current),isMonth=view==="month";
+ $("copySheetBar").hidden=isMonth||journalOnly;
+ $("copySheetNotice").textContent="";
  $("period").textContent=isMonth?(date.getMonth()+1)+" 月":(date.getMonth()+1)+" 月 "+date.getDate()+" 日";
  const holiday=TaiwanHolidays.forDate(dkey(date),date.getDay()),holidayLine=$("dayHoliday");
  $("period").classList.toggle("is-red-date",!isMonth&&holiday.off);
@@ -176,6 +178,77 @@ function showDate(){
  $("undo").disabled=!(history.get(current)?.length);
  renderInk();renderDecor();renderSwatches();if(mode==="ink")renderBrush();else textStatus(guides[mode]);
 }
+
+// Move only the paper. Daily check-ins, todos, and external events stay date-bound.
+const copySheetDialog=$("copySheetDialog"),copyTarget=$("copySheetDate"),copySheetHelp=$("copySheetHelp"),copySubmit=$("copySheetSubmit");
+let copySource="",copyPreview="";
+const emptyDay=()=>({ink:[],pieces:[],note:""});
+const validDay=p=>p&&typeof p==="object"&&!Array.isArray(p)&&typeof p.note==="string"&&Array.isArray(p.ink)&&Array.isArray(p.pieces);
+const paperFields=p=>({note:p.note,ink:p.ink,pieces:p.pieces});
+function dayWritten(p){
+ if(p===undefined)return false;
+ if(!validDay(p))return true; // Fail closed on malformed data.
+ return !!(p.note||p.ink.length||p.pieces.length);
+}
+function copyRead(){
+ const disk=JSON.parse(localStorage.getItem(storeKey)||"{}");
+ if(!disk||typeof disk!=="object"||Array.isArray(disk))throw new Error("invalid data");
+ return disk;
+}
+function copyDate(value){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(value)||value<"1900-01-01"||value>"2100-12-31")return null;
+ const d=new Date(value+"T12:00:00");return Number.isFinite(d.getTime())&&dkey(d)===value?d:null;
+}
+function copyTargetCheck(){
+ const dest=copyTarget.value,d=copyDate(dest);
+ if(!dest)return {error:"先選要貼到哪一天。"};
+ if(!d)return {error:"請選一個有效日期。"};
+ if("d:"+dest===copySource)return {error:"請選跟原頁不同的日期。"};
+ const disk=copyRead(),src=disk[copySource],other=disk["d:"+dest];
+ if(!validDay(src)||!dayWritten(src))return {error:"原頁目前沒有已儲存的日記內容可搬。"};
+ const inView=local[copySource];
+ if(!validDay(inView)||JSON.stringify(paperFields(src))!==copyPreview||JSON.stringify(paperFields(inView))!==copyPreview)
+  return {error:"原頁有變動，請關閉後重新開啟。"};
+ if(dayWritten(other)||dayWritten(local["d:"+dest]))return {error:"這一天已經有日記、手寫或素材，不會覆蓋。請選另一個日期。"};
+ return {dest,d,disk,src};
+}
+function copyFeedback(){
+ try{
+  const check=copyTargetCheck();
+  copySheetHelp.textContent=check.error||"從 "+copySource.slice(2)+" 搬到 "+check.dest+"。只搬日記紙頁，兩天的打卡與待辦都會留在原日期。";
+  copySubmit.disabled=!!check.error;
+ }catch{copySubmit.disabled=true;copySheetHelp.textContent="目前讀不到已儲存的日記，沒有變更任何頁面。";}
+}
+$("copySheetOpen").onclick=()=>{
+ if(view!=="day"||journalOnly)return;
+ if(mode!=="browse")setMode("browse");
+ copySource=current;const src=state(current);copyPreview=JSON.stringify(paperFields(src));
+ const count=src.pieces.filter(o=>o.g==="photos").length;
+ $("copySheetSummary").textContent="原頁："+copySource.slice(2)+"。有 "+src.pieces.length+" 個素材（含 "+count+" 張照片）、"+src.ink.length+" 筆手寫。";
+ copyTarget.value="";copyTarget.setAttribute("min","1900-01-01");copyTarget.setAttribute("max","2100-12-31");
+ copyFeedback();copySheetDialog.showModal();
+};
+for(const [id,step] of [["copySheetPrev",-1],["copySheetNext",1]]){
+ $(id).onclick=()=>{const d=copyDate(copySource.slice(2));if(d){d.setDate(d.getDate()+step);copyTarget.value=dkey(d);copyFeedback();}};
+}
+copyTarget.oninput=copyTarget.onchange=copyFeedback;
+$("copySheetCancel").onclick=()=>copySheetDialog.close();
+$("copySheetForm").onsubmit=e=>{
+ e.preventDefault();
+ try{
+  const check=copyTargetCheck();
+  if(check.error){copyFeedback();return;}
+  const {dest,d,disk,src}=check,k="d:"+dest;
+  const next={...disk,[copySource]:{...src,...emptyDay()},[k]:{...disk[k],...paperFields(src)}};
+  localStorage.setItem(storeKey,JSON.stringify(next)); // Both dates change together, or neither changes.
+  Object.assign(local,next);history.delete(copySource);history.delete(k);
+  copySheetDialog.close();date=d;view="day";journalOnly=false;showDate();setMode("browse");
+  $("copySheetNotice").textContent="已搬到這一天。要搬回去，可再修改日期。";
+  textStatus("已搬到 "+dest+"。");
+  window.dispatchEvent(new Event("today-backup-changed"));
+ }catch{copySubmit.disabled=true;copySheetHelp.textContent="搬移沒有完成，兩個日期都沒有變更。請確認剩餘空間後再試。";}
+};
+
 function renderGrid(){
  const monthFirst=new Date(date.getFullYear(),date.getMonth(),1,12),start=1-monthFirst.getDay(), nodes=[];
  for(let i=0;i<42;i++){
@@ -195,11 +268,15 @@ function step(n){date=view==="day"?new Date(date.getFullYear(),date.getMonth(),d
 $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
 $("today").onclick=()=>{now=new Date();date=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12);showDate();};
 $("month").onclick=()=>{if(view!=="month"){view="month";journalOnly=false;showDate();}};
-$("day").onclick=()=>{if(view!=="day"||journalOnly){view="day";journalOnly=false;showDate();}};
+function openTodayView(checklist){
+ now=new Date();date=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12);
+ view="day";journalOnly=checklist;showDate();setMode("browse");
+}
+$("day").onclick=()=>openTodayView(false);
 function openJournalPage(){
  if(view!=="day"||!journalOnly){journalOnly=true;view="day";showDate();}
 }
-$("journalTab").onclick=openJournalPage;
+$("journalTab").onclick=()=>openTodayView(true);
 $("journalPrev").onclick=()=>step(-1);
 $("journalNext").onclick=()=>step(1);
 $("daynote").addEventListener("input",e=>{state(current).note=e.target.value;safe();if(view==="day")renderLittleJournal();});
@@ -638,7 +715,7 @@ function place([x,y]){
 }
 const levelLine=$("tapeLevelLine");
 function showTapeLevel(o){
- const visible=mode==="decor"&&o?.g==="tape";
+ const visible=mode==="decor"&&!!o;
  levelLine.hidden=!visible;
  if(visible){levelLine.style.top=(o.y/10)+"%";levelLine.classList.toggle("level",o.spin%180===0);}
 }
@@ -654,7 +731,7 @@ function updateInspector(){
  const o=state(current).pieces.find(p=>p.id===selected);
  const active=mode==="decor"&&!!o;
  quick.hidden=!active;$("pieceTools").hidden=!active;
- $("quickLevel").hidden=!active||o.g!=="tape";showTapeLevel(o);
+ $("quickLevel").hidden=!active;showTapeLevel(o);
  $("quickChange").hidden=!active||!editableExtras.has(o?.g);
  if(o)$("selectedName").textContent=pieceName(o);
  const position=state(current).pieces.indexOf(o);$("layerUp").disabled=position<0||position>=state(current).pieces.length-1;$("layerDown").disabled=position<=0;
@@ -747,7 +824,7 @@ page.addEventListener("pointermove",e=>{
  g.o.w=cap(g.anchor.w*edit.ratio,5,88);
  if(g.anchor.noteEm!=null)g.o.noteEm=cap(g.anchor.noteEm*g.o.w/g.anchor.w,.2,25);
  g.o.spin=((g.anchor.spin+edit.turn)%360+360)%360;
- if(g.o.g==="tape"&&(d||g.handle)){
+ if(d||g.handle){
   const level=Math.round(g.o.spin/180)*180;
   if(Math.abs(g.o.spin-level)<=4)g.o.spin=level%360;
  }
@@ -770,7 +847,13 @@ page.addEventListener("pointercancel",pointerEnd);
 page.addEventListener("lostpointercapture",pointerEnd);
 $("quickRemove").onclick=()=>pieceEdit((o,a,i)=>{a.splice(i,1);selected=null;});
 $("quickDone").onclick=()=>setMode("browse");
-$("quickLevel").onclick=()=>{pieceEdit(o=>{if(o.g==="tape")o.spin=(Math.round(o.spin/180)*180)%360;});textStatus("紙膠帶已擺平。");};
+function straightenPiece(){
+ const o=state(current).pieces.find(p=>p.id===selected);
+ if(mode!=="decor"||!o)return;
+ if(o.spin!==0)pieceEdit(p=>{p.spin=0;});
+ textStatus("已擺正，位置和大小不變。");
+}
+$("quickLevel").onclick=$("levelBelow").onclick=straightenPiece;
 function pieceEdit(fn){
  const data=state(current),idx=data.pieces.findIndex(x=>x.id===selected);if(idx<0)return;
  remember();fn(data.pieces[idx],data.pieces,idx);renderDecor();safe();
