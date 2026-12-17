@@ -393,3 +393,21 @@ footer a{color:#456b7a;text-underline-offset:.18em}
 #quickEdit :is(#layerUp,#layerDown):disabled{opacity:.4}
 @media(max-width:570px){#quickEdit #selectedName{display:none}}
 @media(max-width:320px){#quickEdit{gap:.15rem}#quickEdit button{padding-inline:.26rem}}
+
+/* Watercolor atlas assets already have cutout edges. */
+.chip-art.craft-washi{opacity:1;clip-path:none;mask-image:none;mix-blend-mode:normal;border-radius:0;background-repeat:no-repeat}
+
+/* Hand-lettered stamps use transparent ink-only artwork. */
+.swatches .chip-art.handwritten-stamp:not(.tape){width:min(100%,64px);max-width:64px;max-height:none}
+
+/* Browsing is intentionally inert on decorations, while the day underneath remains tappable. */
+.page[data-mode=browse] .piece,.page[data-mode=browse] .piece-core{pointer-events:none}
+#tapeLevelLine{position:absolute;z-index:10;inset-inline:0;border-top:1px dashed #856c91;pointer-events:none;opacity:.77}
+#tapeLevelLine.level{border-color:#607d73;opacity:.9}
+#quickLevel{background:#e8efdf;color:#45634d}
+.quick-edit{max-width:calc(100% - .7rem);justify-content:center;flex-wrap:wrap}
+.quick-edit button{min-height:39px}
+.quick-edit #selectedName{max-width:74px}
+.stamp-star-toggle{margin:.3rem 0 .1rem}
+.swatches button.stamp-favorite{position:relative}
+.swatches button.stamp-favorite:after{content:"★";position:absolute;top:1px;right:4px;color:#9b7839;font-size:.67em;pointer-events:none}
