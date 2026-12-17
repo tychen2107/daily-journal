@@ -90,9 +90,24 @@ const digitPatterns=["鼠尾草方格","莓果小愛心","霧藍白雲","蜂蜜�
 words.numbers=[...digitPatterns.map((pattern,i)=>"數字 "+i+"・"+pattern),...digitPatterns.map((_,i)=>"復古活字 "+i),...digitPatterns.map((_,i)=>"雙線蠟筆 "+i)];
 words.pikmin=["紅皮克敏","黃皮克敏","藍皮克敏","紫皮克敏","白皮克敏","岩石皮克敏","羽翅皮克敏","冰皮克敏","發光皮克敏","紅黃藍皮克敏合照"];
 words.sweet=["害羞微笑","笑得合不攏嘴","開心抬頭","愛心滿滿","爆哭","彩虹噗一聲","大眼睛偷瞄","天使光圈","累成一灘","冒汗尷尬","驚呆了","閃亮期待","聽歌跳舞","笑到皺臉","冷得發抖","偷偷探頭","歪頭問號","氣噗噗","睡了一下","開心蹦高"].map(name=>"蕃薯寶寶・"+name);
+const numberFamilies=[["collage","彩色拼貼"],["press","復古活字"],["crayon","雙線蠟筆"],["enamel","搪瓷門牌"],["cloth","縫線布標"],["jelly","透色果凍"]];
+const numberPunctuation=["/ 斜線",". 點點"];
+const miniPunctuation=[["「","左引號"],["」","右引號"],["（","左括號"],["）","右括號"],["#","主題標記"],["$","金額符號"],["-","短橫線"],["_","底線"],["：","冒號"],["～","波浪號"]];
+const oldPunctStart=words.numbers.length;
+for(const [,name] of numberFamilies.slice(0,3))words.numbers.push(...numberPunctuation.map(x=>name+" "+x));
+const freshDigitsStart=words.numbers.length;
+for(const [,name] of numberFamilies.slice(3))words.numbers.push(...Array.from({length:10},(_,i)=>name+" "+i),...numberPunctuation.map(x=>name+" "+x));
+const miniPunctStart=words.numbers.length;
+words.numbers.push(...miniPunctuation.map(([glyph,name])=>glyph+" "+name));
+const numberOrder=Array.from({length:3},(_,j)=>[...Array.from({length:10},(_,i)=>j*10+i),oldPunctStart+j*2,oldPunctStart+j*2+1]).flat().concat(Array.from({length:words.numbers.length-freshDigitsStart},(_,i)=>i+freshDigitsStart));
+function numberFamily(i){
+ return i<oldPunctStart?numberFamilies[Math.floor(i/10)][0]
+ :i<freshDigitsStart?numberFamilies[Math.floor((i-oldPunctStart)/2)][0]
+ :i<miniPunctStart?numberFamilies[3+Math.floor((i-freshDigitsStart)/12)][0]:"common";
+}
 words.sweet.forEach((name,i)=>stickerItems.push({g:"sweet",i,name,key:"sweet",label:"番薯 甘藷 表情 黃色 地瓜"}));
 words.pikmin.forEach((name,i)=>{if(i!==8)stickerItems.push({g:"pikmin",i,name,key:"pikmin",label:"Pikmin 皮克敏 水彩"});});
-words.numbers.forEach((name,i)=>stickerItems.push({g:"numbers",i,name,key:"numbers",label:"拼貼 剪紙 數字 日期 紀念"}));
+numberOrder.forEach(i=>stickerItems.push({g:"numbers",i,name:words.numbers[i],key:"numbers",label:"拼貼 剪紙 數字 日期 紀念 標點"}));
 words.punch.forEach((name,i)=>stickerItems.push({g:"punch",i,name,key:"punch",label:"日本獼猴 胖奇 Punchi 猴子"}));
 const craftGroup="pack-paper-goods";
 words[craftGroup]=["歪頭看你山雀","雪枝午睡山雀","橘貓的午睡墊","叼小花的柴犬","焙茶格紋杯","草莓生乳捲","翻開的小手帳","莓紅封蠟信","粉色小波斯菊","藍雨傘與雨靴","復古釉彩花磚","海邊小燈塔"];
@@ -158,8 +173,10 @@ function showDate(){
  manageOpen=false;inkIndex=-1;if($("editMaterial").open)$("editMaterial").close();
  date=new Date(date.getFullYear(),date.getMonth(),date.getDate(),12);current=pageKey();selected=null;chosen=null;stroke=null;endGesture();
  const doc=state(current),isMonth=view==="month";
+ if($("placedActions").open)$("placedActions").close();
+ $("dayMetaRow").hidden=isMonth||journalOnly;
  $("copySheetBar").hidden=isMonth||journalOnly;
- $("copySheetNotice").textContent="";
+ clearTimeout(copySheetNoticeTimer);$("copySheetNotice").textContent="";
  $("period").textContent=isMonth?(date.getMonth()+1)+" 月":(date.getMonth()+1)+" 月 "+date.getDate()+" 日";
  const holiday=TaiwanHolidays.forDate(dkey(date),date.getDay()),holidayLine=$("dayHoliday");
  $("period").classList.toggle("is-red-date",!isMonth&&holiday.off);
@@ -180,6 +197,7 @@ function showDate(){
 }
 
 // Move only the paper. Daily check-ins, todos, and external events stay date-bound.
+let copySheetNoticeTimer;
 const copySheetDialog=$("copySheetDialog"),copyTarget=$("copySheetDate"),copySheetHelp=$("copySheetHelp"),copySubmit=$("copySheetSubmit");
 let copySource="",copyPreview="";
 const emptyDay=()=>({ink:[],pieces:[],note:""});
@@ -243,8 +261,8 @@ $("copySheetForm").onsubmit=e=>{
   localStorage.setItem(storeKey,JSON.stringify(next)); // Both dates change together, or neither changes.
   Object.assign(local,next);history.delete(copySource);history.delete(k);
   copySheetDialog.close();date=d;view="day";journalOnly=false;showDate();setMode("browse");
-  $("copySheetNotice").textContent="已搬到這一天。要搬回去，可再修改日期。";
-  textStatus("已搬到 "+dest+"。");
+  $("copySheetNotice").textContent="日記已搬到 "+dest+"。";
+  copySheetNoticeTimer=setTimeout(()=>{$("copySheetNotice").textContent="";},3200);
   window.dispatchEvent(new Event("today-backup-changed"));
  }catch{copySubmit.disabled=true;copySheetHelp.textContent="搬移沒有完成，兩個日期都沒有變更。請確認剩餘空間後再試。";}
 };
@@ -502,6 +520,14 @@ function material(g,i,o={}){
  if(g==="notes"||g==="labels"||g==="photos")return userMaterial(g,i,o);
  if(g==="numbers"){
   a.classList.add("watercolor-sticker","collage-number");a.style.aspectRatio="1/1";
+  if(i>=oldPunctStart&&i<words.numbers.length){
+   const fresh=i>=freshDigitsStart&&i<miniPunctStart;
+   const tile=fresh?i-freshDigitsStart:i<freshDigitsStart?i-oldPunctStart:6+i-miniPunctStart;
+   const rows=fresh?9:4;
+   a.style.backgroundImage=fresh?"url(art-more-digits.webp)":"url(art-date-symbols.webp)";a.style.backgroundSize="400% "+rows*100+"%";
+   a.style.backgroundPosition=(tile%4)*100/3+"% "+Math.floor(tile/4)*100/(rows-1)+"%";
+   return a;
+  }
   const j=i%10;
   a.style.backgroundImage=i<10?"url(art-collage-numbers.webp)":i<20?"url(art-letterpress-numbers.webp)":"url(art-crayon-numbers.webp)";a.style.backgroundSize="500% 200%";
   a.style.backgroundPosition=(j%5)*25+"% "+Math.floor(j/5)*100+"%";
@@ -643,7 +669,7 @@ function renderSwatches(){
  for(const b of $("numberStyles").children)setPressed(b,b.dataset.numberStyle===numberStyle);
  const query=$("stickerSearch").value.trim().normalize("NFKC").toLocaleLowerCase();
  const items=isSticker
-  ?stickerItems.filter(o=>(cat==="all"||o.key===cat)&&(cat!=="numbers"||numberStyle==="all"||(numberStyle==="collage"?o.i<10:numberStyle==="press"?o.i>=10&&o.i<20:o.i>=20))&&(!query||(o.name+" "+o.label).normalize("NFKC").toLocaleLowerCase().includes(query)))
+  ?stickerItems.filter(o=>(cat==="all"||o.key===cat)&&(cat!=="numbers"||(numberStyle==="all"?numberFamily(o.i)!=="common":numberFamily(o.i)===numberStyle))&&(!query||(o.name+" "+o.label).normalize("NFKC").toLocaleLowerCase().includes(query)))
   :words[group].map((name,i)=>({g:group,i,name})).filter(o=>group==="stamps"?(stampCat==="all"||(stampCat==="box"?stampBox.stars.includes(o.i):stampCat==="recent"?stampBox.recent.includes(o.i):stampCat==="classic"?o.i<classicStampCount:stampCat==="mood"?o.i>=classicStampCount&&o.i<landmarkStart:stampCat==="handwritten"?o.i>=handwrittenStampStart&&o.i<dailyStampStart:stampCat==="daily"?o.i>=dailyStampStart:o.i>=landmarkStart&&o.i<handwrittenStampStart)):group==="tape"?matchesTape(o.i):true);
  if(group==="stamps"&&["box","recent"].includes(stampCat)){
   const order=stampCat==="box"?stampBox.stars:stampBox.recent;
@@ -746,6 +772,30 @@ function selectPiece(id){
  const piece=state(current).pieces.find(o=>o.id===id);
  textStatus(snugNote(piece)?"拉便利貼左右的小把手可改行寬，字不會變大；圓把手仍可旋轉縮放。":"拖中間移動，拖圓把手旋轉縮放，也可以雙指操作。");
 }
+let placedAction=null;
+const placedActions=$("placedActions");
+function showPlacedActions(o){
+ if(mode!=="decor"||placedActions.open||!state(current).pieces.includes(o))return;
+ placedAction={key:current,id:o.id};
+ $("placedActionName").textContent=pieceName(o);
+ placedActions.showModal();$("placedActionCopy").focus();
+}
+placedActions.addEventListener("close",()=>{placedAction=null;});
+$("placedActionCancel").onclick=()=>placedActions.close();
+$("placedActionCopy").onclick=()=>{
+ const entry=placedAction;
+ if(mode!=="decor"||entry?.key!==current){placedActions.close();return;}
+ const list=state(current).pieces,o=list.find(p=>p.id===entry.id);
+ if(!o){placedActions.close();return;}
+ remember();
+ const clone=JSON.parse(JSON.stringify(o));
+ do{clone.id=typeof crypto.randomUUID==="function"?crypto.randomUUID():Date.now()+"-"+Math.random();}
+ while(list.some(p=>p.id===clone.id));
+ clone.x=cap(o.x+(o.x>932?-44:44),24,976);
+ clone.y=cap(o.y+(o.y>937?-38:38),25,975);
+ list.push(clone);selected=clone.id;chosen=null;placedActions.close();
+ renderDecor();renderSwatches();if(safe()!==false)textStatus("已複製，原本的素材沒有變更。");
+};
 function renderDecor(){
  const display=state(current).pieces.map(o=>{
   const b=make("div","piece"+(o.id===selected?" selected":"")+(o.g==="tape"?" piece-tape":""));
@@ -754,6 +804,15 @@ function renderDecor(){
   const core=make("button","piece-core");core.type="button";
   core.tabIndex=mode==="decor"?0:-1;core.setAttribute("aria-label","編輯已貼的"+pieceName(o));
   core.append(material(o.g,o.i,o));
+  core.setAttribute("aria-haspopup","dialog");core.setAttribute("aria-keyshortcuts","Shift+F10");
+  core.addEventListener("keydown",e=>{
+   if(mode!=="decor"||(e.key!=="ContextMenu"&&!(e.shiftKey&&e.key==="F10")))return;
+   e.preventDefault();if(gesture)return;showPlacedActions(o);
+  });
+  core.addEventListener("contextmenu",e=>{
+   if(mode!=="decor")return;
+   e.preventDefault();if(!gesture&&!placedActions.open)showPlacedActions(o);
+  });
   core.addEventListener("pointerdown",e=>activateGesture(e,o,false));
   core.addEventListener("click",e=>{if(mode==="decor"&&(selected!==o.id||e.detail===0))selectPiece(o.id);});
   const grip=make("button","spin-grip","↻");grip.type="button";grip.tabIndex=-1;
@@ -796,15 +855,23 @@ function activateGesture(e,o,handle){
  selectPiece(o.id);
  gesture={o,node:elementFor(o.id),bounds:page.getBoundingClientRect(),points:new Map([[e.pointerId,coords(e)]]),handle,changed:false};
  phaseStart(gesture);try{page.setPointerCapture(e.pointerId);}catch{}page.dataset.gesture="true";
+ if(handle===false){
+  const g=gesture;
+  g.hold=setTimeout(()=>{
+   if(gesture!==g||g.points.size!==1||g.changed||mode!=="decor")return;
+   endGesture();showPlacedActions(o);
+  },540);
+ }
 }
 function addPointer(e){
  const g=gesture;if(!g||g.points.has(e.pointerId)||g.points.size>=2||typeof g.handle==="number")return;
- e.preventDefault();e.stopPropagation();g.points.set(e.pointerId,coords(e));phaseStart(g);page.setPointerCapture(e.pointerId);
+ clearTimeout(g.hold);e.preventDefault();e.stopPropagation();g.points.set(e.pointerId,coords(e));phaseStart(g);page.setPointerCapture(e.pointerId);
 }
 page.addEventListener("pointermove",e=>{
  const g=gesture;if(!g||!g.points.has(e.pointerId))return;
  g.points.set(e.pointerId,coords(e));const next=Array.from(g.points.values()),[a,b]=g.base,[c,d]=next;
  if(!g.changed&&g.base.every((p,i)=>Math.hypot(next[i].x-p.x,next[i].y-p.y)<3))return;
+ clearTimeout(g.hold);
  if(typeof g.handle==="number"){
   if(!g.changed){remember();g.changed=true;g.o.noteEm=baseNoteEm(g.o,g.node,g.bounds.width);g.o.noteManual=true;}
   const theta=g.anchor.spin*Math.PI/180,cos=Math.cos(theta),sin=Math.sin(theta),dx=(c.x-a.x)*cos+(c.y-a.y)*sin;
@@ -832,7 +899,7 @@ page.addEventListener("pointermove",e=>{
 });
 function endGesture(){
  if(!gesture)return;
- const g=gesture;gesture=null;delete page.dataset.gesture;
+ const g=gesture;gesture=null;clearTimeout(g.hold);delete page.dataset.gesture;
  for(const id of g.points.keys())if(page.hasPointerCapture(id))page.releasePointerCapture(id);
 }
 function pointerEnd(e){

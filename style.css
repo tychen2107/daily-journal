@@ -421,3 +421,16 @@ footer a{color:#456b7a;text-underline-offset:.18em}
 .copy-sheet-dialog input{box-sizing:border-box;max-width:100%;min-height:44px;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--border);border-radius:.5rem;padding:.32rem .55rem}
 .copy-sheet-actions{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.55rem}
 .copy-sheet-dialog #copySheetSubmit{background:var(--wash);font-weight:780}
+
+/* diary-ui38 */
+.day-meta-row{display:flex;align-items:center;justify-content:space-between;gap:.35rem;position:relative;padding:0 .7rem;color:#587085}
+.day-meta-row .day-lunar{padding:.2rem 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.day-meta-row .copy-sheet-bar{margin-left:auto;padding:0;flex:none;flex-wrap:nowrap}
+#copySheetOpen{font-size:.74rem;padding:.22rem .48rem;min-height:32px;white-space:nowrap}
+#copySheetNotice:not(:empty){position:absolute;z-index:12;inset-inline-end:.7rem;top:calc(100% + .12rem);display:block;max-width:calc(100% - 1.4rem);font-size:.77rem;line-height:1.4;color:#2d4c60;background:#edf5fa;border:1px solid #bfced7;border-radius:.45rem;padding:.35rem .55rem;pointer-events:none}
+.placed-actions{width:min(290px,calc(100vw - 36px));padding:.8rem 1rem 1rem}
+.placed-actions h2{font-size:1.04rem;margin:.2rem 0}
+.placed-actions p{font-size:.84rem;margin:.35rem 0 .8rem}
+.placed-action-buttons{display:flex;justify-content:flex-end;gap:.48rem}
+.placed-action-buttons button{min-height:40px}
+#placedActionCopy{background:var(--wash);font-weight:740}
