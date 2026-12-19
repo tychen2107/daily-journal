@@ -434,3 +434,10 @@ footer a{color:#456b7a;text-underline-offset:.18em}
 .placed-action-buttons{display:flex;justify-content:flex-end;gap:.48rem}
 .placed-action-buttons button{min-height:40px}
 #placedActionCopy{background:var(--wash);font-weight:740}
+
+/* Alphabet and short/narrow washi, append-only in the saved material list. */
+.chip-art.tape.studio-washi{clip-path:none;opacity:1;border-radius:0;background-repeat:no-repeat;mix-blend-mode:normal}
+.swatches .chip-art.tape.studio-washi{max-height:none}
+.swatches .chip-art.tape.studio-washi[data-form=short]{width:76%}
+.swatches .chip-art.alphabet-art{width:48px;max-width:100%;max-height:none}
+#letterInk button::before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--letter-ink);margin-right:.28em;vertical-align:.02em}

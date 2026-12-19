@@ -2,10 +2,27 @@
 // Use the legacy script URL, but never touch another GitHub Pages app's caches.
 const scope = new URL(self.registration.scope);
 const prefix = "tychen-daily-journal-pwa:" + scope.origin + scope.pathname + ":";
-const VERSION = "v0.45-flat1";
+const VERSION = "v0.51-flat1";
 const CACHE = prefix + VERSION;
 const files = [
   "app.js",
+  "art-letters-jelly.webp",
+  "art-letters-fabric.webp",
+  "art-letters-collage.webp",
+  "art-letters-round-tone0.webp",
+  "art-letters-round-tone1.webp",
+  "art-letters-round-tone2.webp",
+  "art-letters-round-tone3.webp",
+  "art-letters-slant-tone0.webp",
+  "art-letters-slant-tone1.webp",
+  "art-letters-slant-tone2.webp",
+  "art-letters-slant-tone3.webp",
+  "art-letters-pencil-tone0.webp",
+  "art-letters-pencil-tone1.webp",
+  "art-letters-pencil-tone2.webp",
+  "art-letters-pencil-tone3.webp",
+  "art-tapes-short.webp",
+  "art-tapes-thin.webp",
   "apple-touch-icon.png",
   "art-bird-washi-v6.webp",
   "art-cover-tit-v37.webp",

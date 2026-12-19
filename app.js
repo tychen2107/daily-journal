@@ -32,6 +32,12 @@ const craftTape=[
  ["霧海浪花","travel","jp"],["台味釉彩花磚","daily","tw"],["紫霧郵票","travel","eu"],["焦糖燕麥格","grid","modern"]
 ];
 words.tape.push(...craftTape.map(v=>v[0]));
+const miniTapeStart=words.tape.length, miniTapes=[["月下桔梗","short","plants","jp"],["深海小鯨","short","animal","jp"],["杏紅達摩","short","daily","jp"],["梅雨小傘","short","sky","jp"],["蜜糖吐司","short","daily","kr"],["抹茶兔耳","short","animal","kr"],["莓果小罐","short","daily","kr"],["淡粉小蘑菇","short","plants","kr"],["果汁派對","short","fest","us"],["深夜黑膠","short","daily","us"],["小飛船塗鴉","short","travel","us"],["汽水瓶蓋","short","daily","us"],["古書羽毛筆","short","daily","eu"],["旅行信封角","short","travel","eu"],["雛菊搪瓷","short","plants","eu"],["橄欖枝信紙","short","plants","eu"],["港口藍白帆","short","travel","tw"],["玻璃汽水","short","daily","tw"],["巷口琥珀窗","short","grid","tw"],["窗邊小燕","short","animal","tw"],["沙丘日出","short","sky","modern"],["鉛灰小月相","short","sky","modern"],["留白小豆豆","short","daily","modern"],["薄霧拱形","short","grid","modern"],["靛藍刺子細線","thin","grid","jp"],["杏茶和紙長線","thin","grid","jp"],["藤紫水引細紋","thin","fest","jp"],["淺藍砂雪","thin","sky","jp"],["草莓奶霜細線","thin","daily","kr"],["芝麻奶茶點點","thin","daily","kr"],["淡雅花苞","thin","plants","kr"],["奶油兔腳印","thin","animal","kr"],["葡萄汽水節拍","thin","daily","us"],["可樂波點細帶","thin","grid","us"],["薄荷色塗鴉細線","thin","daily","us"],["杏橘小旗串","thin","fest","us"],["小葉子書籤細帶","thin","plants","eu"],["褪色航空斜紋","thin","travel","eu"],["復古金粉點","thin","daily","eu"],["玫瑰蕾絲細條","thin","plants","eu"],["老窗框細綠格","thin","grid","tw"],["紅磚細條","thin","grid","tw"],["芒果冰糖線","thin","daily","tw"],["海線車票點線","thin","travel","tw"],["石墨手帳底線","thin","grid","modern"],["羽藍漸層細帶","thin","sky","modern"],["柔杏單線","thin","grid","modern"],["薄暮細金線","thin","grid","modern"]];
+miniTapes.push(...[["蜜桃野餐格","short","grid","kr"],["霧藍晨窗格","short","grid","modern"],["抹茶奶油格","short","grid","jp"],["紫芋小方格","short","grid","kr"],["燕麥咖啡格","short","grid","eu"],["海鹽雙細條","short","grid","modern"],["蜜橘斜斜紋","short","grid","kr"],["莓果學院條","short","grid","eu"],["藍灰直條布","short","grid","modern"],["森林斜線條","short","grid","jp"],["焦糖奶茶細條","short","grid","eu"],["磚紅復古窗格","short","grid","tw"]]);
+words.tape.push(...miniTapes.map(t=>t[0]));
+let tapeForm="all";
+const miniCounts={short:miniTapes.filter(t=>t[1]==="short").length,thin:miniTapes.filter(t=>t[1]==="thin").length};
+const miniTapePositions=[];{const slots={short:0,thin:0};for(const tape of miniTapes)miniTapePositions.push(slots[tape[1]]++);}
 const postalTones=[["磚紅印泥","#995649"],["墨藍印泥","#425c81"],["松綠印泥","#527b72"],["灰紫印泥","#76658a"],["煤灰印泥","#555455"]];
 const paperFonts=[["溫柔手寫","hand"],["清楚黑體","sans"],["復古明體","ming"],["俏皮娃娃體","doll"],["清秀行楷","flow"]];
 const fontIndex=s=>Math.max(0,paperFonts.findIndex(v=>v[1]===s));
@@ -86,6 +92,17 @@ const stickerItems=diaryStickerPacks.flatMap(([key,label,names])=>{
 });
 words.punch=["胖奇抱布偶","岩石後偷看","縮成一團睡","捧著小葉子","躲在布偶後面","靠著朋友梳毛","木頭上平衡","坐著吃點心","神氣向右拖娃娃","大大的呵欠","抱膝歪頭","伸手碰樹枝","和朋友碰碰手","石磚裡跟娃娃對看","踮腳伸手跳舞","躺在娃娃上舉手","圓肚肚坐姿","靠牆放空","胖奇坐球球","捧著娃娃的臉","跟娃娃一起抬頭"];
 stickerCats.push(["punch","胖奇"],["numbers","拼貼數字"],["pikmin","皮克敏"],["sweet","蕃薯寶寶"]);
+const alphabetGroup="pack-alphabet";
+const alphabetFamilies=[["jelly", "透色果凍"], ["fabric", "縫線布標"], ["collage", "彩色拼貼"], ["round", "圓筆"], ["slant", "微斜原子筆"], ["pencil", "細長鉛筆"]];
+const alphabetOrder=[..."ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"];
+const alphabetPalette=[["牛仔藍","#395984"],["可可棕","#744f42"],["石墨灰","#42434a"],["乾燥玫瑰","#955769"]];
+const alphabetDefaults={round:0,slant:1,pencil:2};
+const alphabetStyleOf=i=>alphabetFamilies[Math.floor(i/52)]?.[0];
+const alphabetToneFor=style=>letterInk??alphabetDefaults[style]??0;
+let letterStyle="jelly",letterCase="upper",letterInk=null;
+stickerCats.push(["alphabet","英文字母"]);
+words[alphabetGroup]=alphabetFamilies.flatMap(([id,name])=>alphabetOrder.map(letter=>name+" "+letter));
+words[alphabetGroup].forEach((name,i)=>stickerItems.push({g:alphabetGroup,i,name,key:"alphabet",label:"英文字母 "+(i%52<26?"大寫":"小寫")}));
 const digitPatterns=["鼠尾草方格","莓果小愛心","霧藍白雲","蜂蜜格紋","淡紫條紋","復古花磚","蜜桃斑點","薄荷磨石子","奶油星星","玫瑰碎花"];
 words.numbers=[...digitPatterns.map((pattern,i)=>"數字 "+i+"・"+pattern),...digitPatterns.map((_,i)=>"復古活字 "+i),...digitPatterns.map((_,i)=>"雙線蠟筆 "+i)];
 words.pikmin=["紅皮克敏","黃皮克敏","藍皮克敏","紫皮克敏","白皮克敏","岩石皮克敏","羽翅皮克敏","冰皮克敏","發光皮克敏","紅黃藍皮克敏合照"];
@@ -505,6 +522,23 @@ function atlas(group,i){
 }
 function material(g,i,o={}){
  const a=make("span","chip-art "+(g==="stickers"?"topic":g));
+ if(g===alphabetGroup&&words[alphabetGroup][i]){
+  const style=alphabetStyleOf(i),j=i%52;
+  const tone=alphabetDefaults[style]!=null?("-tone"+(Number.isInteger(o.color)&&o.color>=0&&o.color<alphabetPalette.length?o.color:alphabetDefaults[style])):"";
+  a.classList.add("watercolor-sticker","alphabet-art");a.style.aspectRatio="1/1";
+  a.style.backgroundImage="url(art-letters-"+style+tone+".webp)";
+  a.style.backgroundSize="800% 700%";a.style.backgroundPosition=(j%8)*100/7+"% "+Math.floor(j/8)*100/6+"%";
+  return a;
+ }
+ if(g==="tape"&&miniTapes[i-miniTapeStart]){
+  const form=miniTapes[i-miniTapeStart][1],pos=miniTapePositions[i-miniTapeStart],rows=miniCounts[form];
+  a.classList.add("studio-washi");a.dataset.form=form;
+  a.style.aspectRatio=form==="short"?"4/1":"12/1";
+  a.style.backgroundImage="url(art-tapes-"+form+".webp)";
+  a.style.backgroundSize="100% "+rows*100+"%";
+  a.style.backgroundPosition="0% "+(rows>1?pos*100/(rows-1):0)+"%";
+  return a;
+ }
  if(g===craftGroup){
   a.classList.add("watercolor-sticker","craft-sticker");a.style.aspectRatio="1/1";
   a.style.backgroundImage="url(art-craft-paper-stickers.webp)";
@@ -661,6 +695,13 @@ function renderSwatches(){
  for(const button of $("tapeModes").children)setPressed(button,button.dataset.kind===tapeMode);
  for(const button of $("tapeTypes").children)setPressed(button,button.dataset.theme===tapeTheme);
  for(const button of $("tapeLooks").children)setPressed(button,button.dataset.look===tapeLook);
+ $("tapeForms").hidden=group!=="tape";
+ for(const b of $("tapeForms").children)setPressed(b,b.dataset.form===tapeForm);
+ $("letterTools").hidden=!isSticker||cat!=="alphabet";
+ $("letterInk").hidden=alphabetDefaults[letterStyle]==null;
+ for(const b of $("letterStyles").children)setPressed(b,b.dataset.style===letterStyle);
+ for(const b of $("letterCases").children)setPressed(b,b.dataset.case===letterCase);
+ for(const b of $("letterInk").children)setPressed(b,+b.dataset.tone===alphabetToneFor(letterStyle));
  $("stampTypes").hidden=group!=="stamps";for(const button of $("stampTypes").children)setPressed(button,button.dataset.stamps===stampCat);
  showStampStar();
  if(isPostal){renderPostal();return;}if(custom)return;
@@ -669,7 +710,7 @@ function renderSwatches(){
  for(const b of $("numberStyles").children)setPressed(b,b.dataset.numberStyle===numberStyle);
  const query=$("stickerSearch").value.trim().normalize("NFKC").toLocaleLowerCase();
  const items=isSticker
-  ?stickerItems.filter(o=>(cat==="all"||o.key===cat)&&(cat!=="numbers"||(numberStyle==="all"?numberFamily(o.i)!=="common":numberFamily(o.i)===numberStyle))&&(!query||(o.name+" "+o.label).normalize("NFKC").toLocaleLowerCase().includes(query)))
+  ?stickerItems.filter(o=>(cat==="all"||o.key===cat)&&(o.key!=="alphabet"||(cat==="alphabet"?(alphabetStyleOf(o.i)===letterStyle&&(letterCase==="upper"?o.i%52<26:o.i%52>=26)):!!query))&&(cat!=="numbers"||(numberStyle==="all"?numberFamily(o.i)!=="common":numberFamily(o.i)===numberStyle))&&(!query||(o.name+" "+o.label).normalize("NFKC").toLocaleLowerCase().includes(query)))
   :words[group].map((name,i)=>({g:group,i,name})).filter(o=>group==="stamps"?(stampCat==="all"||(stampCat==="box"?stampBox.stars.includes(o.i):stampCat==="recent"?stampBox.recent.includes(o.i):stampCat==="classic"?o.i<classicStampCount:stampCat==="mood"?o.i>=classicStampCount&&o.i<landmarkStart:stampCat==="handwritten"?o.i>=handwrittenStampStart&&o.i<dailyStampStart:stampCat==="daily"?o.i>=dailyStampStart:o.i>=landmarkStart&&o.i<handwrittenStampStart)):group==="tape"?matchesTape(o.i):true);
  if(group==="stamps"&&["box","recent"].includes(stampCat)){
   const order=stampCat==="box"?stampBox.stars:stampBox.recent;
@@ -685,7 +726,7 @@ function renderSwatches(){
  if(isSticker)$("stickerCount").textContent=items.length+" 款";
  picker.replaceChildren(...(items.length?items.map(({g,i,name})=>{
   const b=make("button");b.type="button";b.title=name;b.setAttribute("aria-label",name);
-  setPressed(b,chosen?.g===g&&chosen?.i===i);b.append(material(g,i));
+  setPressed(b,chosen?.g===g&&chosen?.i===i);b.append(material(g,i,g===alphabetGroup?{color:alphabetToneFor(alphabetStyleOf(i))}:{}));
   let timer=0,origin,held=false;
   if(g==="stamps"){
    if(stampBox.stars.includes(i))b.classList.add("stamp-favorite");
@@ -697,7 +738,7 @@ function renderSwatches(){
   }
   b.onclick=()=>{
    if(held)return;
-   chosen={g,i};selected=null;showStampStar();
+   chosen=g===alphabetGroup?{g,i,color:alphabetToneFor(alphabetStyleOf(i))}:{g,i};selected=null;showStampStar();
    for(const btn of picker.children)setPressed(btn,btn===b);
    renderDecor();textStatus("已選「"+name+"」。"+(g==="pikmin"?"每次貼上隨機出現葉子、花苞或小花。":"點紙面貼上，可重複貼。"));
   };
@@ -705,6 +746,14 @@ function renderSwatches(){
  }):[make("p","empty-stickers",group==="stamps"&&stampCat==="box"?"還沒有收藏。長按喜歡的印章，或選取後按「收藏這款」。":group==="stamps"&&stampCat==="recent"?"蓋過的印章會出現在這裡。":"這一類找不到，試試「全部」或換個篩選。")]));
 }
 for(const b of $("numberStyles").children)b.onclick=()=>{numberStyle=b.dataset.numberStyle;chosen=null;renderSwatches();$("swatches").scrollTop=0;};
+const repaintPalette=()=>{chosen=null;renderSwatches();$("swatches").scrollTop=0;};
+function paletteButton(where,text,field,value,fn){
+ const b=make("button",null,text);b.type="button";b.dataset[field]=value;b.onclick=()=>{fn(value);repaintPalette();};$(where).append(b);return b;
+}
+for(const [id,label] of alphabetFamilies)paletteButton("letterStyles",label,"style",id,x=>letterStyle=x);
+for(const [id,label] of [["upper","大寫 A–Z"],["lower","小寫 a–z"]])paletteButton("letterCases",label,"case",id,x=>letterCase=x);
+alphabetPalette.forEach(([label,hex],i)=>paletteButton("letterInk",label,"tone",i,x=>letterInk=x).style.setProperty("--letter-ink",hex));
+for(const [id,label] of [["all","全部長度"],["short","短段"],["thin","細條"]])paletteButton("tapeForms",label,"form",id,x=>tapeForm=x);
 for(const [key,label] of stickerCats){
  const b=make("button",null,label);b.type="button";b.dataset.cat=key;
  b.onclick=()=>{cat=key;chosen=null;renderSwatches();$("swatches").scrollTop=0;textStatus(guides.decor);};
@@ -734,7 +783,7 @@ function place([x,y]){
  if(g==="pikmin"&&contents.i!==8)contents.bloom=Math.floor(Math.random()*3);
  const id=typeof crypto.randomUUID==="function"?crypto.randomUUID():Date.now()+"-"+Math.random();
  if(snugNote(contents))contents.noteEm=view==="month"?3.25:3.65;
- const w=g==="stamps"&&contents.i>=handwrittenStampStart?(view==="month"?13:22):snugNote(contents)?noteWidth(contents,contents.noteEm):g==="labels"?fitPieceText(contents.text,g,view,contents.i):g==="tape"?29:g==="postal"?(view==="month"?14:22):g==="notes"||g==="photos"?(view==="month"?24:36):(view==="month"?8:15);
+ const w=g==="stamps"&&contents.i>=handwrittenStampStart?(view==="month"?13:22):snugNote(contents)?noteWidth(contents,contents.noteEm):g==="labels"?fitPieceText(contents.text,g,view,contents.i):g==="tape"?(miniTapes[contents.i-miniTapeStart]?.[1]==="short"?(view==="month"?13:19):miniTapes[contents.i-miniTapeStart]?.[1]==="thin"?(view==="month"?23:31):29):g==="postal"?(view==="month"?14:22):g==="notes"||g==="photos"?(view==="month"?24:36):(view==="month"?8:15);
  state(current).pieces.push({...contents,id,x:cap(x,38,962),y:cap(y,27,973),w,spin:0});
  if(g==="stamps"&&validStamp(contents.i)){stampBox.recent=[contents.i,...stampBox.recent.filter(i=>i!==contents.i)].slice(0,12);saveStampBox();if(stampCat==="recent")renderSwatches();}
  selected=id;renderDecor();return safe();
@@ -1062,6 +1111,9 @@ $("postalCompose").onsubmit=e=>{
  chosen={g:"postal",i:0,text,color:+$("postalTone").value};selected=null;renderDecor();textStatus("已備好「"+text+"」郵戳，點紙面蓋章。");
 };
 function matchesTape(i){
+ const mini=miniTapes[i-miniTapeStart];
+ if(tapeForm!=="all"&&mini?.[1]!==tapeForm)return false;
+ if(mini)return tapeMode==="theme"?(tapeTheme==="all"||tapeTheme===mini[2]):(tapeLook==="all"||tapeLook===mini[3]);
  const style=craftTape[i-craftTapeStart];
  if(style)return tapeMode==="theme"?(tapeTheme==="all"||tapeTheme===style[1]):(tapeLook==="all"||tapeLook===style[2]);
  if(i===punchTape)return tapeMode==="theme"?(tapeTheme==="all"||tapeTheme==="animal"):(tapeLook==="all"||tapeLook==="kr");
