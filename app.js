@@ -12,7 +12,11 @@ const words={
  tape:["霧藍方格","奶油雛菊","白鴿藍天","淡紫波點","橄欖枝","山雀排排坐","抹茶格紋","春日櫻花","暖棕腳印","莓果格紋","白雲和藍天","貓掌排隊","霧藍手撕紙","小雨滴","蜜桃拱門","奶茶手撕紙","黃金小點","奶油票根"],
  stamps:["晴天章","多雲章","下雨章","起風章","晴間多雲章","雪花章","愛心章","星星章","完成章","重要章","開心章","音樂章"]
 };
-const {papers,frames,labelColors,presets,faces,tapes,tapeSvg,photoUrl,makePhoto}=diaryExtras;
+const {papers:originalPapers,frames,labelColors,presets,faces,tapes,tapeSvg,photoUrl}=diaryExtras;
+const nextMaterials=diaryNextMaterials;
+const bubbleStart=originalPapers.length;
+const papers=[...originalPapers,...diarySpeech.map((b,j)=>[b[0],"bubble"+j])];
+const bubbleStyle=(g,i)=>g==="notes"?diarySpeech[i-bubbleStart]:null;
 const extraStickers=["圍巾山雀","雨傘山雀","山雀貼貼","喝茶山雀","鯛魚燒","紅蘋果","奶油鬆餅","草莓蛋糕","花燈","圍巾雪人","薑餅星星","小桌曆","藍色小火車","粉色耳機","秋天楓葉","棉花糖可可","打盹橘貓","散步小狗","開花仙人掌","草莓果醬","藍色愛書","生日蠟燭","山景底片","奶油蝴蝶結禮物"];
 const extraTape=[
  ["晨霧薄藍","#cbdbe9","#7facc7","grid"],["薰衣草方格","#e1d5eb","#b898cb","plaid"],["杏奶斜紋","#f3e2ca","#dfa476","stripe"],["抹茶小點","#e1e9cf","#899c70","dots"],["草莓奶油","#f5dce2","#d68797","plaid"],["靛藍夜星","#8a9cbd","#fbebbd","dots"],
@@ -35,6 +39,10 @@ words.tape.push(...craftTape.map(v=>v[0]));
 const miniTapeStart=words.tape.length, miniTapes=[["月下桔梗","short","plants","jp"],["深海小鯨","short","animal","jp"],["杏紅達摩","short","daily","jp"],["梅雨小傘","short","sky","jp"],["蜜糖吐司","short","daily","kr"],["抹茶兔耳","short","animal","kr"],["莓果小罐","short","daily","kr"],["淡粉小蘑菇","short","plants","kr"],["果汁派對","short","fest","us"],["深夜黑膠","short","daily","us"],["小飛船塗鴉","short","travel","us"],["汽水瓶蓋","short","daily","us"],["古書羽毛筆","short","daily","eu"],["旅行信封角","short","travel","eu"],["雛菊搪瓷","short","plants","eu"],["橄欖枝信紙","short","plants","eu"],["港口藍白帆","short","travel","tw"],["玻璃汽水","short","daily","tw"],["巷口琥珀窗","short","grid","tw"],["窗邊小燕","short","animal","tw"],["沙丘日出","short","sky","modern"],["鉛灰小月相","short","sky","modern"],["留白小豆豆","short","daily","modern"],["薄霧拱形","short","grid","modern"],["靛藍刺子細線","thin","grid","jp"],["杏茶和紙長線","thin","grid","jp"],["藤紫水引細紋","thin","fest","jp"],["淺藍砂雪","thin","sky","jp"],["草莓奶霜細線","thin","daily","kr"],["芝麻奶茶點點","thin","daily","kr"],["淡雅花苞","thin","plants","kr"],["奶油兔腳印","thin","animal","kr"],["葡萄汽水節拍","thin","daily","us"],["可樂波點細帶","thin","grid","us"],["薄荷色塗鴉細線","thin","daily","us"],["杏橘小旗串","thin","fest","us"],["小葉子書籤細帶","thin","plants","eu"],["褪色航空斜紋","thin","travel","eu"],["復古金粉點","thin","daily","eu"],["玫瑰蕾絲細條","thin","plants","eu"],["老窗框細綠格","thin","grid","tw"],["紅磚細條","thin","grid","tw"],["芒果冰糖線","thin","daily","tw"],["海線車票點線","thin","travel","tw"],["石墨手帳底線","thin","grid","modern"],["羽藍漸層細帶","thin","sky","modern"],["柔杏單線","thin","grid","modern"],["薄暮細金線","thin","grid","modern"]];
 miniTapes.push(...[["蜜桃野餐格","short","grid","kr"],["霧藍晨窗格","short","grid","modern"],["抹茶奶油格","short","grid","jp"],["紫芋小方格","short","grid","kr"],["燕麥咖啡格","short","grid","eu"],["海鹽雙細條","short","grid","modern"],["蜜橘斜斜紋","short","grid","kr"],["莓果學院條","short","grid","eu"],["藍灰直條布","short","grid","modern"],["森林斜線條","short","grid","jp"],["焦糖奶茶細條","short","grid","eu"],["磚紅復古窗格","short","grid","tw"]]);
 words.tape.push(...miniTapes.map(t=>t[0]));
+const addedTapeStart=words.tape.length;
+const addedTapes=[...nextMaterials.tapes,...nextMaterials.photo];
+const fairyTape=x=>!!x&&/storybook|toy-box|pastel-sea|sanrio|frost-window|balloons-pastel|kitchen-apron|woods-|stitch-hibiscus|alice-teaparty|rapunzel-braid|three-circle-mouse|mouse-gingham-bow|toy-cowboy/.test(x.file);
+words.tape.push(...addedTapes.map(x=>x.title));
 let tapeForm="all";
 const miniCounts={short:miniTapes.filter(t=>t[1]==="short").length,thin:miniTapes.filter(t=>t[1]==="thin").length};
 const miniTapePositions=[];{const slots={short:0,thin:0};for(const tape of miniTapes)miniTapePositions.push(slots[tape[1]]++);}
@@ -47,6 +55,8 @@ words.stamps.push(...faces.map(([label])=>label+"心情章"));
 const landmarkStart=words.stamps.length;words.stamps.push(...tapeStyle.landmarks.map(v=>v[0]+"郵戳"));
 const handwrittenStampStart=words.stamps.length;words.stamps.push(...["讚", "累", "開心", "加油", "辛苦了", "完成", "想放空", "慢慢來", "好幸福", "睡飽了", "不想動", "今天很棒"].map(v=>v+"手寫章"));
 const dailyStampStart=words.stamps.length;words.stamps.push(...["下班了", "放假囉", "發薪日", "買到了", "吃飽飽", "喝一杯", "出門玩", "宅在家", "今天好順", "改天再說", "電量不足", "有夠可愛"].map(v=>v+"手寫章"));
+const addedStampStart=words.stamps.length;
+words.stamps.push(...nextMaterials.stamps.map(x=>x.title));
 const modeNames={notes:"便利貼",labels:"標籤",photos:"照片",postal:"地名郵戳"};
 const compositionGroups=new Set(["notes","labels","photos"]);
 const editableExtras=new Set(Object.keys(modeNames));
@@ -67,7 +77,7 @@ function tapeImage(type,bg,ink){
  const string='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 50"><defs><pattern id="p" width="'+w+'" height="'+h+'" patternUnits="userSpaceOnUse"><g stroke="'+ink+'" fill="'+ink+'">'+shape+'</g></pattern></defs><path d="M0 0h300v50H0z" fill="'+bg+'"/><path d="M0 0h300v50H0z" fill="url(#p)"/></svg>';
  return 'url("data:image/svg+xml,'+encodeURIComponent(string)+'")';
 }
-const stickerCats=[["all","全部"],...diaryStickerPacks.map(([key,label])=>[key,label])];
+const stickerCats=[["all","全部"],["photo-decor","照片裝飾"],...diaryStickerPacks.map(([key,label])=>[key,label])];
 // Preserve the old atlas IDs for stickers already placed on any page. Each
 // visible design lives in one category; the classic favorites follow the new set.
 const classic={
@@ -126,13 +136,28 @@ words.sweet.forEach((name,i)=>stickerItems.push({g:"sweet",i,name,key:"sweet",la
 words.pikmin.forEach((name,i)=>{if(i!==8)stickerItems.push({g:"pikmin",i,name,key:"pikmin",label:"Pikmin 皮克敏 水彩"});});
 numberOrder.forEach(i=>stickerItems.push({g:"numbers",i,name:words.numbers[i],key:"numbers",label:"拼貼 剪紙 數字 日期 紀念 標點"}));
 words.punch.forEach((name,i)=>stickerItems.push({g:"punch",i,name,key:"punch",label:"日本獼猴 胖奇 Punchi 猴子"}));
+ // Keep the original tape-group IDs so previously placed photo overlays survive upgrades.
+ const photoDecorStart=addedTapeStart+nextMaterials.tapes.length;
+ const photoDecorRows=nextMaterials.photo.map((asset,j)=>({
+  g:"tape",i:photoDecorStart+j,name:asset.title,key:"photo-decor",label:"照片裝飾 照片邊角 紙袋 光影 相框 布標 窗框 底片"
+ }));
+ if(photoDecorRows.length)stickerItems.unshift(...photoDecorRows);
+
 const craftGroup="pack-paper-goods";
 words[craftGroup]=["歪頭看你山雀","雪枝午睡山雀","橘貓的午睡墊","叼小花的柴犬","焙茶格紋杯","草莓生乳捲","翻開的小手帳","莓紅封蠟信","粉色小波斯菊","藍雨傘與雨靴","復古釉彩花磚","海邊小燈塔"];
 const craftCats=["birds","birds","cats","dogs","food","food","daily","daily","plants","weather","daily","travel"];
 stickerItems.unshift(...words[craftGroup].map((name,i)=>({g:craftGroup,i,name,key:craftCats[i],label:"日常小紙物 水彩 手繪 "+(stickerCats.find(([key])=>key===craftCats[i])?.[1]||"")})));
+const plushGroups={
+  "pack-toy-sanrio":["三麗鷗",3,3,["大耳狗","Hello Kitty","美樂蒂","庫洛米","布丁狗","帕恰狗","酷企鵝","大眼蛙","雙星仙子","大耳狗・笑眼","Hello Kitty・午睡","美樂蒂・笑眼","庫洛米・眨眼","布丁狗・午睡","帕恰狗・眨眼","酷企鵝・驚訝","大眼蛙・開懷","雙星仙子・午睡"]],
+  "pack-toy-popmart":["泡泡瑪特",3,2,["SKULLPANDA","DIMOO","CHAKA","星星人","MOLLY","SKULLPANDA・眨眼","DIMOO・黑髮小雲","CHAKA・閉眼","星星人・微笑","MOLLY・皺眉"]]
+};
+for(const [g,[label,, ,names]] of Object.entries(plushGroups)){
+  stickerCats.push([g,label]); words[g]=names;
+  names.forEach((name,i)=>stickerItems.push({g,i,name,key:g,label:label+" 趴姿 糰子 "+(name==="大耳狗"?"Cinnamoroll":name==="Hello Kitty"?"Kitty 凯蒂貓":name==="星星人"?"Twinkle Twinkle":"")}));
+}
 const guides={browse:"點日期翻進手帳。瀏覽時貼好的素材不會移動。",ink:"在紙上用手指寫或畫。要滑頁時，先切回「瀏覽」。",decor:"先挑一款，再點紙上要貼的位置。貼好可以拖動。"};
 let numberStyle="all";
-let mode="browse",brush="marker",size=1,hue={pen:0,marker:0},group="sticker",cat="birds",chosen=null,selected=null,stroke=null,gesture=null,stampCat="all",configureId=null,configurePage=null,manageOpen=false,tapeTheme="all",tapeLook="all",tapeMode="look",inkTask="draw",inkIndex=-1;
+let mode="browse",brush="marker",borderId="dash",borderTintColor="",size=1,hue={pen:0,marker:0},group="sticker",cat="birds",chosen=null,selected=null,stroke=null,gesture=null,stampCat="all",configureId=null,configurePage=null,manageOpen=false,tapeTheme="all",tapeLook="all",tapeMode="theme",inkTask="draw",inkIndex=-1;
 let now=new Date(),date=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12),view="month",current=null,journalOnly=false;
 const local=(()=>{try{const v=JSON.parse(localStorage.getItem(storeKey)||"{}");return v&&typeof v==="object"&&!Array.isArray(v)?v:{};}catch{return {};}})();
 const history=new Map();
@@ -186,6 +211,27 @@ function renderGoogleEvents(){
   }));
  }
 }
+function paintDayHoliday(isMonth){
+ const holiday=TaiwanHolidays.forDate(dkey(date),date.getDay()),holidayLine=$("dayHoliday");
+ $("period").classList.toggle("is-red-date",!isMonth&&holiday.off);
+ holidayLine.hidden=isMonth||!holiday.short;
+ holidayLine.textContent=holiday.name;
+ holidayLine.classList.toggle("is-makeup-workday",!holiday.off&&!!holiday.short);
+}
+function updateHolidayCoverage(){
+ const note=$("holidayCoverage");
+ if(note){
+  const y=date.getFullYear();
+  note.textContent=y>2027&&!TaiwanHolidays.hasYear(y)
+   ?"（"+y+" 年尚未載入官方資料，暫以週末標示）"
+   :"";
+ }
+}
+window.addEventListener("diary-official-holidays",()=>{
+ updateHolidayCoverage();
+ if(view==="month"){renderGrid();renderGoogleEvents();}
+ else paintDayHoliday(false);
+});
 function showDate(){
  manageOpen=false;inkIndex=-1;if($("editMaterial").open)$("editMaterial").close();
  date=new Date(date.getFullYear(),date.getMonth(),date.getDate(),12);current=pageKey();selected=null;chosen=null;stroke=null;endGesture();
@@ -195,16 +241,15 @@ function showDate(){
  $("copySheetBar").hidden=isMonth||journalOnly;
  clearTimeout(copySheetNoticeTimer);$("copySheetNotice").textContent="";
  $("period").textContent=isMonth?(date.getMonth()+1)+" 月":(date.getMonth()+1)+" 月 "+date.getDate()+" 日";
- const holiday=TaiwanHolidays.forDate(dkey(date),date.getDay()),holidayLine=$("dayHoliday");
- $("period").classList.toggle("is-red-date",!isMonth&&holiday.off);
- holidayLine.hidden=isMonth||!holiday.short;
- holidayLine.textContent=holiday.name;
- holidayLine.classList.toggle("is-makeup-workday",!holiday.off&&!!holiday.short);
+ paintDayHoliday(isMonth);
  const moonLine=$("dayLunar");
  moonLine.textContent=isMonth?'':lunarFull(date);moonLine.hidden=!moonLine.textContent;
  $("year").textContent=date.getFullYear();$("weekdays").hidden=!isMonth;$("dategrid").hidden=!isMonth;$("daypaper").hidden=isMonth;page.dataset.view=view;
  setPressed($("month"),isMonth);setPressed($("day"),!isMonth&&!journalOnly);setPressed($("journalTab"),journalOnly);
  $("diaryFolio").hidden=journalOnly;$("diaryTools").hidden=journalOnly;
+ updateHolidayCoverage();
+ // December's grid can show days from the following January.
+ void TaiwanHolidays.refreshFor(isMonth&&date.getMonth()===11?date.getFullYear()+1:date.getFullYear());
  if(isMonth)renderGrid();
  else $("daynote").value=doc.note||"";
  renderLittleJournal();
@@ -421,42 +466,72 @@ function deleteInk(i){
 }
 $("inkRemove").onclick=()=>deleteInk(inkIndex);
 $("inkPick").onchange=e=>{inkIndex=+e.target.value;renderBrush();renderInk();};
+const borderSelect=$("borderPattern");
+for(const [key,title] of TapeBorder.items){const o=make("option",null,title);o.value=key;borderSelect.append(o);}
+const isBorder=line=>line?.kind==="pen"&&TapeBorder.has(line.border);
+const brushWidths=(kind,pattern)=>kind==="marker"?markerWidth:TapeBorder.has(pattern)?TapeBorder.widths:penWidth;
+function inkLabel(line){return line.kind==="marker"?"螢光筆":isBorder(line)?"裝飾筆・"+TapeBorder.label(line.border):"細字筆";}
 function renderBrush(){
  for(const [id,k] of [["inkDraw","draw"],["inkSelect","select"],["inkErase","erase"]])setPressed($(id),inkTask===k);
  const isEdit=inkTask==="select",arr=state(current).ink,currentLine=isEdit?arr[inkIndex]:null;
  $("inkEditPanel").hidden=!isEdit;$("inkRemove").disabled=!currentLine;
  $("inkPick").replaceChildren(make("option",null,"請選擇一筆"));
  $("inkPick").firstElementChild.value="-1";
- if(isEdit){for(let i=arr.length-1;i>=0;i--){const o=make("option",null,"第 "+(i+1)+" 筆・"+(arr[i].kind==="marker"?"螢光筆":"細字筆"));o.value=i;$("inkPick").append(o);} $("inkPick").value=String(inkIndex);}
+ if(isEdit){for(let i=arr.length-1;i>=0;i--){const o=make("option",null,"第 "+(i+1)+" 筆・"+inkLabel(arr[i]));o.value=i;$("inkPick").append(o);} $("inkPick").value=String(inkIndex);}
  $("brushOptions").hidden=inkTask==="erase"||(isEdit&&!currentLine);
  $("brushColor").hidden=$("colors").hidden=$("brushOptions").hidden;
- $("plain").disabled=$("marker").disabled=isEdit&&!currentLine;
- const kind=currentLine?.kind==="marker"?"marker":currentLine?"pen":brush;
- const widths=kind==="marker"?markerWidth:penWidth;
- setPressed($("plain"),kind==="pen");setPressed($("marker"),kind==="marker");
+ $("plain").disabled=$("marker").disabled=$("borderBrush").disabled=isEdit&&!currentLine;
+ const kind=currentLine?.kind==="marker"?"marker":currentLine?"pen":brush==="marker"?"marker":"pen";
+ const pattern=currentLine?(isBorder(currentLine)?currentLine.border:""):(brush==="border"?borderId:"");
+ const widths=brushWidths(kind,pattern);
+ setPressed($("plain"),kind==="pen"&&!pattern);setPressed($("marker"),kind==="marker");setPressed($("borderBrush"),!!pattern);
+ $("borderBrushOptions").hidden=$("brushOptions").hidden||!pattern;
+ if(pattern)borderSelect.value=pattern;
  for(const b of document.querySelectorAll("[data-size]"))setPressed(b,currentLine?widths[+b.dataset.size]===currentLine.width:+b.dataset.size===size);
- const active=currentLine?.color||colors[kind][hue[kind]][1];
- $("brushColor").textContent="目前筆色："+(colors[kind].find(([,c])=>c===active)?.[0]||"原本的顏色");
+ const active=pattern?(currentLine?TapeBorder.tint(currentLine):borderTintColor):currentLine?.color||colors[kind][hue[kind]][1];
+ if(pattern)$("borderBrushPreview").replaceChildren(TapeBorder.preview(document,pattern,active,currentLine?.width??widths[size]));
+ $("brushColor").textContent="目前筆色："+(pattern&&!active?"原圖配色":colors[kind].find(([,c])=>c===active)?.[0]||"原本的顏色");
  $("colors").classList.toggle("marker",kind==="marker");
  $("colors").replaceChildren(...colors[kind].map(([label,c],i)=>{
   const b=make("button"),dot=make("i");b.type="button";b.setAttribute("aria-label",label);b.title=label;setPressed(b,c===active);dot.style.setProperty("--pen-color",c);b.append(dot);
-  b.onclick=()=>{if(isEdit)editInk({color:c});else{hue[kind]=i;renderBrush();}};return b;
+  b.onclick=()=>{if(isEdit)editInk({color:c,...(pattern?{borderTint:c}:{})});else{if(pattern)borderTintColor=c;else hue[kind]=i;renderBrush();}};return b;
  }));
- textStatus(inkTask==="erase"?"點筆畫就擦掉那一整筆；貼紙不會被擦掉。":isEdit?currentLine?"已選取一筆，可以改筆色、粗細或筆型。":"點紙上的筆畫，或從清單選一筆。":guides.ink);
+ if(pattern){
+  const b=make("button","brush-natural"),dot=make("i");b.type="button";b.title="原圖配色";b.setAttribute("aria-label","原圖配色");setPressed(b,!active);b.append(dot);
+  b.onclick=()=>{if(isEdit)editInk({borderTint:"natural"});else{borderTintColor="";renderBrush();}};
+  $("colors").prepend(b);
+ }
+ textStatus(inkTask==="erase"?"點筆畫就擦掉那一整筆；貼紙不會被擦掉。":isEdit?currentLine?"已選取一筆，可以改筆色、粗細或筆型。":"點紙上的筆畫，或從清單選一筆。":pattern?"沿著想裝飾的位置拖曳；圖案會跟著筆跡排出來。":guides.ink);
 }
 function pickBrush(k){
  const line=inkTask==="select"?state(current).ink[inkIndex]:null;
- if(line){if(line.kind!==k)editInk({kind:k,width:(k==="marker"?markerWidth:penWidth)[1]});}
+ if(line){
+  const kind=k==="marker"?"marker":"pen",pattern=k==="border"?borderId:"";
+  if(k==="border"&&isBorder(line))return;
+  if(line.kind!==kind||(line.border||"")!==pattern)editInk({kind,border:pattern||undefined,borderTint:pattern?"natural":undefined,width:brushWidths(kind,pattern)[1]});
+ }
  else{brush=k;renderBrush();}
 }
 $("plain").onclick=()=>pickBrush("pen");$("marker").onclick=()=>pickBrush("marker");
+$("borderBrush").onclick=()=>pickBrush("border");
+borderSelect.onchange=()=>{
+ const pattern=borderSelect.value;if(!TapeBorder.has(pattern))return;
+ borderId=pattern;
+ const line=inkTask==="select"?state(current).ink[inkIndex]:null;
+ if(isBorder(line)&&line.border!==pattern)editInk({border:pattern});
+ else renderBrush();
+};
 for(const b of document.querySelectorAll("[data-size]"))b.onclick=()=>{
  const line=inkTask==="select"?state(current).ink[inkIndex]:null;
- if(line)editInk({width:(line.kind==="marker"?markerWidth:penWidth)[+b.dataset.size]});
+ if(line)editInk({width:brushWidths(line.kind,line.border)[+b.dataset.size]});
  else{size=+b.dataset.size;renderBrush();}
 };
 const markerWidth=[10,20,33],penWidth=[1.6,3.2,6.2];
-function drawLine(s){
+function drawLine(s,decorate=true,live=false){
+ if(decorate&&isBorder(s)){
+  const art=TapeBorder.draw(document,s,page.clientWidth,page.clientHeight,live?108:212);
+  if(art)return art;
+ }
  const el=document.createElementNS(svgNS,"polyline");const points=s.points.length===1?[s.points[0],[s.points[0][0]+.15,s.points[0][1]+.15]]:s.points;
  el.setAttribute("points",points.map(p=>p.join(",")).join(" "));
  el.setAttribute("fill","none");el.setAttribute("stroke",s.color);
@@ -467,10 +542,10 @@ function renderInk(){
  hi.replaceChildren();pen.replaceChildren();
  state(current).ink.forEach((s,i)=>{
   const target=s.kind==="marker"?hi:pen;
-  if(mode==="ink"&&inkTask==="select"&&i===inkIndex){const halo=drawLine({...s,width:s.width+6,color:"#6589ad"});halo.setAttribute("opacity",".55");halo.setAttribute("stroke-dasharray","2 3");pen.append(halo);}
+  if(mode==="ink"&&inkTask==="select"&&i===inkIndex){const halo=drawLine({...s,width:s.width+6,color:"#6589ad"},false);halo.setAttribute("opacity",".55");halo.setAttribute("stroke-dasharray","2 3");pen.append(halo);}
   target.append(drawLine(s));
  });
- if(stroke)(stroke.kind==="marker"?hi:pen).append(drawLine(stroke));
+ if(stroke)(stroke.kind==="marker"?hi:pen).append(drawLine(stroke,true,true));
 }
 function point(e,r){return [Math.round(cap((e.clientX-r.left)/r.width,0,1)*1000),Math.round(cap((e.clientY-r.top)/r.height,0,1)*1000)];}
 overlay.addEventListener("pointerdown",e=>{
@@ -485,7 +560,8 @@ overlay.addEventListener("pointerdown",e=>{
   captureBounds=null;return;
  }
  overlay.setPointerCapture(e.pointerId);
- stroke={pointer:e.pointerId,kind:brush,color:colors[brush][hue[brush]][1],width:(brush==="marker"?markerWidth:penWidth)[size],points:[point(e,captureBounds)]};renderInk();
+ const kind=brush==="marker"?"marker":"pen",pattern=brush==="border"?borderId:"";
+ stroke={pointer:e.pointerId,kind,color:pattern?(borderTintColor||colors.pen[0][1]):colors[kind][hue[kind]][1],width:brushWidths(kind,pattern)[size],points:[point(e,captureBounds)],...(pattern?{border:pattern,borderTint:borderTintColor||"natural"}:{})};renderInk();
 });
 overlay.addEventListener("pointermove",e=>{
  if(!stroke||stroke.pointer!==e.pointerId)return;
@@ -493,17 +569,25 @@ overlay.addEventListener("pointermove",e=>{
   const p=point(event,captureBounds),last=stroke.points.at(-1);
   if((p[0]-last[0])**2+(p[1]-last[1])**2>=2&&stroke.points.length<2000)stroke.points.push(p);
  }
- const target=(stroke.kind==="marker"?hi:pen);
- if(target.lastChild)target.replaceChild(drawLine(stroke),target.lastChild);
+ if(isBorder(stroke)){
+  if(!borderLiveFrame)borderLiveFrame=requestAnimationFrame(()=>{borderLiveFrame=0;if(stroke&&pen.lastChild)pen.replaceChild(drawLine(stroke,true,true),pen.lastChild);});
+ }else{
+  const target=(stroke.kind==="marker"?hi:pen);if(target.lastChild)target.replaceChild(drawLine(stroke),target.lastChild);
+ }
 });
+let borderLiveFrame=0;
 function stopInk(e,cancelled){
  if(!stroke||stroke.pointer!==e.pointerId)return;
+ if(borderLiveFrame){cancelAnimationFrame(borderLiveFrame);borderLiveFrame=0;}
  if(!cancelled){remember();const {pointer,...real}=stroke;state(current).ink.push(real);}
  stroke=null;captureBounds=null;renderInk();if(!cancelled)safe();
 }
 overlay.addEventListener("pointerup",e=>stopInk(e,false));
 overlay.addEventListener("pointercancel",e=>stopInk(e,true));
 overlay.addEventListener("lostpointercapture",e=>stopInk(e,true));
+const reflowBorders=()=>{if(state(current).ink.some(isBorder)||isBorder(stroke))renderInk();};
+if("ResizeObserver" in window)new ResizeObserver(reflowBorders).observe(page);
+else window.addEventListener("resize",reflowBorders);
 function atlas(group,i){
  if(group==="mini"){
   const [cx,cy]=[[113,319,519,718,916][i%5],[203,442,674,910,1153,1387][Math.floor(i/5)]];
@@ -521,7 +605,29 @@ function atlas(group,i){
  return [cx-151,cy-25,302,50];
 }
 function material(g,i,o={}){
+ const asset=g==="tape"?addedTapes[i-addedTapeStart]:g==="stamps"?nextMaterials.stamps[i-addedStampStart]:null;
+ if(asset){
+  const a=make("span","chip-art next-art"+(g==="tape"?" next-tape":" next-stamp"));
+  a.style.aspectRatio=String(asset.ratio||1);
+  a.style.backgroundImage="url("+asset.file+")";
+  if(asset.form)a.dataset.form=asset.form;
+  if(asset.detail)a.dataset.detail="true";
+  if(asset.cutout)a.dataset.cutout="true";
+  if(g==="tape"&&i>=addedTapeStart+nextMaterials.tapes.length)a.classList.add("next-photo-art");
+  if(/-light-/.test(asset.file))a.dataset.overlay="light";
+  return a;
+ }
  const a=make("span","chip-art "+(g==="stickers"?"topic":g));
+ if(Object.hasOwn(plushGroups,g)&&words[g]?.[i]){
+  const [,cols,rows]=plushGroups[g];
+  a.classList.add("watercolor-sticker","plush-loaf-art");
+  a.style.aspectRatio="1/1";
+  const base=g==="pack-toy-sanrio"?9:5, more=i>=base, tile=more?i-base:i;
+  a.style.backgroundImage="url(art-toys-"+g.slice(9)+(more?"-plus":"")+".webp)";
+  a.style.backgroundSize=(cols*100)+"% "+(rows*100)+"%";
+  a.style.backgroundPosition=((tile%cols)*100/(cols-1))+"% "+(Math.floor(tile/cols)*100/(rows-1))+"%";
+  return a;
+ }
  if(g===alphabetGroup&&words[alphabetGroup][i]){
   const style=alphabetStyleOf(i),j=i%52;
   const tone=alphabetDefaults[style]!=null?("-tone"+(Number.isInteger(o.color)&&o.color>=0&&o.color<alphabetPalette.length?o.color:alphabetDefaults[style])):"";
@@ -690,7 +796,7 @@ function renderSwatches(){
  const picker=$("swatches"),isSticker=group==="sticker";
  const custom=compositionGroups.has(group),isPostal=group==="stamps"&&stampCat==="name";
  $("composition").hidden=!custom;$("textCompose").hidden=!custom||group==="photos";$("photoCompose").hidden=group!=="photos";picker.hidden=custom||isPostal;$("postalCompose").hidden=!isPostal;
- $("stickerTools").hidden=!isSticker;picker.dataset.group=group;
+ $("stickerTools").hidden=!isSticker;picker.dataset.group=group;picker.dataset.stickerCat=isSticker?cat:"";
  $("tapeFilters").hidden=group!=="tape";$("tapeTypes").hidden=tapeMode!=="theme";$("tapeLooks").hidden=tapeMode!=="look";
  for(const button of $("tapeModes").children)setPressed(button,button.dataset.kind===tapeMode);
  for(const button of $("tapeTypes").children)setPressed(button,button.dataset.theme===tapeTheme);
@@ -711,16 +817,15 @@ function renderSwatches(){
  const query=$("stickerSearch").value.trim().normalize("NFKC").toLocaleLowerCase();
  const items=isSticker
   ?stickerItems.filter(o=>(cat==="all"||o.key===cat)&&(o.key!=="alphabet"||(cat==="alphabet"?(alphabetStyleOf(o.i)===letterStyle&&(letterCase==="upper"?o.i%52<26:o.i%52>=26)):!!query))&&(cat!=="numbers"||(numberStyle==="all"?numberFamily(o.i)!=="common":numberFamily(o.i)===numberStyle))&&(!query||(o.name+" "+o.label).normalize("NFKC").toLocaleLowerCase().includes(query)))
-  :words[group].map((name,i)=>({g:group,i,name})).filter(o=>group==="stamps"?(stampCat==="all"||(stampCat==="box"?stampBox.stars.includes(o.i):stampCat==="recent"?stampBox.recent.includes(o.i):stampCat==="classic"?o.i<classicStampCount:stampCat==="mood"?o.i>=classicStampCount&&o.i<landmarkStart:stampCat==="handwritten"?o.i>=handwrittenStampStart&&o.i<dailyStampStart:stampCat==="daily"?o.i>=dailyStampStart:o.i>=landmarkStart&&o.i<handwrittenStampStart)):group==="tape"?matchesTape(o.i):true);
+  :words[group].map((name,i)=>({g:group,i,name})).filter(o=>group==="stamps"?(stampCat==="all"||(stampCat==="box"?stampBox.stars.includes(o.i):stampCat==="recent"?stampBox.recent.includes(o.i):stampCat==="classic"?o.i<classicStampCount:stampCat==="mood"?o.i>=classicStampCount&&o.i<landmarkStart:stampCat==="handwritten"?o.i>=handwrittenStampStart&&o.i<dailyStampStart:stampCat==="daily"?o.i>=dailyStampStart&&o.i<addedStampStart:o.i>=landmarkStart&&o.i<handwrittenStampStart)):group==="tape"?matchesTape(o.i):true);
  if(group==="stamps"&&["box","recent"].includes(stampCat)){
   const order=stampCat==="box"?stampBox.stars:stampBox.recent;
   items.sort((a,b)=>order.indexOf(a.i)-order.indexOf(b.i));
  }
  if(group==="tape"){
-  const fresh=items.findIndex(o=>o.i===punchTape);
-  if(fresh>0)items.unshift(...items.splice(fresh,1));
-  const craft=items.filter(o=>o.i>=craftTapeStart);
-  if(craft.length)items.splice(0,items.length,...craft,...items.filter(o=>o.i<craftTapeStart));
+  // Lead with this release's tapes in the catch-all; never change the IDs already stored in diaries.
+  const rank=i=> i>=addedTapeStart?(fairyTape(addedTapes[i-addedTapeStart])?0:1):i===punchTape?2:i>=craftTapeStart?3:4;
+  items.sort((a,b)=>rank(a.i)-rank(b.i));
  }
  if(group==="tape")$("tapeCount").textContent=items.length===words.tape.length?"共 "+items.length+" 款":items.length+" / "+words.tape.length+" 款";
  if(isSticker)$("stickerCount").textContent=items.length+" 款";
@@ -761,7 +866,7 @@ for(const [key,label] of stickerCats){
 }
 $("stickerSearch").addEventListener("input",()=>{chosen=null;renderSwatches();$("swatches").scrollTop=0;});
 for(const b of $("tabs").children)b.onclick=()=>{if(group!==b.dataset.group){group=b.dataset.group;resetComposer();}chosen=null;renderSwatches();$("swatches").scrollTop=0;textStatus(guides.decor);};
-const snugNote=o=>o?.g==="notes"&&o.fit==="snug";
+const snugNote=o=>o?.g==="notes"&&!bubbleStyle(o.g,o.i)&&o.fit==="snug";
 const noteEm=o=>Number.isFinite(o?.noteEm)&&o.noteEm>=.2&&o.noteEm<=25?o.noteEm:null;
 const measureNote=document.createElement("canvas").getContext("2d");
 function noteWidth(o,em){
@@ -783,7 +888,7 @@ function place([x,y]){
  if(g==="pikmin"&&contents.i!==8)contents.bloom=Math.floor(Math.random()*3);
  const id=typeof crypto.randomUUID==="function"?crypto.randomUUID():Date.now()+"-"+Math.random();
  if(snugNote(contents))contents.noteEm=view==="month"?3.25:3.65;
- const w=g==="stamps"&&contents.i>=handwrittenStampStart?(view==="month"?13:22):snugNote(contents)?noteWidth(contents,contents.noteEm):g==="labels"?fitPieceText(contents.text,g,view,contents.i):g==="tape"?(miniTapes[contents.i-miniTapeStart]?.[1]==="short"?(view==="month"?13:19):miniTapes[contents.i-miniTapeStart]?.[1]==="thin"?(view==="month"?23:31):29):g==="postal"?(view==="month"?14:22):g==="notes"||g==="photos"?(view==="month"?24:36):(view==="month"?8:15);
+ const w=bubbleStyle(g,contents.i)?(view==="month"?24:36):g==="tape"&&addedTapes[contents.i-addedTapeStart]?(addedTapes[contents.i-addedTapeStart].width||28):g==="stamps"&&contents.i>=handwrittenStampStart?(view==="month"?13:22):snugNote(contents)?noteWidth(contents,contents.noteEm):g==="labels"?fitPieceText(contents.text,g,view,contents.i):g==="tape"?(miniTapes[contents.i-miniTapeStart]?.[1]==="short"?(view==="month"?13:19):miniTapes[contents.i-miniTapeStart]?.[1]==="thin"?(view==="month"?23:31):29):g==="postal"?(view==="month"?14:22):g==="notes"||g==="photos"?(view==="month"?24:36):(view==="month"?8:15);
  state(current).pieces.push({...contents,id,x:cap(x,38,962),y:cap(y,27,973),w,spin:0});
  if(g==="stamps"&&validStamp(contents.i)){stampBox.recent=[contents.i,...stampBox.recent.filter(i=>i!==contents.i)].slice(0,12);saveStampBox();if(stampCat==="recent")renderSwatches();}
  selected=id;renderDecor();return safe();
@@ -902,7 +1007,7 @@ function activateGesture(e,o,handle){
  if(gesture){if(gesture.points.size===1)addPointer(e);return;}
  e.preventDefault();e.stopPropagation();
  selectPiece(o.id);
- gesture={o,node:elementFor(o.id),bounds:page.getBoundingClientRect(),points:new Map([[e.pointerId,coords(e)]]),handle,changed:false};
+ gesture={o,node:elementFor(o.id),editTap:handle===false&&!!bubbleStyle(o.g,o.i),bounds:page.getBoundingClientRect(),points:new Map([[e.pointerId,coords(e)]]),handle,changed:false};
  phaseStart(gesture);try{page.setPointerCapture(e.pointerId);}catch{}page.dataset.gesture="true";
  if(handle===false){
   const g=gesture;
@@ -957,6 +1062,7 @@ function pointerEnd(e){
  if(g.points.size){g.handle=false;phaseStart(g);return;}
  const changed=g.changed;endGesture();
  if(changed){renderDecor();safe();}
+ else if(e.type==="pointerup"&&g.editTap&&mode==="decor")$("quickChange").click();
 }
 page.addEventListener("pointerup",pointerEnd);
 page.addEventListener("pointercancel",pointerEnd);
@@ -988,6 +1094,22 @@ window.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.
 
 function userMaterial(g,i,o){
  const art=make("span","chip-art user-material");
+ const bubble=bubbleStyle(g,i);
+ if(bubble){
+  const [,fill,line,d]=bubble;
+  art.classList.add("speech-paper","type-"+paperFonts[fontIndex(o.font)][1]);
+  const svg=document.createElementNS(svgNS,"svg");
+  svg.setAttribute("viewBox","0 0 100 78");svg.setAttribute("aria-hidden","true");
+  const shape=document.createElementNS(svgNS,"path");
+  shape.setAttribute("d",d);shape.setAttribute("fill",fill);shape.setAttribute("fill-opacity",".8");
+  shape.setAttribute("stroke",line);shape.setAttribute("stroke-opacity",".72");shape.setAttribute("stroke-width",".65");
+  svg.append(shape);art.append(svg);
+  const content=make("span","paper-text",o.text||"");
+  const len=Array.from(o.text||"").length, lines=(o.text||"").split("\n").length;
+  art.style.setProperty("--speech-size",Math.max(6.1,Math.min(13.4,54/Math.sqrt(Math.max(1,len)),42/lines))+"cqw");
+  art.style.color=labelColors[o.color]?.[1]||"#413747";art.append(content);
+  return art;
+ }
  if(g==="photos"){
   const k=frames[i]?.[1]||"instant";
   art.classList.add("photo-material","frame-"+k);
@@ -1029,13 +1151,15 @@ for(const title of presets){
  b.onclick=()=>{$("composeText").value=title;$("textCompose").requestSubmit();};$("presetTags").append(b);
 }
 function composerPiece(sample){
- const tag=group==="labels",raw=$("composeText").value.trim(),val=sample?(tag?"演唱會":"備忘錄"):raw;
+ const tag=group==="labels",bubble=bubbleStyle(group,+$("paperStyle").value),raw=$("composeText").value.trim(),val=sample?(tag?"演唱會":"備忘錄"):raw;
  const text=tag?val.replace(/\s+/gu," ").slice(0,12):val.slice(0,90);
- return {g:group,i:+$("paperStyle").value,color:+$("composeColor").value,font:paperFonts[+$("composeFont").value]?.[1]||"hand",fit:tag?"snug":$("composeFit").value,text};
+ return {g:group,i:+$("paperStyle").value,color:+$("composeColor").value,font:paperFonts[+$("composeFont").value]?.[1]||"hand",fit:bubble?"pad":tag?"snug":$("composeFit").value,text};
 }
 function previewText(){
  if(!["notes","labels"].includes(group))return;
- const o=composerPiece(!$("composeText").value.trim());
+ const bubble=!!bubbleStyle(group,+$("paperStyle").value);
+ $("composeText").required=!bubble;$("composeFitWrap").hidden=group==="labels"||bubble;
+ const o=composerPiece(!bubble&&!$("composeText").value.trim());
  const material=userMaterial(o.g,o.i,o),w=fitPieceText(o.text,o.g,view,o.i);
  const previewFont=14,previewPage=page.clientWidth||380;
  if(snugNote(o)){material.classList.add("note-preview-reflow");material.style.setProperty("--note-locked",previewFont+"px");}
@@ -1044,13 +1168,13 @@ function previewText(){
   button.querySelector(".font-example").textContent=o.text.replace(/\s+/gu," ").slice(0,7)||"田馥甄";
   button.title=label;
  }
- const previewWidth=snugNote(o)?Math.max(52,noteWidth(o,100*previewFont/previewPage)*previewPage/100):o.fit==="snug"?Math.max(40,w*4.2):116;
+ const previewWidth=bubble?152:snugNote(o)?Math.max(52,noteWidth(o,100*previewFont/previewPage)*previewPage/100):o.fit==="snug"?Math.max(40,w*4.2):116;
  $("paperPreview").style.setProperty("--preview-width",previewWidth+"px");
  const card=make("span","paper-preview-card");card.append(material);$("paperPreview").replaceChildren(card);
 }
 $("textCompose").onsubmit=e=>{
  e.preventDefault();if(!["notes","labels"].includes(group))return;
- const piece=composerPiece(false);if(!piece.text){$("composeText").focus();return;}
+ const piece=composerPiece(false);if(!piece.text&&!bubbleStyle(piece.g,piece.i)){$("composeText").focus();return;}
  chosen=piece;selected=null;renderDecor();textStatus("已準備「"+pieceName(chosen)+"」。往上點紙面貼上。");
 };
 for(const id of ["composeText","paperStyle","composeColor","composeFont","composeFit"]){
@@ -1061,16 +1185,18 @@ $("photoFrame").onchange=()=>{if(chosen?.g==="photos")chosen.i=+$("photoFrame").
 let latestPhoto=0;
 $("photoFile").onchange=async e=>{
  const file=e.target.files?.[0],orig=current;if(!file)return;
- const request=++latestPhoto;e.target.value="";chosen=null;
+ const request=++latestPhoto,frame=+$("photoFrame").value;e.target.value="";chosen=null;
+ const stillHere=()=>request===latestPhoto&&mode==="decor"&&group==="photos"&&current===orig;
  $("photoHint").textContent="正在讀取照片…";
  try{
-  const result=await makePhoto(file);
+  const result=await DiaryPhotoCrop.open(file,{frame:frames[frame]?.[1]||"instant",canSave:stillHere});
   if(request!==latestPhoto)return;
-  if(mode!=="decor"||group!=="photos"||current!==orig){$("photoHint").textContent="你已切換頁面。回到要貼的日期後，再選一次照片。";return;}
+  if(!stillHere()){$("photoHint").textContent="你已切換頁面。回到要貼的日期後，再選一次照片。";return;}
+  if(!result){$("photoHint").textContent="已取消，沒有新增照片。";return;}
   const candidates=[[500,455],[740,420],[270,440],[510,670],[750,650],[270,650],[520,230],[740,200],[270,220]];
   const score=([x,y])=>state(current).pieces.reduce((sum,p)=>sum+Math.max(0,(p.w*6+110)-Math.hypot(x-p.x,y-p.y)),0);
   const spot=candidates.reduce((a,b)=>score(b)<score(a)?b:a);
-  chosen={g:"photos",i:+$("photoFrame").value,...result};
+  chosen={g:"photos",i:frame,...result};
   const saved=place(spot);chosen=null;
   $("photoHint").textContent=saved?"已貼上日曆並存於這個瀏覽器。雲端備份狀態可到設定查看。":"目前沒能保存這張照片，請保留頁面，先別重新整理。";
   if(saved)textStatus("照片已貼好，可以拖曳移動，或按「修改」換相框。");
@@ -1111,6 +1237,12 @@ $("postalCompose").onsubmit=e=>{
  chosen={g:"postal",i:0,text,color:+$("postalTone").value};selected=null;renderDecor();textStatus("已備好「"+text+"」郵戳，點紙面蓋章。");
 };
 function matchesTape(i){
+ const added=addedTapes[i-addedTapeStart];
+ if(added){
+  if(i>=addedTapeStart+nextMaterials.tapes.length)return false;
+  if(tapeForm!=="all"&&added.form!==tapeForm)return false;
+  return tapeMode==="theme"?(tapeTheme==="all"||tapeTheme===added.theme||(tapeTheme==="fairy"&&fairyTape(added))):(tapeLook==="all"||tapeLook===added.style);
+ }
  const mini=miniTapes[i-miniTapeStart];
  if(tapeForm!=="all"&&mini?.[1]!==tapeForm)return false;
  if(mini)return tapeMode==="theme"?(tapeTheme==="all"||tapeTheme===mini[2]):(tapeLook==="all"||tapeLook===mini[3]);
@@ -1120,7 +1252,7 @@ function matchesTape(i){
  const v=tapeStyle.fresh[i-classicTapeCount],n=tapeStyle.natural[i-paintedTapeStart],theme=n?.[1]||v?.[4]||tapeStyle.oldThemes[i]||"daily",look=n?.[2]||v?.[5]||"";
  return tapeMode==="theme"?(tapeTheme==="all"||tapeTheme===theme):(tapeLook==="all"||tapeLook===look);
 }
-for(const [key,title] of tapeStyle.themes){
+for(const [key,title] of [["all",tapeStyle.themes.find(t=>t[0]==="all")?.[1]||"全部主題"],["fairy","童話・角色"],...tapeStyle.themes.filter(t=>t[0]!=="all")]){
  const b=make("button",null,title);b.type="button";b.dataset.theme=key;
  b.onclick=()=>{tapeTheme=key;chosen=null;renderSwatches();$("swatches").scrollTop=0;};$("tapeTypes").append(b);
 }
@@ -1157,9 +1289,9 @@ $("manageClose").onclick=()=>{manageOpen=false;renderManager();};
 $("quickRemove").onclick=()=>removeById(selected);$("remove").onclick=()=>removeById(selected);
 $("quickChange").onclick=()=>{
  const piece=state(current).pieces.find(o=>o.id===selected);if(!piece||!editableExtras.has(piece.g))return;
- const photo=piece.g==="photos",note=piece.g==="notes",postal=piece.g==="postal";
+ const photo=piece.g==="photos",note=piece.g==="notes",postal=piece.g==="postal",bubble=!!bubbleStyle(piece.g,piece.i);
  configureId=piece.id;configurePage=current;$("editTitle").textContent="修改"+modeNames[piece.g];
- $("editTextWrap").hidden=photo;$("editStyleWrap").hidden=!photo&&!note;$("editColorWrap").hidden=photo;$("editFontWrap").hidden=photo||postal;$("editFitWrap").hidden=!note;
+ $("editTextWrap").hidden=photo;$("editStyleWrap").hidden=!photo&&!note;$("editColorWrap").hidden=photo;$("editFontWrap").hidden=photo||postal;$("editFitWrap").hidden=!note||bubble;
  $("editStyleLabel").textContent=photo?"相框":"紙張";pickStyles($("editStyle"),photo?frames:papers,piece.i);
  pickStyles($("editColor"),postal?postalTones:labelColors,piece.color||0);pickStyles($("editFont"),paperFonts,fontIndex(piece.font));$("editFit").value=piece.fit==="pad"?"pad":"snug";
  $("editText").value=piece.text||"";$("editText").maxLength=note?90:postal?28:12;
@@ -1169,13 +1301,13 @@ $("cancelMaterialEdit").onclick=()=>$("editMaterial").close();
 $("editMaterialForm").onsubmit=e=>{
  e.preventDefault();if(current!==configurePage){$("editMaterial").close();return;}
  const piece=state(current).pieces.find(o=>o.id===configureId);if(!piece){$("editMaterial").close();return;}
- const next=$("editText").value.trim();
- if(piece.g!=="photos"&&!next){$("editText").focus();return;}
+ const next=$("editText").value.trim(),bubble=!!bubbleStyle(piece.g,+$("editStyle").value);
+ if(piece.g!=="photos"&&!next&&!bubble){$("editText").focus();return;}
  remember();
  if(piece.g==="photos"||piece.g==="notes")piece.i=+$("editStyle").value;
  if(piece.g==="postal"){piece.text=next.replace(/\s+/gu," ").slice(0,28);piece.color=+$("editColor").value;}
  else if(piece.g!=="photos"){
-  const tag=piece.g==="labels",text=tag?next.replace(/\s+/gu," ").slice(0,12):next.slice(0,90),fit=tag?"snug":$("editFit").value;
+  const tag=piece.g==="labels",text=tag?next.replace(/\s+/gu," ").slice(0,12):next.slice(0,90),fit=bubble?"pad":tag?"snug":$("editFit").value;
   if(!tag&&fit==="snug"){
    const newFont=paperFonts[+$("editFont").value]?.[1]||"hand";
    if(piece.fit!=="snug"||piece.text!==text||piece.font!==newFont){

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="140" viewBox="0 0 230 140">
+ <defs>
+  <linearGradient id="silver" gradientUnits="userSpaceOnUse" x1="1" y1="0" x2="188" y2="94">
+   <stop stop-color="#cfe2ff" stop-opacity=".49"/><stop offset=".27" stop-color="#b9d4ff" stop-opacity=".51"/><stop offset=".58" stop-color="#abc3f1" stop-opacity=".29"/><stop offset=".84" stop-color="#9ba9e4" stop-opacity=".11"/><stop offset="1" stop-color="#9087c9" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="violet" gradientUnits="userSpaceOnUse" cx="89" cy="51" r="114" gradientTransform="matrix(1 .43 -.36 .91 20 -28)">
+   <stop stop-color="#aebabf" stop-opacity=".04"/><stop offset=".29" stop-color="#a5b1ed" stop-opacity=".24"/><stop offset=".67" stop-color="#a397d4" stop-opacity=".15"/><stop offset="1" stop-color="#8a83c4" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="air" x="-.25" y="-.42" width="1.5" height="1.84" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="9.4"/></filter>
+  <filter id="veil" x="-.35" y="-.48" width="1.7" height="1.96" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="6.1"/></filter>
+ </defs>
+ <path fill="url(#violet)" filter="url(#air)" d="M-6-9L79 1Q127 20 172 56Q220 86 223 113Q189 126 132 121Q75 104 24 65Q-1 46-6-9Z"/>
+ <path fill="url(#silver)" filter="url(#veil)" d="M-9-7Q27-11 51 1Q103 22 148 47Q192 74 205 100Q163 113 129 96Q79 72 49 56Q9 34-9-7Z"/>
+ <path fill="url(#silver)" opacity=".48" filter="url(#air)" d="M3 2L48 4L155 68L197 96Q137 82 109 74Q55 46 3 2Z"/>
+</svg>
