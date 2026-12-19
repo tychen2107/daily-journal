@@ -19,7 +19,7 @@
   for(let i=0;i<strokes.length;i++){
    const stroke=strokes[i],pp=stroke?.points||[];let d=Infinity;
    for(let j=0;j<pp.length;j++)d=Math.min(d,distance2(x,y,pp[j],pp[j+1]||pp[j]));
-   const raw=Math.sqrt(d),excess=Math.max(0,raw-(Number(stroke.width)||1)/2);
+   const raw=Math.sqrt(d),extra=typeof TapeBorder!=="undefined"&&stroke.kind==="pen"&&TapeBorder.has(stroke.border)?5:0,excess=Math.max(0,raw-(Number(stroke.width)||1)/2-extra);
    if(excess<=slop&&excess<=best){nearest=i;best=excess;}
   }
   return nearest;

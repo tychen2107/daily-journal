@@ -43,26 +43,33 @@ const diaryExtras=(()=>{
  function photos(){return new Promise((res,rej)=>{const req=indexedDB.open("ting-diary-photos",1);req.onupgradeneeded=()=>req.result.createObjectStore("photos");req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error);});}
  async function photoAccess(mode,fn){const db=await photos();return new Promise((res,rej)=>{const tx=db.transaction("photos",mode);let r;try{r=fn(tx.objectStore("photos"));}catch(err){db.close();rej(err);return;}tx.oncomplete=()=>{db.close();res(r?.result);};tx.onabort=tx.onerror=()=>{db.close();rej(tx.error);};});}
  function photoUrl(id){if(!photoURLs.has(id))photoURLs.set(id,photoAccess("readonly",s=>s.get(id)).then(b=>b?URL.createObjectURL(b):null).catch(()=>null));return photoURLs.get(id);}
- async function makePhoto(file){
+ async function preparePhoto(file){
   const issue=message=>Object.assign(new Error(message),{userPhoto:message});
   if(!file||file.size<=0)throw issue("沒有讀到照片內容，請從相簿重新選一張。");
   if(file.size>32*1024*1024)throw issue("照片超過 32 MB，請先縮小或選另一張。");
   if(/image\/svg/i.test(file.type)||/\.svgz?$/i.test(file.name))throw issue("請選 JPG、PNG 或 WebP 照片，不支援 SVG。");
-  const src=URL.createObjectURL(file), im=new Image();
-  try{
-   im.src=src;try{await im.decode();}catch{throw issue("這個瀏覽器讀不開這張照片。若是 HEIC，請改傳 JPG 或 PNG。");}
-   const ratio=Math.min(1,960/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");
-   c.width=Math.max(1,Math.round(im.naturalWidth*ratio));c.height=Math.max(1,Math.round(im.naturalHeight*ratio));
-   const ctx=c.getContext("2d");if(!ctx)throw Error("這個瀏覽器無法處理照片。");
-   ctx.drawImage(im,0,0,c.width,c.height);
-   const out=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error("照片無法讀取。")),"image/webp",.84));
+  const src=URL.createObjectURL(file),image=new Image();
+  const dispose=()=>{image.removeAttribute("src");URL.revokeObjectURL(src);};
+  try{image.src=src;await image.decode();if(!image.naturalWidth||!image.naturalHeight)throw Error("size");}
+  catch{dispose();throw issue("這個瀏覽器讀不開這張照片。若是 HEIC，請改傳 JPG 或 PNG。");}
+  async function save(area){
+   const iw=image.naturalWidth,ih=image.naturalHeight;
+   const {x=0,y=0,w=iw,h=ih}=area||{};
+   if(![x,y,w,h].every(Number.isFinite)||x<0||y<0||w<=0||h<=0||x+w>iw+.01||y+h>ih+.01)throw issue("裁切範圍不正確，請重新調整後再試。");
+   const scale=Math.min(1,960/Math.max(w,h)),c=document.createElement("canvas");
+   c.width=Math.max(1,Math.round(w*scale));c.height=Math.max(1,Math.round(h*scale));
+   const ctx=c.getContext("2d");if(!ctx)throw issue("這個瀏覽器無法裁切照片。");
+   ctx.imageSmoothingQuality="high";ctx.drawImage(image,x,y,w,h,0,0,c.width,c.height);
+   const out=await new Promise((resolve,reject)=>c.toBlob(blob=>blob?resolve(blob):reject(issue("照片無法讀取。")),"image/webp",.84));
    const photoId=typeof crypto.randomUUID==="function"?crypto.randomUUID():Date.now()+"-"+Math.random();
-   try{await photoAccess("readwrite",s=>s.put(out,photoId));}
+   try{await photoAccess("readwrite",store=>store.put(out,photoId));}
    catch{throw issue("照片讀到了，但這個瀏覽器不能儲存；可能是無痕模式或空間不足。");}
    return {photoId,ratio:Math.max(.2,Math.min(5,c.width/c.height))};
-  } finally {URL.revokeObjectURL(src);}
+  }
+  return {image,save,dispose};
  }
+ async function makePhoto(file){const editor=await preparePhoto(file);try{return await editor.save();}finally{editor.dispose();}}
  const readBackupPhoto=id=>photoAccess("readonly",s=>s.get(id));
  const writeBackupPhotos=entries=>photoAccess("readwrite",s=>{let r;for(const [id,blob] of entries)r=s.add(blob,id);return r;});
- return {papers,frames,labelColors,presets,faces,tapes,tapeSvg,photoUrl,makePhoto,readBackupPhoto,writeBackupPhotos};
+ return {papers,frames,labelColors,presets,faces,tapes,tapeSvg,photoUrl,makePhoto,preparePhoto,readBackupPhoto,writeBackupPhotos};
 })();
