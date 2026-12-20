@@ -15,6 +15,9 @@ const words={
 const {papers:originalPapers,frames,labelColors,presets,faces,tapes,tapeSvg,photoUrl}=diaryExtras;
 const nextMaterials=diaryNextMaterials;
 const releaseArt=typeof diaryRelease48==="object"?diaryRelease48:{tapes:[],stickers:[],notes:[]};
+const next49=typeof diaryRelease49==="object"?diaryRelease49:{tapes:[],stickers:[],redraws:[]};
+releaseArt.stickers.push(...next49.stickers);
+releaseArt.tapes.push(...next49.tapes);
 const releaseStickerSets=Object.fromEntries([...new Set(releaseArt.stickers.map(x=>x.group))].map(g=>[g,releaseArt.stickers.filter(x=>x.group===g)]));
 for(const [g,items] of Object.entries(releaseStickerSets))words[g]=items.map(x=>x.title);
 const bubbleStart=originalPapers.length;
@@ -44,7 +47,18 @@ const miniTapeStart=words.tape.length, miniTapes=[["月下桔梗","short","plant
 miniTapes.push(...[["蜜桃野餐格","short","grid","kr"],["霧藍晨窗格","short","grid","modern"],["抹茶奶油格","short","grid","jp"],["紫芋小方格","short","grid","kr"],["燕麥咖啡格","short","grid","eu"],["海鹽雙細條","short","grid","modern"],["蜜橘斜斜紋","short","grid","kr"],["莓果學院條","short","grid","eu"],["藍灰直條布","short","grid","modern"],["森林斜線條","short","grid","jp"],["焦糖奶茶細條","short","grid","eu"],["磚紅復古窗格","short","grid","tw"]]);
 words.tape.push(...miniTapes.map(t=>t[0]));
 const addedTapeStart=words.tape.length;
-const addedTapes=[...nextMaterials.tapes,...nextMaterials.photo,...releaseArt.tapes];
+const legacyTapeNames=words.tape.slice();
+const hiddenLegacyTapes=new Set();
+const renewedWashi=next49.redraws.flatMap(x=>{
+ const old=legacyTapeNames.indexOf(x.oldTitle||x.title);
+ if(old<0)return [];
+ hiddenLegacyTapes.add(old);
+ const mini=miniTapes[old-miniTapeStart],paint=tapeStyle.natural[old-paintedTapeStart],fresh=tapeStyle.fresh[old-classicTapeCount],craft=craftTape[old-craftTapeStart];
+ const theme=mini?.[2]||paint?.[1]||fresh?.[4]||craft?.[1]||tapeStyle.oldThemes[old]||"daily";
+ const style=mini?.[3]||paint?.[2]||fresh?.[5]||craft?.[2]||"modern";
+ return [{...x,title:legacyTapeNames[old],theme,style,form:mini?.[1]||"short",width:mini?.[1]==="thin"?34:26}];
+});
+const addedTapes=[...nextMaterials.tapes,...nextMaterials.photo,...releaseArt.tapes,...renewedWashi];
 const fairyTape=x=>!!x&&(x.fairy===true||/storybook|toy-box|pastel-sea|sanrio|frost-window|balloons-pastel|kitchen-apron|woods-|stitch-hibiscus|alice-teaparty|rapunzel-braid|three-circle-mouse|mouse-gingham-bow|toy-cowboy/.test(x.file));
 words.tape.push(...addedTapes.map(x=>x.title));
 let tapeForm="all";
@@ -84,7 +98,19 @@ function tapeImage(type,bg,ink){
 const stickerCats=[["all","全部"],["photo-decor","照片裝飾"],...diaryStickerPacks.map(([key,label])=>[key,label])];
 // Preserve the old atlas IDs for stickers already placed on any page. Each
 // visible design lives in one category; the classic favorites follow the new set.
-if(releaseArt.stickers.some(x=>x.category==="ocean"))stickerCats.push(["ocean","海洋"]);
+const daySeries=["今日上山","今日下海","今日噴錢","今日加班","今日碰杯","今日耍廢","今日亂晃"];
+const fairySeries=["迪士尼","皮克斯","三麗鷗","泡泡瑪特","原創童話"];
+let daySub="all",fairySub="all",fairyWashiSub="all";
+stickerCats.splice(2,0,["today-series","今日系列"],["fairy-series","童話・角色"]);
+function fairyOrigin(x){
+ if(x.origin)return x.origin;
+ const t=[x.file,x.title,x.series].join(" ").toLowerCase();
+ if(/sanrio|kitty|cinnamoroll|大耳狗|美樂蒂|庫洛米|布丁狗|帕恰狗|酷企鵝|大眼蛙|雙子星|雙星仙子/.test(t))return "三麗鷗";
+ if(/popmart|泡泡瑪特|skullpanda|dimoo|chaka|molly|星星人/.test(t))return "泡泡瑪特";
+ if(/pixar|toy-box|toy-cowboy|pastel-sea|玩具總動員|復古玩具箱|貝殼小海洋/.test(t))return "皮克斯";
+ if(/disney|woods-|mickey|mouse-|frost-window|balloons-pastel|kitchen-apron|stitch-hibiscus|alice-teaparty|rapunzel-braid|蜂蜜|玻璃鞋|米奇|米妮|艾莎|史迪奇|愛麗絲|樂佩|維尼|跳跳虎|屹耳|柴郡|黑桃/.test(t))return "迪士尼";
+ return "原創童話";
+}
 const classic={
  birds:[["stickers",[0,1,2,3,7]],["season",[0,2,3]]],
  cats:[["stickers",[4]],["season",[16]]],
@@ -106,7 +132,11 @@ const stickerItems=diaryStickerPacks.flatMap(([key,label,names])=>{
    ...(classic[key]||[]).flatMap(([atlas,indices])=>indices.map(i=>({g:atlas,i,name:words[atlas][i],key,label})))];
 });
 for(const [g,items] of Object.entries(releaseStickerSets)){
- stickerItems.unshift(...items.map((x,i)=>({g,i,name:x.title,key:x.category,label:[x.series,x.keywords].filter(Boolean).join(" ")})));
+ stickerItems.unshift(...items.map((x,i)=>{
+  const day=daySeries.includes(x.series), fairy=g==="collection-fairy"||x.category==="fairy-series";
+  const sub=day?x.series:fairy?fairyOrigin(x):"";
+  return {g,i,name:x.title,key:day?"today-series":fairy?"fairy-series":x.category,sub,label:[x.series,x.keywords,sub].filter(Boolean).join(" ")};
+ }));
 }
 words.punch=["胖奇抱布偶","岩石後偷看","縮成一團睡","捧著小葉子","躲在布偶後面","靠著朋友梳毛","木頭上平衡","坐著吃點心","神氣向右拖娃娃","大大的呵欠","抱膝歪頭","伸手碰樹枝","和朋友碰碰手","石磚裡跟娃娃對看","踮腳伸手跳舞","躺在娃娃上舉手","圓肚肚坐姿","靠牆放空","胖奇坐球球","捧著娃娃的臉","跟娃娃一起抬頭"];
 stickerCats.push(["punch","胖奇"],["numbers","拼貼數字"],["pikmin","皮克敏"],["sweet","蕃薯寶寶"]);
@@ -160,8 +190,8 @@ const plushGroups={
   "pack-toy-popmart":["泡泡瑪特",3,2,["SKULLPANDA","DIMOO","CHAKA","星星人","MOLLY","SKULLPANDA・眨眼","DIMOO・黑髮小雲","CHAKA・閉眼","星星人・微笑","MOLLY・皺眉"]]
 };
 for(const [g,[label,, ,names]] of Object.entries(plushGroups)){
-  stickerCats.push([g,label]); words[g]=names;
-  names.forEach((name,i)=>stickerItems.push({g,i,name,key:g,label:label+" 趴姿 糰子 "+(name==="大耳狗"?"Cinnamoroll":name==="Hello Kitty"?"Kitty 凯蒂貓":name==="星星人"?"Twinkle Twinkle":"")}));
+  words[g]=names;
+  names.forEach((name,i)=>stickerItems.push({g,i,name,key:"fairy-series",sub:label,label:label+" 趴姿 糰子 "+(name==="大耳狗"?"Cinnamoroll":name==="Hello Kitty"?"Kitty 凯蒂貓":name==="星星人"?"Twinkle Twinkle":"")}));
 }
 const guides={browse:"點日期翻進手帳。瀏覽時貼好的素材不會移動。",ink:"在紙上用手指寫或畫。要滑頁時，先切回「瀏覽」。",decor:"先挑一款，再點紙上要貼的位置。貼好可以拖動。"};
 let numberStyle="all";
@@ -919,6 +949,21 @@ function showStampStar(){
  button.hidden=!active||group!=="stamps"||stampCat==="name";
  if(active){const on=stampBox.stars.includes(chosen.i);button.textContent=on?"★ 已收藏":"☆ 收藏這款";setPressed(button,on);}
 }
+function subPalette(id,anchor,role,choices,active,set){
+ let el=$(id);
+ if(!el){el=make("div","bar tabs");el.id=id;el.setAttribute("aria-label",role);$(anchor).after(el);}
+ el.hidden=!choices.length;
+ if(!choices.length)return;
+ const keys=["all",...choices];
+ if(Array.from(el.children,b=>b.dataset.sub).join("|")!==keys.join("|")){
+  el.replaceChildren(...keys.map(key=>{
+   const b=make("button",null,key==="all"?"全部":key);b.type="button";b.dataset.sub=key;
+   b.onclick=()=>{set(key);chosen=null;renderSwatches();$("swatches").scrollTop=0;};
+   return b;
+  }));
+ }
+ for(const b of el.children)setPressed(b,b.dataset.sub===active);
+}
 function renderSwatches(){
  showRecentMaterials();
  for(const b of $("tabs").children)setPressed(b,b.dataset.group===group);
@@ -943,9 +988,11 @@ function renderSwatches(){
  for(const b of $("cats").children)setPressed(b,b.dataset.cat===cat);
  $("numberStyles").hidden=!isSticker||cat!=="numbers";
  for(const b of $("numberStyles").children)setPressed(b,b.dataset.numberStyle===numberStyle);
+ subPalette("stickerSeriesFilters","cats",cat==="today-series"?"今日系列":"童話・角色",!isSticker?[]:cat==="today-series"?daySeries.filter(x=>stickerItems.some(o=>o.key===cat&&o.sub===x)):cat==="fairy-series"?fairySeries.filter(x=>stickerItems.some(o=>o.key===cat&&o.sub===x)):[],cat==="today-series"?daySub:fairySub,x=>{if(cat==="today-series")daySub=x;else fairySub=x;});
+ subPalette("fairyTapeFilters","tapeTypes","童話紙膠帶",group==="tape"&&tapeMode==="theme"&&tapeTheme==="fairy"?fairySeries.filter(x=>addedTapes.some(a=>fairyTape(a)&&fairyOrigin(a)===x)):[],fairyWashiSub,x=>fairyWashiSub=x);
  const query=$("stickerSearch").value.trim().normalize("NFKC").toLocaleLowerCase();
  const items=isSticker
-  ?stickerItems.filter(o=>(cat==="all"||o.key===cat)&&(o.key!=="alphabet"||(cat==="alphabet"?(alphabetStyleOf(o.i)===letterStyle&&(letterCase==="upper"?o.i%52<26:o.i%52>=26)):!!query))&&(cat!=="numbers"||(numberStyle==="all"?numberFamily(o.i)!=="common":numberFamily(o.i)===numberStyle))&&(!query||(o.name+" "+o.label).normalize("NFKC").toLocaleLowerCase().includes(query)))
+  ?stickerItems.filter(o=>(cat==="all"||o.key===cat)&&(cat!=="today-series"||daySub==="all"||o.sub===daySub)&&(cat!=="fairy-series"||fairySub==="all"||o.sub===fairySub)&&(o.key!=="alphabet"||(cat==="alphabet"?(alphabetStyleOf(o.i)===letterStyle&&(letterCase==="upper"?o.i%52<26:o.i%52>=26)):!!query))&&(cat!=="numbers"||(numberStyle==="all"?numberFamily(o.i)!=="common":numberFamily(o.i)===numberStyle))&&(!query||(o.name+" "+o.label).normalize("NFKC").toLocaleLowerCase().includes(query)))
   :words[group].map((name,i)=>({g:group,i,name})).filter(o=>group==="stamps"?(stampCat==="all"||(stampCat==="box"?stampBox.stars.includes(o.i):stampCat==="recent"?stampBox.recent.includes(o.i):stampCat==="classic"?o.i<classicStampCount:stampCat==="mood"?o.i>=classicStampCount&&o.i<landmarkStart:stampCat==="handwritten"?o.i>=handwrittenStampStart&&o.i<dailyStampStart:stampCat==="daily"?o.i>=dailyStampStart&&o.i<addedStampStart:o.i>=landmarkStart&&o.i<handwrittenStampStart)):group==="tape"?matchesTape(o.i):true);
  if(group==="stamps"&&["box","recent"].includes(stampCat)){
   const order=stampCat==="box"?stampBox.stars:stampBox.recent;
@@ -956,7 +1003,10 @@ function renderSwatches(){
   const rank=i=> i>=addedTapeStart?(fairyTape(addedTapes[i-addedTapeStart])?0:1):i===punchTape?2:i>=craftTapeStart?3:4;
   items.sort((a,b)=>rank(a.i)-rank(b.i));
  }
- if(group==="tape")$("tapeCount").textContent=items.length===words.tape.length?"共 "+items.length+" 款":items.length+" / "+words.tape.length+" 款";
+ if(group==="tape"){
+  const count=words.tape.length-hiddenLegacyTapes.size-nextMaterials.photo.length;
+  $("tapeCount").textContent=items.length===count?"共 "+count+" 款":items.length+" / "+count+" 款";
+ }
  if(isSticker)$("stickerCount").textContent=items.length+" 款";
  picker.replaceChildren(...(items.length?items.map(({g,i,name})=>{
   const b=make("button");b.type="button";b.title=name;b.setAttribute("aria-label",name);
@@ -1400,11 +1450,12 @@ $("postalCompose").onsubmit=e=>{
  chosen={g:"postal",i:0,text,color:+$("postalTone").value};selected=null;renderDecor();textStatus("已備好「"+text+"」郵戳，點紙面蓋章。");
 };
 function matchesTape(i){
+ if(hiddenLegacyTapes.has(i))return false;
  const added=addedTapes[i-addedTapeStart];
  if(added){
   if(i>=addedTapeStart+nextMaterials.tapes.length&&i<addedTapeStart+nextMaterials.tapes.length+nextMaterials.photo.length)return false;
   if(tapeForm!=="all"&&added.form!==tapeForm)return false;
-  return tapeMode==="theme"?(tapeTheme==="all"||tapeTheme===added.theme||(tapeTheme==="fairy"&&fairyTape(added))):(tapeLook==="all"||tapeLook===added.style);
+  return tapeMode==="theme"?(tapeTheme==="all"||(tapeTheme==="fairy"?fairyTape(added)&&(fairyWashiSub==="all"||fairyOrigin(added)===fairyWashiSub):!fairyTape(added)&&tapeTheme===added.theme)):(tapeLook==="all"||tapeLook===added.style);
  }
  const mini=miniTapes[i-miniTapeStart];
  if(tapeForm!=="all"&&mini?.[1]!==tapeForm)return false;
