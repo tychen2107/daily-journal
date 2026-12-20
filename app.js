@@ -18,6 +18,8 @@ const releaseArt=typeof diaryRelease48==="object"?diaryRelease48:{tapes:[],stick
 const next49=typeof diaryRelease49==="object"?diaryRelease49:{tapes:[],stickers:[],redraws:[]};
 releaseArt.stickers.push(...next49.stickers);
 releaseArt.tapes.push(...next49.tapes);
+// qdaily-v1: anonymous 日常生活 category (stable pack-qdaily IDs)
+releaseArt.stickers.push(...[{"group":"pack-qdaily","title":"今天很冷","category":"qdaily","series":"日常生活","file":"qdaily-01.webp","ratio":0.83633},{"group":"pack-qdaily","title":"今天很熱","category":"qdaily","series":"日常生活","file":"qdaily-02.webp","ratio":0.81475},{"group":"pack-qdaily","title":"等打卡","category":"qdaily","series":"日常生活","file":"qdaily-03.webp","ratio":0.94979},{"group":"pack-qdaily","title":"不小心買了","category":"qdaily","series":"日常生活","file":"qdaily-04.webp","ratio":0.81928},{"group":"pack-qdaily","title":"雨天回家","category":"qdaily","series":"日常生活","file":"qdaily-05.webp","ratio":0.80762},{"group":"pack-qdaily","title":"差點遲到","category":"qdaily","series":"日常生活","file":"qdaily-06.webp","ratio":0.85223},{"group":"pack-qdaily","title":"不小心熬夜","category":"qdaily","series":"日常生活","file":"qdaily-07.webp","ratio":0.96901},{"group":"pack-qdaily","title":"貼手帳","category":"qdaily","series":"日常生活","file":"qdaily-08.webp","ratio":0.91322},{"group":"pack-qdaily","title":"賴床","category":"qdaily","series":"日常生活","file":"qdaily-09.webp","ratio":1.0819},{"group":"pack-qdaily","title":"今日上山","category":"qdaily","series":"日常生活","file":"qdaily-10.webp","ratio":0.86853},{"group":"pack-qdaily","title":"今日下海","category":"qdaily","series":"日常生活","file":"qdaily-11.webp","ratio":1.1804},{"group":"pack-qdaily","title":"今晚練琴","category":"qdaily","series":"日常生活","file":"qdaily-12.webp","ratio":0.96607},{"group":"pack-qdaily","title":"下班碰杯","category":"qdaily","series":"日常生活","file":"qdaily-13.webp","ratio":1.05389},{"group":"pack-qdaily","title":"貓咪佔鍵盤","category":"qdaily","series":"日常生活","file":"qdaily-14.webp","ratio":1.079}]);
 const releaseStickerSets=Object.fromEntries([...new Set(releaseArt.stickers.map(x=>x.group))].map(g=>[g,releaseArt.stickers.filter(x=>x.group===g)]));
 for(const [g,items] of Object.entries(releaseStickerSets))words[g]=items.map(x=>x.title);
 const bubbleStart=originalPapers.length;
@@ -95,7 +97,7 @@ function tapeImage(type,bg,ink){
  const string='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 50"><defs><pattern id="p" width="'+w+'" height="'+h+'" patternUnits="userSpaceOnUse"><g stroke="'+ink+'" fill="'+ink+'">'+shape+'</g></pattern></defs><path d="M0 0h300v50H0z" fill="'+bg+'"/><path d="M0 0h300v50H0z" fill="url(#p)"/></svg>';
  return 'url("data:image/svg+xml,'+encodeURIComponent(string)+'")';
 }
-const stickerCats=[["all","全部"],["photo-decor","照片裝飾"],...diaryStickerPacks.map(([key,label])=>[key,label])];
+const stickerCats=[["all","全部"],["photo-decor","照片裝飾"],["qdaily","日常生活"],...diaryStickerPacks.map(([key,label])=>[key,label])];
 // Preserve the old atlas IDs for stickers already placed on any page. Each
 // visible design lives in one category; the classic favorites follow the new set.
 const daySeries=["今日上山","今日下海","今日噴錢","今日加班","今日碰杯","今日耍廢","今日亂晃"];
