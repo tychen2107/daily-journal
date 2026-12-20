@@ -114,9 +114,11 @@ function draw(doc,s,w,h,limit=212){
  const m=model(s.points,w,h);if(!m)return null;
  const p=palette[id],chosen=tint(s);
  const root=node(doc,"g",{"data-ink-border":id,"data-ink-paint":chosen?"custom":"watercolor",transform:"scale("+round(1000/w)+" "+round(1000/h)+")"});
- const effect=customFilter(doc,root,chosen);
+ const alt=id==="stitch"&&isInk(s.borderAlt)?s.borderAlt:"";
+ const effect=customFilter(doc,root,chosen),altEffect=alt===chosen?effect:customFilter(doc,root,alt);
+ const spacing=s.borderSpacing===.76||s.borderSpacing===1.34?s.borderSpacing:1;
  const scale=s.width<2.2?.78:s.width>4.8?1.28:1.0;
- const count=Math.max(1,Math.min(limit,Math.round(m.total/(p.step*scale)))),stride=m.total/count;
+ const count=Math.max(1,Math.min(limit,Math.round(m.total/(p.step*scale*spacing)))),stride=m.total/count;
  const smooth=Math.min(5.3,Math.max(1.8,stride*.31));
  const marks=p.marks;
  if(p.stem&&m.total>5){
@@ -135,15 +137,16 @@ function draw(doc,s,w,h,limit=212){
    if(angle>90)angle-=180;if(angle<-90)angle+=180;angle*=p.tilt??1;
   }
   if(id==="dash"||p.ribbon)angle=angle0;
-  const width=p.ribbon&&m.total>=4?Math.min(29,Math.max(4,stride*1.035)):width0*scale;
+  const width=p.ribbon&&m.total>=4?Math.min(29,Math.max(4,(spacing===1?stride:p.step*scale)*1.035)):width0*scale;
   const height=width*art.h/art.w;
 
   const y=baseline*scale-(p.ribbon?height*.32:0);
   const at="translate("+round(a.x)+" "+round(a.y)+") rotate("+round(angle)+")"+(mirror?" scale(-1 -1)":"");
-  const backup=backupMark(doc,key,chosen,width,y,at);
+  const useAlt=alt&&i%2===1,markTone=useAlt?alt:chosen,markEffect=useAlt?altEffect:effect;
+  const backup=backupMark(doc,key,markTone,width,y,at);
   const image=node(doc,"image",{"data-brush-mark":key,"data-brush-ready":"pending",
     x:round(-width*.5),y:round(-height*.5+y),width:round(width),height:round(height),preserveAspectRatio:"none",
-    transform:at,...(effect?{filter:effect}:{})});
+    transform:at,...(markEffect?{filter:markEffect}:{})});
   image.addEventListener("load",()=>{image.dataset.brushReady="painted";backup.setAttribute("visibility","hidden");},{once:true});
   image.addEventListener("error",()=>{image.dataset.brushReady="fallback";image.setAttribute("visibility","hidden");},{once:true});
   // Explicit absolute same-origin URLs work in APK, widgets, and GitHub Pages folders.
@@ -153,9 +156,9 @@ function draw(doc,s,w,h,limit=212){
  }
  return root;
 }
-function preview(doc,id,tone,width){
+function preview(doc,id,tone,width,options={}){
  const el=node(doc,"svg",{viewBox:"0 0 132 31","aria-hidden":"true",preserveAspectRatio:"xMidYMid meet"});
- const g=draw(doc,{border:id,color:ordinary,borderTint:tone||"natural",width,points:[[50,487],[950,487]]},132,31,12);
+ const g=draw(doc,{border:id,color:ordinary,borderTint:tone||"natural",width,...options,points:[[50,487],[950,487]]},132,31,12);
  if(g){g.removeAttribute("transform");el.append(g);}
  return el;
 }
