@@ -2,9 +2,24 @@
 // Use the legacy script URL, but never touch another GitHub Pages app's caches.
 const scope = new URL(self.registration.scope);
 const prefix = "tychen-daily-journal-pwa:" + scope.origin + scope.pathname + ":";
-const VERSION = "v0.60-qdaily2";
+const VERSION = "v0.61-animal-categories";
 const CACHE = prefix + VERSION;
 const files = [
+  "sharkcat-01.webp",
+  "sharkcat-02.webp",
+  "sharkcat-03.webp",
+  "sharkcat-04.webp",
+  "sharkcat-05.webp",
+  "sharkcat-06.webp",
+  "sharkcat-07.webp",
+  "four-eight-01.webp",
+  "four-eight-02.webp",
+  "four-eight-03.webp",
+  "four-eight-04.webp",
+  "four-eight-05.webp",
+  "four-eight-06.webp",
+  "four-eight-07.webp",
+  "four-eight-08.webp",
   "qdaily-15.webp",
   "qdaily-16.webp",
   "qdaily-17.webp",
