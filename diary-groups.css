@@ -1,0 +1,13 @@
+
+/* diary-groups-v1 */
+#groupSaveHint{display:block;flex-basis:100%;color:#5d6c7a}#groupSaveHint:empty{display:none}
+.group-dialog{width:min(380px,calc(100vw - 28px));padding:.85rem 1rem}
+.group-dialog h2{font-size:1.1rem;margin:.1rem 0 .55rem}
+.group-dialog p,.group-note{font-size:.82rem;line-height:1.56}
+.group-dialog label{display:block;font-size:.85rem;font-weight:700}
+.group-dialog input{min-height:40px;width:100%;max-width:100%;box-sizing:border-box}
+.group-actions{display:flex;justify-content:flex-end;gap:.35rem;flex-wrap:wrap}
+.group-actions button{min-height:38px;white-space:nowrap}
+#groupShelfList{margin:.6rem 0;padding:0;list-style:none;max-height:min(54vh,380px);overflow:auto}
+.group-shelf-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.45rem 0;border-top:1px solid var(--border)}
+.group-shelf-name{min-width:0}.group-shelf-name strong{display:block;overflow-wrap:anywhere}.group-shelf-name small{font-size:.72rem;white-space:nowrap}

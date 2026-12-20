@@ -33,7 +33,7 @@ const DiaryBackup=(()=>{
   }
   return {format,version,exportedAt:new Date().toISOString(),pages:copy,photos,missingPhotos};
  }
- function read(raw){
+ function read(raw,{manual=false}={}){
   const input=JSON.parse(raw);
   if(!record(input)||input.format!==format||input.version!==version||!record(input.pages)||!record(input.photos)||Object.keys(input.pages).length>18000)throw invalid();
   const pages={};
@@ -59,7 +59,7 @@ const DiaryBackup=(()=>{
    if(typeof value!=="string"||value.length>6*1024*1024||!photoRE.test(value))throw invalid();
    photos[id]=value;
   }
-  return {pages,photos,missingPhotos:[...new Set(used(pages))].filter(id=>!own(photos,id))};
+  return {pages,photos,missingPhotos:[...new Set(used(pages))].filter(id=>!own(photos,id)),...(manual&&own(input,"deviceGroups")?{deviceGroups:input.deviceGroups}:{})};
  }
  function plan(pages,backup){
   const fresh=[],same=[],conflicts=[];

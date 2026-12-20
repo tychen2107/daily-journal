@@ -22,12 +22,17 @@ releaseArt.tapes.push(...next49.tapes);
 releaseArt.stickers.push(...[{"group":"pack-qdaily","title":"今天很冷","category":"qdaily","series":"日常生活","file":"qdaily-01.webp","ratio":0.83633},{"group":"pack-qdaily","title":"今天很熱","category":"qdaily","series":"日常生活","file":"qdaily-02.webp","ratio":0.81475},{"group":"pack-qdaily","title":"等打卡","category":"qdaily","series":"日常生活","file":"qdaily-03.webp","ratio":0.94979},{"group":"pack-qdaily","title":"不小心買了","category":"qdaily","series":"日常生活","file":"qdaily-04.webp","ratio":0.81928},{"group":"pack-qdaily","title":"雨天回家","category":"qdaily","series":"日常生活","file":"qdaily-05.webp","ratio":0.80762},{"group":"pack-qdaily","title":"差點遲到","category":"qdaily","series":"日常生活","file":"qdaily-06.webp","ratio":0.85223},{"group":"pack-qdaily","title":"不小心熬夜","category":"qdaily","series":"日常生活","file":"qdaily-07.webp","ratio":0.96901},{"group":"pack-qdaily","title":"貼手帳","category":"qdaily","series":"日常生活","file":"qdaily-08.webp","ratio":0.91322},{"group":"pack-qdaily","title":"賴床","category":"qdaily","series":"日常生活","file":"qdaily-09.webp","ratio":1.0819},{"group":"pack-qdaily","title":"今日上山","category":"qdaily","series":"日常生活","file":"qdaily-10.webp","ratio":0.86853},{"group":"pack-qdaily","title":"今日下海","category":"qdaily","series":"日常生活","file":"qdaily-11.webp","ratio":1.1804},{"group":"pack-qdaily","title":"今晚練琴","category":"qdaily","series":"日常生活","file":"qdaily-12.webp","ratio":0.96607},{"group":"pack-qdaily","title":"下班碰杯","category":"qdaily","series":"日常生活","file":"qdaily-13.webp","ratio":1.05389},{"group":"pack-qdaily","title":"貓咪佔鍵盤","category":"qdaily","series":"日常生活","file":"qdaily-14.webp","ratio":1.079},{"group":"pack-qdaily","title":"趕著打卡","category":"qdaily","series":"日常生活","file":"qdaily-15.webp","ratio":1.10099},{"group":"pack-qdaily","title":"追垃圾車","category":"qdaily","series":"日常生活","file":"qdaily-16.webp","ratio":1.29604},{"group":"pack-qdaily","title":"按了鬧鐘還起不來","category":"qdaily","series":"日常生活","file":"qdaily-17.webp","ratio":2.04412},{"group":"pack-qdaily","title":"下班吃大餐","category":"qdaily","series":"日常生活","file":"qdaily-18.webp","ratio":0.98201},{"group":"pack-qdaily","title":"出門忘了鑰匙","category":"qdaily","series":"日常生活","file":"qdaily-19.webp","ratio":0.82374},{"group":"pack-qdaily","title":"不想吹頭髮","category":"qdaily","series":"日常生活","file":"qdaily-20.webp","ratio":0.79856},{"group":"pack-qdaily","title":"偷吃鹽酥雞","category":"qdaily","series":"日常生活","file":"qdaily-21.webp","ratio":0.82734},{"group":"pack-qdaily","title":"捷運差點睡過站","category":"qdaily","series":"日常生活","file":"qdaily-22.webp","ratio":0.79676},{"group":"pack-qdaily","title":"洗衣機吃掉一隻襪子","category":"qdaily","series":"日常生活","file":"qdaily-23.webp","ratio":0.88489},{"group":"pack-qdaily","title":"回家先攤五分鐘","category":"qdaily","series":"日常生活","file":"qdaily-24.webp","ratio":1.27231},{"group":"pack-qdaily","title":"托腮看窗外","category":"qdaily","series":"日常生活","file":"qdaily-25.webp","ratio":0.89029},{"group":"pack-qdaily","title":"咖啡廳聽歌喝奶茶","category":"qdaily","series":"日常生活","file":"qdaily-26.webp","ratio":1.04315},{"group":"pack-qdaily","title":"深夜便利商店","category":"qdaily","series":"日常生活","file":"qdaily-27.webp","ratio":0.98022},{"group":"pack-qdaily","title":"宵夜買到了","category":"qdaily","series":"日常生活","file":"qdaily-28.webp","ratio":0.97662},{"group":"pack-qdaily","title":"紙袋貓","category":"qdaily","series":"日常生活","file":"qdaily-29.webp","ratio":1.7375},{"group":"pack-qdaily","title":"橘貓伸爪","category":"qdaily","series":"日常生活","file":"qdaily-30.webp","ratio":1.02181},{"group":"pack-qdaily","title":"散步撿到的葉子","category":"qdaily","series":"日常生活","file":"qdaily-31.webp","ratio":0.82517},{"group":"pack-qdaily","title":"台式蛋餅","category":"qdaily","series":"日常生活","file":"qdaily-32.webp","ratio":1.28829},{"group":"pack-qdaily","title":"袋裝冰奶茶","category":"qdaily","series":"日常生活","file":"qdaily-33.webp","ratio":0.71205},{"group":"pack-qdaily","title":"曬太陽的柴犬","category":"qdaily","series":"日常生活","file":"qdaily-34.webp","ratio":1.41231},{"group":"pack-qdaily","title":"試筆試到手背上","category":"qdaily","series":"日常生活","file":"qdaily-35.webp","ratio":1.03154},{"group":"pack-qdaily","title":"聽演唱會","category":"qdaily","series":"日常生活","file":"qdaily-36.webp","ratio":0.84712},{"group":"pack-qdaily","title":"出國啦","category":"qdaily","series":"日常生活","file":"qdaily-37.webp","ratio":0.9946},{"group":"pack-qdaily","title":"機上看雲","category":"qdaily","series":"日常生活","file":"qdaily-38.webp","ratio":0.96583},{"group":"pack-qdaily","title":"回程行李箱關不起來","category":"qdaily","series":"日常生活","file":"qdaily-39.webp","ratio":0.84353}]);
 // animal catalog v1: independent stable pack IDs
 releaseArt.stickers.push(...[{"file":"sharkcat-01.webp","group":"pack-sharkcat","title":"鯊魚貓揮手","category":"cats","series":"鯊魚貓","origin":"","ratio":0.8722},{"file":"sharkcat-02.webp","group":"pack-sharkcat","title":"鯊魚貓趴趴","category":"cats","series":"鯊魚貓","origin":"","ratio":1.54795},{"file":"sharkcat-03.webp","group":"pack-sharkcat","title":"鯊魚貓趴著偷看","category":"cats","series":"鯊魚貓","origin":"","ratio":1.52288},{"file":"sharkcat-04.webp","group":"pack-sharkcat","title":"鯊魚貓抱小烏賊","category":"cats","series":"鯊魚貓","origin":"","ratio":0.87305},{"file":"sharkcat-05.webp","group":"pack-sharkcat","title":"鯨鯊貓抱小橘魚","category":"cats","series":"鯊魚貓","origin":"","ratio":0.92026},{"file":"sharkcat-06.webp","group":"pack-sharkcat","title":"虎鯨貓抱海龜","category":"cats","series":"鯊魚貓","origin":"","ratio":0.95506},{"file":"sharkcat-07.webp","group":"pack-sharkcat","title":"鯊魚貓扒邊探頭","category":"cats","series":"鯊魚貓","origin":"","ratio":1.57062},{"file":"four-eight-01.webp","group":"pack-four-eight","title":"四毛吃西瓜","category":"fairy-series","series":"四毛八毛","origin":"四毛八毛","ratio":0.86885},{"file":"four-eight-02.webp","group":"pack-four-eight","title":"八毛吃西瓜","category":"fairy-series","series":"四毛八毛","origin":"四毛八毛","ratio":0.88011},{"file":"four-eight-03.webp","group":"pack-four-eight","title":"四毛喝飲料","category":"fairy-series","series":"四毛八毛","origin":"四毛八毛","ratio":0.84658},{"file":"four-eight-04.webp","group":"pack-four-eight","title":"八毛張開手","category":"fairy-series","series":"四毛八毛","origin":"四毛八毛","ratio":0.90756},{"file":"four-eight-05.webp","group":"pack-four-eight","title":"四毛八毛一起喝","category":"fairy-series","series":"四毛八毛","origin":"四毛八毛","ratio":1.35},{"file":"four-eight-06.webp","group":"pack-four-eight","title":"四毛八毛貼貼","category":"fairy-series","series":"四毛八毛","origin":"四毛八毛","ratio":1.39198},{"file":"four-eight-07.webp","group":"pack-four-eight","title":"四毛隔格碰杯","category":"fairy-series","series":"四毛八毛","origin":"四毛八毛","ratio":1.05703},{"file":"four-eight-08.webp","group":"pack-four-eight","title":"八毛隔格碰杯","category":"fairy-series","series":"四毛八毛","origin":"四毛八毛","ratio":1.05905}]);
+const release413={"stamp":[{"file":"stamp-murmur-01.webp","title":"忍不了一點","ratio":3.22581},{"file":"stamp-murmur-02.webp","title":"不小心買了","ratio":3.57143},{"file":"stamp-murmur-03.webp","title":"差點遲到","ratio":3.2967},{"file":"stamp-murmur-04.webp","title":"不小心熬夜","ratio":3.61446}],"sticker":[{"file":"bird-clockout-01.webp","title":"山雀盯時鐘","ratio":0.93165,"group":"pack-paper-night-birds","category":"birds","series":""},{"file":"bird-clockout-02.webp","title":"山雀叼包飛走","ratio":1.64985,"group":"pack-paper-night-birds","category":"birds","series":""},{"file":"bird-grid-01.webp","title":"扒格子山雀","ratio":0.6205,"group":"pack-paper-night-birds","category":"birds","series":""},{"file":"bird-grid-02.webp","title":"山雀腳印","ratio":1.16327,"group":"pack-paper-night-birds","category":"birds","series":""},{"file":"bird-grid-03.webp","title":"紅莓果","ratio":0.85135,"group":"pack-paper-night-birds","category":"birds","series":""},{"file":"bird-weather-01.webp","title":"圍巾山雀・今天很冷","ratio":1.25225,"group":"pack-paper-night-weather","category":"weather","series":""},{"file":"bird-weather-02.webp","title":"趴平山雀・今天很熱","ratio":2.19763,"group":"pack-paper-night-weather","category":"weather","series":""},{"file":"door-paw-413.webp","title":"門縫探爪","ratio":0.89568,"group":"pack-paper-night-cats","category":"cats","series":""},{"file":"slippers-413.webp","title":"奶油黃拖鞋","ratio":1.36946,"group":"pack-paper-night-daily","category":"daily","series":""},{"file":"late-bird-01.webp","title":"差點遲到・山雀穿鞋","ratio":1.48883,"group":"pack-paper-night-birds","category":"birds","series":""},{"file":"late-bird-02.webp","title":"差點遲到・灑出的咖啡","ratio":0.8128,"group":"pack-paper-night-birds","category":"birds","series":""},{"file":"late-bird-03.webp","title":"差點遲到・鑰匙","ratio":0.9419,"group":"pack-paper-night-birds","category":"birds","series":""},{"file":"laundry-01.webp","title":"洗完忘了收・曬衣繩","ratio":4.14286,"group":"pack-paper-night-daily","category":"daily","series":""},{"file":"laundry-02.webp","title":"洗完忘了收・綠條紋襪","ratio":0.65903,"group":"pack-paper-night-daily","category":"daily","series":""},{"file":"laundry-03.webp","title":"洗完忘了收・木衣夾","ratio":0.89804,"group":"pack-paper-night-daily","category":"daily","series":""},{"file":"laundry-04.webp","title":"洗完忘了收・藍格毛巾","ratio":1.1215,"group":"pack-paper-night-daily","category":"daily","series":""},{"file":"rain-home-01.webp","title":"玄關滴雨傘","ratio":0.71488,"group":"pack-paper-night-weather","category":"weather","series":""},{"file":"rain-home-02.webp","title":"雨天的小雨靴","ratio":1.20707,"group":"pack-paper-night-weather","category":"weather","series":""},{"file":"rain-home-03.webp","title":"雨窗指尖愛心","ratio":1.09204,"group":"pack-paper-night-weather","category":"weather","series":""},{"file":"rain-home-04.webp","title":"雨夜暖燈","ratio":0.91644,"group":"pack-paper-night-weather","category":"weather","series":""},{"file":"rain-home-05.webp","title":"回家門口墊","ratio":1.78033,"group":"pack-paper-night-weather","category":"weather","series":""},{"file":"rain-home-06.webp","title":"雨後水窪","ratio":1.82946,"group":"pack-paper-night-weather","category":"weather","series":""},{"file":"magnet-fridge-01.webp","title":"草莓磁鐵","ratio":0.8125,"group":"pack-paper-night-daily","category":"daily","series":""},{"file":"magnet-fridge-02.webp","title":"橙片磁鐵","ratio":1.0,"group":"pack-paper-night-daily","category":"daily","series":""},{"file":"magnet-fridge-03.webp","title":"貓掌磁鐵","ratio":0.91941,"group":"pack-paper-night-daily","category":"daily","series":""},{"file":"magnet-fridge-04.webp","title":"藍陶雛菊磁鐵","ratio":1.04943,"group":"pack-paper-night-daily","category":"daily","series":""}],"tape":[{"file":"washi-rain-413.webp","title":"雨天的濕腳印紙膠帶","ratio":9.09091,"theme":"sky","style":"kr","form":"standard","width":28},{"file":"washi-flower-413.webp","title":"雛菊兩端霧藍紙膠帶","ratio":7.18072,"theme":"plants","style":"kr","form":"standard","width":28}],"note":[{"file":"note-fridge-01.webp","title":"蜂蜜撕邊紙","ratio":0.89423,"id":"note-fridge-01","template":true},{"file":"note-fridge-02.webp","title":"霧藍格紋紙","ratio":0.90347,"id":"note-fridge-02","template":true},{"file":"note-fridge-03.webp","title":"蜜桃清單紙","ratio":0.87711,"id":"note-fridge-03","template":true},{"file":"note-fridge-04.webp","title":"燕麥捲角紙","ratio":0.86988,"id":"note-fridge-04","template":true},{"file":"cotton-emboss-01.webp","title":"淺茶棉紙","ratio":3.20652,"id":"cotton-emboss-01","template":true},{"file":"cotton-emboss-02.webp","title":"霧藍棉紙","ratio":3.29609,"id":"cotton-emboss-02","template":true},{"file":"cotton-emboss-03.webp","title":"鼠尾草棉紙","ratio":3.31461,"id":"cotton-emboss-03","template":true}]};
+releaseArt.stickers.push(...release413.sticker);
+releaseArt.notes.push(...release413.note);
 const releaseStickerSets=Object.fromEntries([...new Set(releaseArt.stickers.map(x=>x.group))].map(g=>[g,releaseArt.stickers.filter(x=>x.group===g)]));
 for(const [g,items] of Object.entries(releaseStickerSets))words[g]=items.map(x=>x.title);
 const bubbleStart=originalPapers.length;
 const releaseNoteStart=originalPapers.length+diarySpeech.length;
 const papers=[...originalPapers,...diarySpeech.map((b,j)=>[b[0],"bubble"+j]),...releaseArt.notes.map(a=>[a.title,a.id])];
 const bubbleStyle=(g,i)=>g==="notes"?diarySpeech[i-bubbleStart]:null;
+const isTemplatePaper=(g,i)=>g==="notes"&&releaseArt.notes[i-releaseNoteStart]?.template===true;
+const fixedPaper=(g,i)=>bubbleStyle(g,i)||isTemplatePaper(g,i);
 const extraStickers=["圍巾山雀","雨傘山雀","山雀貼貼","喝茶山雀","鯛魚燒","紅蘋果","奶油鬆餅","草莓蛋糕","花燈","圍巾雪人","薑餅星星","小桌曆","藍色小火車","粉色耳機","秋天楓葉","棉花糖可可","打盹橘貓","散步小狗","開花仙人掌","草莓果醬","藍色愛書","生日蠟燭","山景底片","奶油蝴蝶結禮物"];
 const extraTape=[
  ["晨霧薄藍","#cbdbe9","#7facc7","grid"],["薰衣草方格","#e1d5eb","#b898cb","plaid"],["杏奶斜紋","#f3e2ca","#dfa476","stripe"],["抹茶小點","#e1e9cf","#899c70","dots"],["草莓奶油","#f5dce2","#d68797","plaid"],["靛藍夜星","#8a9cbd","#fbebbd","dots"],
@@ -62,7 +67,7 @@ const renewedWashi=next49.redraws.flatMap(x=>{
  const style=mini?.[3]||paint?.[2]||fresh?.[5]||craft?.[2]||"modern";
  return [{...x,title:legacyTapeNames[old],theme,style,form:mini?.[1]||"short",width:mini?.[1]==="thin"?34:26}];
 });
-const addedTapes=[...nextMaterials.tapes,...nextMaterials.photo,...releaseArt.tapes,...renewedWashi];
+const addedTapes=[...nextMaterials.tapes,...nextMaterials.photo,...releaseArt.tapes,...renewedWashi,...release413.tape];
 const fairyTape=x=>!!x&&(x.fairy===true||/storybook|toy-box|pastel-sea|sanrio|frost-window|balloons-pastel|kitchen-apron|woods-|stitch-hibiscus|alice-teaparty|rapunzel-braid|three-circle-mouse|mouse-gingham-bow|toy-cowboy/.test(x.file));
 words.tape.push(...addedTapes.map(x=>x.title));
 let tapeForm="all";
@@ -78,7 +83,9 @@ const landmarkStart=words.stamps.length;words.stamps.push(...tapeStyle.landmarks
 const handwrittenStampStart=words.stamps.length;words.stamps.push(...["讚", "累", "開心", "加油", "辛苦了", "完成", "想放空", "慢慢來", "好幸福", "睡飽了", "不想動", "今天很棒"].map(v=>v+"手寫章"));
 const dailyStampStart=words.stamps.length;words.stamps.push(...["下班了", "放假囉", "發薪日", "買到了", "吃飽飽", "喝一杯", "出門玩", "宅在家", "今天好順", "改天再說", "電量不足", "有夠可愛"].map(v=>v+"手寫章"));
 const addedStampStart=words.stamps.length;
-words.stamps.push(...nextMaterials.stamps.map(x=>x.title));
+const releaseStampStart=addedStampStart+nextMaterials.stamps.length;
+const appStamps=[...nextMaterials.stamps,...release413.stamp];
+words.stamps.push(...appStamps.map(x=>x.title));
 const modeNames={notes:"便利貼",labels:"標籤",photos:"照片",postal:"地名郵戳"};
 const compositionGroups=new Set(["notes","labels","photos"]);
 const editableExtras=new Set(Object.keys(modeNames));
@@ -766,7 +773,7 @@ function atlas(group,i){
  return [cx-151,cy-25,302,50];
 }
 function material(g,i,o={}){
- const asset=g==="tape"?addedTapes[i-addedTapeStart]:g==="stamps"?nextMaterials.stamps[i-addedStampStart]:releaseStickerSets[g]?.[i];
+ const asset=g==="tape"?addedTapes[i-addedTapeStart]:g==="stamps"?appStamps[i-addedStampStart]:releaseStickerSets[g]?.[i];
  if(asset){
   const a=make("span","chip-art next-art"+(g==="tape"?" next-tape":g==="stamps"?" next-stamp":" release-sticker"));
   a.style.aspectRatio=String(asset.ratio||1);
@@ -998,7 +1005,7 @@ function renderSwatches(){
  const query=$("stickerSearch").value.trim().normalize("NFKC").toLocaleLowerCase();
  const items=isSticker
   ?stickerItems.filter(o=>(cat==="all"||o.key===cat)&&(cat!=="today-series"||daySub==="all"||o.sub===daySub)&&(cat!=="fairy-series"||fairySub==="all"||o.sub===fairySub)&&(o.key!=="alphabet"||(cat==="alphabet"?(alphabetStyleOf(o.i)===letterStyle&&(letterCase==="upper"?o.i%52<26:o.i%52>=26)):!!query))&&(cat!=="numbers"||(numberStyle==="all"?numberFamily(o.i)!=="common":numberFamily(o.i)===numberStyle))&&(!query||(o.name+" "+o.label).normalize("NFKC").toLocaleLowerCase().includes(query)))
-  :words[group].map((name,i)=>({g:group,i,name})).filter(o=>group==="stamps"?(stampCat==="all"||(stampCat==="box"?stampBox.stars.includes(o.i):stampCat==="recent"?stampBox.recent.includes(o.i):stampCat==="classic"?o.i<classicStampCount:stampCat==="mood"?o.i>=classicStampCount&&o.i<landmarkStart:stampCat==="handwritten"?o.i>=handwrittenStampStart&&o.i<dailyStampStart:stampCat==="daily"?o.i>=dailyStampStart&&o.i<addedStampStart:o.i>=landmarkStart&&o.i<handwrittenStampStart)):group==="tape"?matchesTape(o.i):true);
+  :words[group].map((name,i)=>({g:group,i,name})).filter(o=>group==="stamps"?(stampCat==="all"||(stampCat==="box"?stampBox.stars.includes(o.i):stampCat==="recent"?stampBox.recent.includes(o.i):stampCat==="classic"?o.i<classicStampCount:stampCat==="mood"?o.i>=classicStampCount&&o.i<landmarkStart:stampCat==="handwritten"?o.i>=handwrittenStampStart&&o.i<dailyStampStart:stampCat==="daily"?((o.i>=dailyStampStart&&o.i<addedStampStart)||o.i>=releaseStampStart):o.i>=landmarkStart&&o.i<handwrittenStampStart)):group==="tape"?matchesTape(o.i):true);
  if(group==="stamps"&&["box","recent"].includes(stampCat)){
   const order=stampCat==="box"?stampBox.stars:stampBox.recent;
   items.sort((a,b)=>order.indexOf(a.i)-order.indexOf(b.i));
@@ -1072,7 +1079,7 @@ function place([x,y]){
  if(g==="pikmin"&&contents.i!==8&&contents.bloom==null)contents.bloom=Math.floor(Math.random()*3);
  const id=typeof crypto.randomUUID==="function"?crypto.randomUUID():Date.now()+"-"+Math.random();
  if(snugNote(contents))contents.noteEm=view==="month"?3.25:3.65;
- const w=bubbleStyle(g,contents.i)?(view==="month"?24:36):g==="tape"&&addedTapes[contents.i-addedTapeStart]?(addedTapes[contents.i-addedTapeStart].width||28):g==="stamps"&&contents.i>=handwrittenStampStart?(view==="month"?13:22):snugNote(contents)?noteWidth(contents,contents.noteEm):g==="labels"?fitPieceText(contents.text,g,view,contents.i):g==="tape"?(miniTapes[contents.i-miniTapeStart]?.[1]==="short"?(view==="month"?13:19):miniTapes[contents.i-miniTapeStart]?.[1]==="thin"?(view==="month"?23:31):29):g==="postal"?(view==="month"?14:22):g==="notes"||g==="photos"?(view==="month"?24:36):(view==="month"?8:15);
+ const w=fixedPaper(g,contents.i)?(view==="month"?24:36):g==="tape"&&addedTapes[contents.i-addedTapeStart]?(addedTapes[contents.i-addedTapeStart].width||28):g==="stamps"&&contents.i>=handwrittenStampStart?(view==="month"?13:22):snugNote(contents)?noteWidth(contents,contents.noteEm):g==="labels"?fitPieceText(contents.text,g,view,contents.i):g==="tape"?(miniTapes[contents.i-miniTapeStart]?.[1]==="short"?(view==="month"?13:19):miniTapes[contents.i-miniTapeStart]?.[1]==="thin"?(view==="month"?23:31):29):g==="postal"?(view==="month"?14:22):g==="notes"||g==="photos"?(view==="month"?24:36):(view==="month"?8:15);
  state(current).pieces.push({...contents,id,x:cap(x,38,962),y:cap(y,27,973),w,spin:0});
  if(g==="stamps"&&validStamp(contents.i)){stampBox.recent=[contents.i,...stampBox.recent.filter(i=>i!==contents.i)].slice(0,12);saveStampBox();if(stampCat==="recent")renderSwatches();}
  selected=id;renderDecor();const saved=safe();if(saved)rememberRecent(chosen);return saved;
@@ -1215,7 +1222,7 @@ function activateGesture(e,o,handle){
  if(positionLocked(o))return;
  e.preventDefault();e.stopPropagation();
  selectPiece(o.id);
- gesture={o,node:elementFor(o.id),editTap:handle===false&&!!bubbleStyle(o.g,o.i),bounds:page.getBoundingClientRect(),points:new Map([[e.pointerId,coords(e)]]),handle,changed:false};
+ gesture={o,node:elementFor(o.id),editTap:handle===false&&!!fixedPaper(o.g,o.i),bounds:page.getBoundingClientRect(),points:new Map([[e.pointerId,coords(e)]]),handle,changed:false};
  phaseStart(gesture);try{page.setPointerCapture(e.pointerId);}catch{}page.dataset.gesture="true";
  if(handle===false){
   const g=gesture;
@@ -1369,13 +1376,13 @@ for(const title of presets){
  b.onclick=()=>{$("composeText").value=title;$("textCompose").requestSubmit();};$("presetTags").append(b);
 }
 function composerPiece(sample){
- const tag=group==="labels",bubble=bubbleStyle(group,+$("paperStyle").value),raw=$("composeText").value.trim(),val=sample?(tag?"演唱會":"備忘錄"):raw;
+ const tag=group==="labels",bubble=fixedPaper(group,+$("paperStyle").value),raw=$("composeText").value.trim(),val=sample?(tag?"演唱會":"備忘錄"):raw;
  const text=tag?val.replace(/\s+/gu," ").slice(0,12):val.slice(0,90);
  return {g:group,i:+$("paperStyle").value,color:+$("composeColor").value,font:paperFonts[+$("composeFont").value]?.[1]||"hand",fit:bubble?"pad":tag?"snug":$("composeFit").value,text};
 }
 function previewText(){
  if(!["notes","labels"].includes(group))return;
- const bubble=!!bubbleStyle(group,+$("paperStyle").value);
+ const bubble=!!fixedPaper(group,+$("paperStyle").value);
  $("composeText").required=!bubble;$("composeFitWrap").hidden=group==="labels"||bubble;
  const o=composerPiece(!bubble&&!$("composeText").value.trim());
  const material=userMaterial(o.g,o.i,o),w=fitPieceText(o.text,o.g,view,o.i);
@@ -1392,7 +1399,7 @@ function previewText(){
 }
 $("textCompose").onsubmit=e=>{
  e.preventDefault();if(!["notes","labels"].includes(group))return;
- const piece=composerPiece(false);if(!piece.text&&!bubbleStyle(piece.g,piece.i)){$("composeText").focus();return;}
+ const piece=composerPiece(false);if(!piece.text&&!fixedPaper(piece.g,piece.i)){$("composeText").focus();return;}
  chosen=piece;selected=null;renderDecor();textStatus("已準備「"+pieceName(chosen)+"」。往上點紙面貼上。");
 };
 for(const id of ["composeText","paperStyle","composeColor","composeFont","composeFit"]){
@@ -1483,11 +1490,161 @@ for(const b of $("tapeModes").children)b.onclick=()=>{tapeMode=b.dataset.kind;ch
 for(const button of $("stampTypes").children)button.onclick=()=>{
  stampCat=button.dataset.stamps;chosen=null;renderSwatches();$("swatches").scrollTop=0;
 };
+const groupShelfStorageKey="ting-tape-diary-local-groups-v1";
+const groupLimit=30,groupPieceLimit=60,groupByteLimit=250000;
+const canGroupPiece=o=>o&&o.g!=="photos"&&o.photoId==null&&typeof o.g==="string"&&Number.isInteger(o.i)&&
+ [o.x,o.y,o.w,o.spin].every(Number.isFinite)&&o.x>=0&&o.x<=1000&&o.y>=0&&o.y<=1000&&o.w>0&&o.w<=100;
+const groupSaveDialog=$("groupSaveDialog"),groupShelfDialog=$("groupShelfDialog");
+let groupFrom=null,groupTo=null,deleteGroup=null;
+function readGroups(){
+ const raw=localStorage.getItem(groupShelfStorageKey);
+ if(raw==null)return [];
+ if(raw.length>groupByteLimit)throw Error("組合資料過大。");
+ const items=JSON.parse(raw);
+ if(!Array.isArray(items)||items.length>groupLimit||items.some(o=>!(o&&typeof o.id==="string"&&typeof o.name==="string"&&o.name.length<=28&&Array.isArray(o.pieces)&&o.pieces.length>0&&o.pieces.length<=groupPieceLimit&&o.pieces.every(canGroupPiece)))||new Set(items.map(o=>o.id)).size!==items.length)throw Error("無法讀取已存的組合。");
+ return items;
+}
+function writeGroups(items){
+ const packed=JSON.stringify(items);
+ if(packed.length>groupByteLimit)throw Error("組合資料已達容量上限。");
+ localStorage.setItem(groupShelfStorageKey,packed);
+}
+function backupTemplateImport(rows,apply=false){
+ if(rows===undefined)return "";
+ const malformed=" 架上的組合資料格式不符，已略過，不影響紙頁。";
+ let clean;
+ try{
+  if(!Array.isArray(rows)||rows.length>groupLimit)return malformed;
+  const seen=new Set();
+  clean=rows.map(row=>{
+   if(!row||Array.isArray(row)||typeof row.id!=="string"||!(/^[a-zA-Z0-9_.-]{1,120}$/).test(row.id)||seen.has(row.id)||
+    typeof row.name!=="string"||!row.name.trim()||row.name.length>28||!Array.isArray(row.pieces)||!row.pieces.length||row.pieces.length>groupPieceLimit)throw Error("group");
+   seen.add(row.id);
+   const pieces=row.pieces.map(p=>{
+    if(!canGroupPiece(p)||(!Object.hasOwn(words,p.g)&&!["postal","notes","labels"].includes(p.g))||p.i<0||p.i>10000||Math.abs(p.spin)>1e6)throw Error("piece");
+    const {g,i,x,y,w,spin}=p,copy={g,i,x,y,w,spin};
+    for(const k of ["text","font","fit"])if(Object.hasOwn(p,k)){
+     if(typeof p[k]!=="string"||p[k].length>300)throw Error("piece");copy[k]=p[k];
+    }
+    for(const k of ["color","noteEm","ratio","bloom"])if(Object.hasOwn(p,k)){
+     if(typeof p[k]!=="number"||!Number.isFinite(p[k])||Math.abs(p[k])>10000)throw Error("piece");copy[k]=p[k];
+    }
+    if(Object.hasOwn(p,"noteManual")){
+     if(typeof p.noteManual!=="boolean")throw Error("piece");copy.noteManual=p.noteManual;
+    }
+    return copy;
+   });
+   return {id:row.id,name:row.name,pieces};
+  });
+  if(JSON.stringify(clean).length>groupByteLimit)return malformed;
+ }catch{return malformed;}
+ if(!clean.length)return "";
+ try{
+  const live=readGroups(),known=new Set(live.map(g=>g.id)),fresh=clean.filter(g=>!known.has(g.id));
+  const keep=clean.length-fresh.length,next=[...live];
+  for(const g of fresh){
+   if(next.length>=groupLimit||JSON.stringify([...next,g]).length>groupByteLimit)break;
+   next.push(g);
+  }
+  const add=next.length-live.length,skip=fresh.length-add;
+  if(apply&&add)writeGroups(next);
+  return (apply?" 新增 ":" 可新增 ")+add+" 組。"+(keep?" 同組保留此裝置原有的 "+keep+" 組。":"")+(skip?" 組合數量或空間不足，略過 "+skip+" 組。":"");
+ }catch{return apply?" 紙頁匯入已完成；組合未寫入，此裝置原有組合不變。":" 目前無法讀取此裝置的組合，將略過組合匯入。";}
+}
+function pickedGroupPieces(){return state(current).pieces.filter(p=>managePicked.has(p.id));}
+function groupSnapshot(o){
+ const item=JSON.parse(JSON.stringify(o));delete item.id;delete item.locked;return item;
+}
+function groupID(used){
+ let id;
+ do{id=typeof crypto.randomUUID==="function"?crypto.randomUUID():Date.now()+"-"+Math.random();}while(used.has(id));
+ used.add(id);return id;
+}
+function applyGroup(item,target){
+ if(mode!=="decor"||target!==current||!item.pieces.every(canGroupPiece))return false;
+ const doc=state(current),before=doc.pieces;
+ const used=new Set(before.map(p=>p.id));
+ const copies=item.pieces.map(p=>({...groupSnapshot(p),id:groupID(used)}));
+ const previousHistory=history.get(current)?.slice();
+ remember();
+ doc.pieces=[...before,...copies];
+ if(!safe()){
+  doc.pieces=before;
+  if(previousHistory)history.set(current,previousHistory);else history.delete(current);
+  $("undo").disabled=!previousHistory?.length;
+  return false;
+ }
+ chosen=null;selected=null;resetMulti();renderDecor();renderSwatches();
+ textStatus("已貼上「"+item.name+"」。可單獨編輯各個素材，也可按復原收回整組。");
+ return true;
+}
+$("groupSaveOpen").onclick=()=>{
+ if(mode!=="decor"||!manageOpen||!manageMulti)return;
+ const originals=pickedGroupPieces();
+ if(!originals.length||originals.length>groupPieceLimit||!originals.every(canGroupPiece))return;
+ groupFrom={key:current,pieces:originals.map(groupSnapshot)};
+ $("groupName").value="";$("groupSaveStatus").textContent="";
+ $("groupSaveSummary").textContent="會保留 "+originals.length+" 個素材的相對位置、大小、角度與前後順序，不改動原頁。";
+ groupSaveDialog.showModal();
+};
+$("groupSaveCancel").onclick=()=>groupSaveDialog.close();
+groupSaveDialog.addEventListener("close",()=>{groupFrom=null;});
+$("groupSaveForm").onsubmit=e=>{
+ e.preventDefault();
+ const name=$("groupName").value.trim().slice(0,28),from=groupFrom;
+ if(!name){$("groupSaveStatus").textContent="請先輸入組合名稱。";return;}
+ if(!from||from.key!==current||mode!=="decor")return;
+ try{
+  const items=readGroups();
+  if(items.length>=groupLimit){$("groupSaveStatus").textContent="最多儲存 "+groupLimit+" 組。可從「我的組合」刪除不用的組合後再試。";return;}
+  writeGroups([{id:groupID(new Set(items.map(i=>i.id))),name,pieces:from.pieces},...items]);
+  groupSaveDialog.close();textStatus("已存成「"+name+"」。到別頁的「本頁素材 → 我的組合」即可貼上。");
+ }catch{$("groupSaveStatus").textContent="組合未儲存。現有組合與紙頁沒有變更。";}
+};
+function renderGroupShelf(){
+ const list=$("groupShelfList");list.replaceChildren();
+ let items;
+ try{items=readGroups();}catch{$("groupShelfStatus").textContent="目前無法讀取已存組合，未改動任何資料。";return;}
+ if(!items.length){list.append(make("li","group-note","還沒有組合。在「本頁素材」多選素材後，可存成一組。"));return;}
+ for(const item of items){
+  const row=make("li","group-shelf-row"),label=make("div","group-shelf-name"),actions=make("div","group-actions");
+  const paste=make("button","soft","貼上"),remove=make("button","soft",deleteGroup===item.id?"確認刪除":"刪除組合");
+  label.append(make("strong",null,item.name),make("small",null,item.pieces.length+" 個素材"));
+  paste.type=remove.type="button";
+  paste.setAttribute("aria-label","貼上 "+item.name);remove.setAttribute("aria-label",(deleteGroup===item.id?"確認刪除 ":"刪除組合 ")+item.name);
+  paste.onclick=()=>{
+   // Look up the latest on-device template again before applying it.
+   try{
+    const active=readGroups().find(o=>o.id===item.id);
+    if(!active||!applyGroup(active,groupTo)){$("groupShelfStatus").textContent="沒有貼上。請確認儲存空間後再試。";return;}
+    groupShelfDialog.close();
+   }catch{$("groupShelfStatus").textContent="沒有貼上，紙頁沒有變更。";}
+  };
+  remove.onclick=()=>{
+   if(deleteGroup!==item.id){deleteGroup=item.id;$("groupShelfStatus").textContent="再按一次「確認刪除」只會刪除組合，不會刪掉已貼在任何頁面的素材。";renderGroupShelf();return;}
+   try{writeGroups(readGroups().filter(o=>o.id!==item.id));deleteGroup=null;$("groupShelfStatus").textContent="已刪除組合。已貼上的素材不受影響。";renderGroupShelf();}
+   catch{$("groupShelfStatus").textContent="目前無法刪除組合。";}
+  };
+  actions.append(paste,remove);row.append(label,actions);list.append(row);
+ }
+}
+$("groupShelfOpen").onclick=()=>{
+ if(mode!=="decor"||!manageOpen)return;
+ groupTo=current;deleteGroup=null;$("groupShelfStatus").textContent="";
+ $("groupTarget").textContent="貼到目前的"+(view==="month"?"月曆":"每日")+"頁："+current.slice(2)+"。";
+ renderGroupShelf();groupShelfDialog.showModal();
+};
+$("groupShelfClose").onclick=()=>groupShelfDialog.close();
+groupShelfDialog.addEventListener("close",()=>{groupTo=null;deleteGroup=null;});
 function renderManagerSelection(){
  $("manageMulti").textContent=manageMulti?"取消多選":"多選";
  setPressed($("manageMulti"),manageMulti);
  $("manageDuplicate").hidden=!manageMulti;
  $("manageDuplicate").disabled=managePicked.size===0;
+ const groupItems=manageMulti?pickedGroupPieces():[],photos=groupItems.some(p=>p.g==="photos"||p.photoId!=null);
+ $("groupSaveOpen").hidden=!manageMulti;
+ $("groupSaveOpen").disabled=!groupItems.length||groupItems.length>groupPieceLimit||!groupItems.every(canGroupPiece);
+ $("groupSaveHint").textContent=photos?"上傳的照片不能存成組合。取消勾選照片即可儲存。":groupItems.length>groupPieceLimit?"每組最多 "+groupPieceLimit+" 個素材。":"";
  $("managePickedCount").textContent=manageMulti?"已選 "+managePicked.size+" 個":"";
 }
 $("manageMulti").onclick=()=>{if(manageMulti)resetMulti();else manageMulti=true;renderManager();};
@@ -1533,7 +1690,7 @@ $("manageClose").onclick=()=>{manageOpen=false;resetMulti();renderManager();};
 $("quickRemove").onclick=()=>removeById(selected);$("remove").onclick=()=>removeById(selected);
 $("quickChange").onclick=()=>{
  const piece=state(current).pieces.find(o=>o.id===selected);if(!piece||!editableExtras.has(piece.g))return;
- const photo=piece.g==="photos",note=piece.g==="notes",postal=piece.g==="postal",bubble=!!bubbleStyle(piece.g,piece.i);
+ const photo=piece.g==="photos",note=piece.g==="notes",postal=piece.g==="postal",bubble=!!fixedPaper(piece.g,piece.i);
  configureId=piece.id;configurePage=current;$("editTitle").textContent="修改"+modeNames[piece.g];
  $("editTextWrap").hidden=photo;$("editStyleWrap").hidden=!photo&&!note;$("editColorWrap").hidden=photo;$("editFontWrap").hidden=photo||postal;$("editFitWrap").hidden=!note||bubble;
  $("editStyleLabel").textContent=photo?"相框":"紙張";pickStyles($("editStyle"),photo?frames:papers,piece.i);
@@ -1545,7 +1702,7 @@ $("cancelMaterialEdit").onclick=()=>$("editMaterial").close();
 $("editMaterialForm").onsubmit=e=>{
  e.preventDefault();if(current!==configurePage){$("editMaterial").close();return;}
  const piece=state(current).pieces.find(o=>o.id===configureId);if(!piece){$("editMaterial").close();return;}
- const next=$("editText").value.trim(),bubble=!!bubbleStyle(piece.g,+$("editStyle").value);
+ const next=$("editText").value.trim(),bubble=!!fixedPaper(piece.g,+$("editStyle").value);
  if(piece.g!=="photos"&&!next&&!bubble){$("editText").focus();return;}
  remember();
  if(piece.g==="photos"||piece.g==="notes")piece.i=+$("editStyle").value;
@@ -1782,12 +1939,16 @@ showDate();setMode("browse");
    period=protect?"":$("backupPeriod").value;
   const packet=await DiaryBackup.snapshot(local,diaryExtras.readBackupPhoto,{period,keys});
   if(protect&&packet.missingPhotos.length)throw new Error("這本手帳有照片讀不到。為了保護原本頁面，先不開放取代。");
-  if(!Object.keys(packet.pages).length)throw new Error("這本手帳在選定範圍還沒有內容。");
+  if(!protect&&!period){
+   try{const rows=readGroups();if(rows.length)packet.deviceGroups=rows;}
+   catch{throw new Error("這本手帳的組合暫時無法讀取，原有資料沒有變更。可先選擇月份或年份匯出紙頁。");}
+  }
+  if(!Object.keys(packet.pages).length&&!packet.deviceGroups?.length)throw new Error("這本手帳在選定範圍還沒有內容。");
   const scope=protect?"取代前":period||"整本";
   const text=JSON.stringify(packet),blob=new Blob([text],{type:"application/json"});
   if(blob.size>DiaryBackup.max)throw new Error("這本手帳超過單一備份檔上限，請選擇按年或按月下載。");
   saveDownload(blob,"貼貼日曆備份-"+scope+"-"+dkey(new Date())+"-"+new Date().toTimeString().slice(0,8).replaceAll(":","")+".json");
-  const summary="已送出下載："+Object.keys(packet.pages).length+" 頁、"+Object.keys(packet.photos).length+" 張照片。";
+  const summary="已送出下載："+Object.keys(packet.pages).length+" 頁、"+Object.keys(packet.photos).length+" 張照片。"+(packet.deviceGroups?.length?" 包含 "+packet.deviceGroups.length+" 組素材組合。":"");
   message(summary+(packet.missingPhotos.length?"有 "+packet.missingPhotos.length+" 張照片本來就讀不到，備份無法還原這些照片。":"請到下載資料夾確認。"));
   return packet.pages;
  }
@@ -1813,9 +1974,9 @@ showDate();setMode("browse");
  };
  function previewPacket(text,cloud=false){
    let packet;
-   try{packet=DiaryBackup.read(text);}catch(e){packet=LittleJournal.parseOld(text);if(!packet||cloud)throw e;}
+   try{packet=DiaryBackup.read(text,{manual:!cloud});}catch(e){packet=LittleJournal.parseOld(text);if(!packet||cloud)throw e;}
    const p=DiaryBackup.plan(local,packet);pending=packet;
-   $("backupCompare").textContent=(packet.legacy?"舊版《今日亭好》："+Object.keys(packet.pages).length+" 天。會補入日記、心情、已打卡習慣與待辦；同日期會保留新版已寫的日記與紙面。":"可新增 "+p.fresh.length+" 頁，已有相同內容 "+p.same.length+" 頁，同日期但內容不同 "+p.conflicts.length+" 頁。")+(packet.missingPhotos.length?"備份有 "+packet.missingPhotos.length+" 張照片未附檔。":"");
+   $("backupCompare").textContent=(packet.legacy?"舊版《今日亭好》："+Object.keys(packet.pages).length+" 天。會補入日記、心情、已打卡習慣與待辦；同日期會保留新版已寫的日記與紙面。":"可新增 "+p.fresh.length+" 頁，已有相同內容 "+p.same.length+" 頁，同日期但內容不同 "+p.conflicts.length+" 頁。")+(packet.missingPhotos.length?"備份有 "+packet.missingPhotos.length+" 張照片未附檔。":"")+backupTemplateImport(packet.deviceGroups);
    $("backupConflicts").hidden=!p.conflicts.length;
    $("backupConflicts").textContent=p.conflicts.length?"日期："+p.conflicts.slice(0,12).map(k=>k.slice(2)).join("、")+(p.conflicts.length>12?" 等 "+p.conflicts.length+" 頁":""):"";
    $("backupReplaceTools").hidden=packet.legacy||!p.conflicts.length;
@@ -1858,7 +2019,8 @@ showDate();setMode("browse");
    }
    if(cloudGuard)cloudGuard(acceptedKeys.length>0);
    window.dispatchEvent(new CustomEvent("today-backup-changed",{detail:{source:"import",cloudBases,acceptedKeys}}));
-   resetBackup();refreshPeriods();message("已匯入 "+built.changed+" 頁。"+(built.skipped?"保留這裡原有的 "+built.skipped+" 頁。":"")+"請翻到原來的日期確認。");
+   const templates=backupTemplateImport(packet.deviceGroups,true);
+   resetBackup();refreshPeriods();message("已匯入 "+built.changed+" 頁。"+(built.skipped?"保留這裡原有的 "+built.skipped+" 頁。":"")+"請翻到原來的日期確認。"+templates);
   }catch(e){if(e.message==="unprotected"){protectedPages=null;$("backupReplace").checked=false;$("backupReplace").disabled=true;message("這次要取代的頁面有變動。請重新下載受影響頁面的備份。");}else message(e.message==="edited"?"手帳在匯入期間有改動，沒有取代任何頁面。請再按一次確認匯入。":"無法匯入，可能是照片損毀或手機空間不足。原本的頁面沒有被取代。");}
   finally{setBusy(false);}
  };
