@@ -455,6 +455,7 @@ footer a{color:#456b7a;text-underline-offset:.18em}
 
 
 /* Reuse 手寫 to choose and preview a line of repeated decorative shapes. */
+.ink-settings{margin:.45rem 0;color:var(--ink,#31465a);font-size:.89rem}.ink-settings[hidden],.ink-settings label[hidden]{display:none}.ink-settings summary{color:inherit;cursor:pointer;padding:.33rem 0;width:max-content}.ink-settings label{display:flex;align-items:center;gap:.45rem;margin:.33rem 0;flex-wrap:wrap}.ink-settings select{max-width:100%;min-height:2.15rem}
 .border-brush-options{display:flex;align-items:center;gap:.35rem .6rem;flex-wrap:wrap;margin:.5rem 0 .3rem}
 .border-brush-options[hidden]{display:none}
 .border-brush-options label{color:var(--ink);font-size:.84rem;font-weight:700;white-space:nowrap}
@@ -472,8 +473,6 @@ footer a{color:#456b7a;text-underline-offset:.18em}
 .photo-accessories details{margin:.45rem 0 .15rem}
 .photo-accessories details summary{font-size:.83rem;font-weight:670}
 .photo-accessories button[aria-pressed=true]{outline:2px solid #7d9ca5}
-#tapeTypes [data-theme=fairy]{font-weight:720;background:#f6ebec}
-#tapeTypes [data-theme=fairy][aria-pressed=true]{background:#e8d1da}
 
 .swatches .chip-art.next-tape[data-detail=true]{aspect-ratio:3.4!important;background-size:auto 100%;background-position:center;max-height:none}
 
@@ -490,3 +489,23 @@ footer a{color:#456b7a;text-underline-offset:.18em}
 .swatches[data-sticker-cat="photo-decor"] button{min-height:3.35rem;}
 .swatches .chip-art.next-photo-art[data-overlay="light"]{background-color:#9399a7;border-radius:4px;}
 #cats button[data-cat="photo-decor"]{font-weight:700;}
+
+/* Crop only the shelf swatch. Placed tape retains the entire original picture. */
+.swatches .chip-art.next-tape[data-preview-focus=ears]{background-position:left center}
+.swatches .chip-art.next-tape[data-train=true]{aspect-ratio:3.6!important;background-size:contain;max-height:38px}
+.chip-art.release-paper{position:relative;container-type:inline-size;display:block;background-size:100% 100%;background-repeat:no-repeat}
+.chip-art.release-paper .paper-text{position:absolute;inset:13% 15%;font:500 10cqw/1.19 var(--paper-face,var(--title));overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;align-content:center}
+.swatches .chip-art.release-sticker{width:min(93%,56px);max-height:52px;min-height:25px}
+
+/* editor48 */
+.page[data-mode=decor] .piece[data-position-locked=true],.page[data-mode=decor] .piece[data-position-locked=true] .piece-core{pointer-events:none}
+.page[data-mode=decor] .piece[data-position-locked=true] .spin-grip{display:none;pointer-events:none}
+.placed-action-buttons{flex-wrap:wrap}
+.manage-multi{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.3rem 0}
+.manage-multi span{font-size:.8rem}.manage-pick{min-width:20px;min-height:20px;margin:0 .15rem}
+.manage-row .manage-choose{min-width:0;flex:1 1 auto}.manage-unlock{flex:none;white-space:nowrap;font-size:.76rem;padding:.3rem .4rem}
+.recent-materials{margin:.34rem 0 .5rem;font-size:.82rem}
+.recent-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.28rem;margin-top:.26rem}
+.recent-choice{min-width:0;min-height:44px;display:grid;place-items:center;padding:.18rem;background:var(--paper);border:1px solid var(--border);border-radius:.45rem}
+.recent-choice .chip-art{width:100%;min-width:0;max-height:42px;margin:0;overflow:hidden}
+.recent-choice[aria-pressed=true]{outline:1px solid #698ba6}
