@@ -1947,6 +1947,103 @@ $("groupShelfOpen").onclick=()=>{
 };
 $("groupShelfClose").onclick=()=>groupShelfDialog.close();
 groupShelfDialog.addEventListener("close",()=>{groupTo=null;deleteGroup=null;});
+
+const layoutDialog=$("copyLayoutDialog"),layoutTarget=$("copyLayoutDate"),layoutHelp=$("copyLayoutHelp"),layoutSubmit=$("copyLayoutSubmit");
+let layoutSource=null;
+function canLayoutPiece(p){
+ return canGroupPiece(p)&&p.g!=="labels"&&p.g!=="postal"&&
+  (p.g==="notes"?!!papers[p.i]&&papers[p.i][1]!=="bare":!p.text);
+}
+function layoutSnapshot(doc){
+ const ordered=isMixed(doc)?stackRows(doc).filter(r=>r.type==="piece").map(r=>r.o):doc.pieces;
+ return ordered.filter(canLayoutPiece).map(p=>{
+  // Copy only known layout properties. User-entered text, photo metadata and locks are intentionally not copied.
+  const item={g:p.g,i:p.i,x:p.x,y:p.y,w:p.w,spin:p.spin};
+  for(const k of ["color","bloom"])if(typeof p[k]==="number"&&Number.isFinite(p[k]))item[k]=p[k];
+  if(p.g==="notes"){
+   item.fit="pad";item.text="";
+   if(typeof p.font==="string")item.font=p.font;
+  }
+  return item;
+ });
+}
+function layoutDateName(s){return s.slice(2)+(s.startsWith("m:")?" 月曆":" 每日手帳");}
+function layoutDestination(){
+ if(!layoutSource||layoutSource.key!==current)return {error:"原頁已變更，請關閉後重新選擇。"};
+ const value=layoutTarget.value,month=layoutSource.key.startsWith("m:");
+ if(!value)return {error:month?"請選一個月份。":"請選要貼到哪一天。"};
+ const d=copyDate(month&&/^\d{4}-\d{2}$/.test(value)?value+"-01":value);
+ if(!d)return {error:month?"請選有效月份。":"請選有效日期。"};
+ const key=(month?"m:":"d:")+dkey(d).slice(0,month?7:10);
+ if(key===current)return {error:month?"請選跟原頁不同的月份。":"請選跟原頁不同的日期。"};
+ const disk=copyRead(),source=disk[current],newest=disk[key],existing=local[key];
+ if(!validDay(source)||JSON.stringify(layoutSnapshot(source))!==layoutSource.rendered||JSON.stringify(layoutSnapshot(state(current)))!==layoutSource.rendered)
+  return {error:"原頁的版面有變動，請關閉後重新開啟。"};
+ if((newest!==undefined&&!validDay(newest))||(existing!==undefined&&!validDay(existing)))
+  return {error:"這頁的資料無法讀取，沒有變更。"};
+ if(newest&&existing&&JSON.stringify(paperFields(newest))!==JSON.stringify(paperFields(existing)))
+  return {error:"目的頁剛有變動，請重新整理後再試，原本的資料不會覆蓋。"};
+ if(!newest&&existing&&dayWritten(existing))return {error:"目的頁有尚未存好的內容，請先儲存。"};
+ return {key,d,disk,destination:newest||existing||emptyDay()};
+}
+function layoutFeedback(){
+ try{
+  const check=layoutDestination();
+  layoutSubmit.disabled=!!check.error;
+  layoutHelp.textContent=check.error||("加到 "+layoutDateName(check.key)+"，不會覆蓋那一頁的內容。");
+ }catch{layoutSubmit.disabled=true;layoutHelp.textContent="目前讀不到已儲存資料，沒有變更任何頁面。";}
+}
+$("copyLayoutOpen").onclick=()=>{
+ if(!manageOpen||journalOnly)return;
+ const src=state(current),pieces=layoutSnapshot(src);
+ if(!pieces.length)return;
+ layoutSource={key:current,pieces,rendered:JSON.stringify(pieces)};
+ const month=view==="month",start=new Date(date.getFullYear(),date.getMonth(),date.getDate(),12);
+ layoutTarget.type=month?"month":"date";
+ // Older month-picker implementations gracefully fall back to a date input.
+ if(month&&layoutTarget.type!=="month")layoutTarget.type="date";
+ layoutTarget.min=layoutTarget.type==="month"?"1900-01":"1900-01-01";
+ layoutTarget.max=layoutTarget.type==="month"?"2100-12":"2100-12-31";
+ layoutTarget.value="";
+ $("copyLayoutDateLabel").textContent=month?(layoutTarget.type==="month"?"要貼到的月份":"選目標月份裡的任一天"):"要貼到的日期";
+ $("copyLayoutNext").textContent=month?"選下個月":"選原頁後一天";
+ $("copyLayoutSummary").textContent="從 "+layoutDateName(current)+" 複製 "+pieces.length+" 個素材，保留位置、大小、角度和順序。";
+ $("copyLayoutNext").onclick=()=>{
+  const d=month?new Date(start.getFullYear(),start.getMonth()+1,1,12):new Date(start.getFullYear(),start.getMonth(),start.getDate()+1,12);
+  layoutTarget.value=dkey(d).slice(0,layoutTarget.type==="month"?7:10);layoutFeedback();
+ };
+ layoutFeedback();layoutDialog.showModal();
+};
+layoutTarget.oninput=layoutTarget.onchange=layoutFeedback;
+$("copyLayoutCancel").onclick=()=>layoutDialog.close();
+layoutDialog.addEventListener("close",()=>{layoutSource=null;});
+$("copyLayoutForm").onsubmit=e=>{
+ e.preventDefault();
+ let next,check,prev,count;
+ try{
+  check=layoutDestination();if(check.error){layoutFeedback();return;}
+  const {disk,destination,key}=check;
+  const doc=JSON.parse(JSON.stringify(destination)),used=new Set(doc.pieces.map(p=>p.id));
+  const copies=layoutSource.pieces.map(p=>({...p,id:groupID(used)}));
+  if(isMixed(doc)){
+   const rows=stackRows(doc),lastPiece=rows.findLastIndex(r=>r.type==="piece"),lastMarker=rows.findLastIndex(r=>r.type==="marker");
+   rows.splice(Math.max(lastPiece,lastMarker)+1,0,...copies.map(o=>({o,type:"piece"})));
+   rows.forEach(({o},i)=>{o.inkStack=i+1;});
+  }
+  doc.pieces.push(...copies);count=copies.length;
+  prev=JSON.stringify({ink:destination.ink,pieces:destination.pieces});
+  next={...disk,[key]:doc};
+  localStorage.setItem(storeKey,JSON.stringify(next)); // Atomic: only append on the destination, never mutate the source.
+ }catch{layoutSubmit.disabled=true;layoutHelp.textContent="沒有貼上；原頁與目的頁都沒有變更。請確認儲存空間後再試。";return;}
+ Object.assign(local,next);
+ const key=check.key,prior=history.get(key)||[];
+ history.set(key,[...prior,prev].slice(-28));
+ layoutDialog.close();date=check.d;showDate();
+ window.dispatchEvent(new Event("today-backup-changed"));
+ textStatus("已複製 "+count+" 個版面素材到這一頁。原本內容沒有被取代，可按「復原」收回。");
+};
+
+
 function renderManagerSelection(){
  $("manageMulti").textContent=manageMulti?"取消多選":"多選";
  setPressed($("manageMulti"),manageMulti);
@@ -1967,6 +2064,7 @@ function renderManager(){
  $("managePanel").hidden=!manageOpen;if(!manageOpen)return;
  for(const id of managePicked)if(!data.some(o=>o.id===id))managePicked.delete(id);
  $("manageMulti").hidden=!data.length;
+ $("copyLayoutOpen").hidden=manageMulti||!data.some(canLayoutPiece);
  renderManagerSelection();
  if(!data.length){list.replaceChildren(make("li","manage-empty","這一頁還沒貼素材。"));return;}
  list.replaceChildren(...[...data].reverse().map(o=>{
