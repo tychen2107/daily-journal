@@ -2,9 +2,41 @@
 // Use the legacy script URL, but never touch another GitHub Pages app's caches.
 const scope = new URL(self.registration.scope);
 const prefix = "tychen-daily-journal-pwa:" + scope.origin + scope.pathname + ":";
-const VERSION = "v0.68-decoration-tools";
+const VERSION = "v0.71-washi-300";
 const CACHE = prefix + VERSION;
 const files = [
+  "art-v71-plane-trail.webp",
+  "art-v71-blue-music-score.webp",
+  "art-v71-linen-cross-stitches.webp",
+  "art-v71-fern-press.webp",
+  "art-v71-golden-crescent-trail.webp",
+  "art-v71-rose-herringbone.webp",
+  "art-v71-teal-seigaiha.webp",
+  "art-v71-lavender-stem.webp",
+  "art-v71-rain-ripples.webp",
+  "art-v71-coral-tulips.webp",
+  "art-v71-aero-post-envelopes.webp",
+  "art-v71-lilac-chain-stitches.webp",
+  "art-v71-gingham-cherry.webp",
+  "art-v71-sage-gold-stripes.webp",
+  "art-v71-shiba-gingham.webp",
+  "art-v71-bougainvillea-window.webp",
+  "art-v71-midnight-fireworks.webp",
+  "art-v71-mountain-cloud-trail.webp",
+  "art-v71-breakfast-table.webp",
+  "art-v71-garden-eel-reef.webp",
+
+  "art-v70-temple-lantern.webp",
+  "art-v70-mist-arches.webp",
+  "art-v70-amber-window.webp",
+  "art-v70-gold-asanoha.webp",
+  "art-v70-sunny-blue-sky.webp",
+  "art-v70-sunny-gingham.webp",
+  "art-v70-sea-glass.webp",
+  "art-v70-ginkgo-tea.webp",
+  "art-v70-embroidered-ribbon.webp",
+  "art-v70-tailor-fine.webp",
+
   "diary-groups.css",
   "bird-clockout-01.webp",
   "bird-clockout-02.webp",

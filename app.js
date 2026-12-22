@@ -68,6 +68,24 @@ const renewedWashi=next49.redraws.flatMap(x=>{
  return [{...x,title:legacyTapeNames[old],theme,style,form:mini?.[1]||"short",width:mini?.[1]==="thin"?34:26}];
 });
 const addedTapes=[...nextMaterials.tapes,...nextMaterials.photo,...releaseArt.tapes,...renewedWashi,...release413.tape];
+const tapeRevisions=new Map();
+const tape70= [{"file":"art-v70-temple-lantern.webp","title":"廟埕長燈","ratio":5.19072,"width":26,"form":"short","theme":"fest","style":"tw","replace":"廟埕長燈"},{"file":"art-v70-mist-arches.webp","title":"薄霧拱形","ratio":7.2446,"width":26,"form":"short","theme":"grid","style":"modern","replace":"薄霧拱形"},{"file":"art-v70-amber-window.webp","title":"巷口琥珀窗","ratio":6.41401,"width":26,"form":"short","theme":"grid","style":"tw","replace":"巷口琥珀窗"},{"file":"art-v70-gold-asanoha.webp","title":"金線麻葉","ratio":7.57143,"width":26,"form":"short","theme":"grid","style":"jp","replace":"金線麻葉"},{"file":"art-v70-sunny-blue-sky.webp","title":"晴天・陽光與白雲","ratio":8.4,"width":26,"form":"short","theme":"sky","style":"kr"},{"file":"art-v70-sunny-gingham.webp","title":"晴天・奶油小太陽格紋","ratio":9.7767,"width":26,"form":"short","theme":"sky","style":"kr"},{"file":"art-v70-sea-glass.webp","title":"海玻璃拼磚","ratio":8.68966,"width":26,"form":"short","theme":"grid","style":"modern"},{"file":"art-v70-ginkgo-tea.webp","title":"銀杏午後茶","ratio":8.40833,"width":26,"form":"short","theme":"plants","style":"jp"},{"file":"art-v70-embroidered-ribbon.webp","title":"粉紫縫花絲帶","ratio":7.875,"width":26,"form":"short","theme":"daily","style":"eu"},{"file":"art-v70-tailor-fine.webp","title":"月亮裁縫・紫色縫線","replace":"月亮裁縫・紫色縫線","ratio":10.9863,"width":30,"theme":"daily","style":"eu","form":"thin","fairy":true,"series":"月亮裁縫店"}];
+for(const item of tape70){
+ const old=item.replace?legacyTapeNames.indexOf(item.replace):-1;
+ const oldAdded=item.replace?addedTapes.findIndex(a=>a.title===item.replace):-1;
+ const oldId=old>=0?old:oldAdded>=0?addedTapeStart+oldAdded:-1;
+ const dest=addedTapeStart+addedTapes.length;
+ if(oldId>=0){hiddenLegacyTapes.add(oldId);tapeRevisions.set(oldId,dest);}
+ addedTapes.push(item);
+}
+const tape71=[{"file":"art-v71-plane-trail.webp","title":"紙飛機的小尾巴","ratio":12.73418,"width":36,"form":"thin","theme":"travel","style":"kr"},{"file":"art-v71-blue-music-score.webp","title":"藍墨五線譜","ratio":12.73418,"width":36,"form":"thin","theme":"daily","style":"eu"},{"file":"art-v71-linen-cross-stitches.webp","title":"燕麥十字繡","ratio":12.92308,"width":36,"form":"thin","theme":"grid","style":"eu"},{"file":"art-v71-fern-press.webp","title":"蕨葉標本細帶","ratio":12.14458,"width":36,"form":"thin","theme":"plants","style":"jp"},{"file":"art-v71-golden-crescent-trail.webp","title":"月亮撒下的金點","ratio":14.0,"width":36,"form":"thin","theme":"sky","style":"eu"},{"file":"art-v71-rose-herringbone.webp","title":"乾燥玫瑰人字織","ratio":13.25,"width":36,"form":"thin","theme":"grid","style":"kr"},{"file":"art-v71-teal-seigaiha.webp","title":"海青水紋","ratio":12.45679,"width":36,"form":"thin","theme":"grid","style":"jp"},{"file":"art-v71-lavender-stem.webp","title":"薰衣草小枝","ratio":13.41333,"width":36,"form":"thin","theme":"plants","style":"kr"},{"file":"art-v71-rain-ripples.webp","title":"雨滴的漣漪","ratio":14.1831,"width":36,"form":"thin","theme":"sky","style":"modern"},{"file":"art-v71-coral-tulips.webp","title":"蜜桃鬱金香繡花","ratio":13.09091,"width":36,"form":"thin","theme":"plants","style":"kr"},{"file":"art-v71-aero-post-envelopes.webp","title":"紅藍小信封郵票","ratio":12.6,"width":36,"form":"thin","theme":"travel","style":"eu"},{"file":"art-v71-lilac-chain-stitches.webp","title":"紫藤辮子縫線","ratio":13.98611,"width":36,"form":"thin","theme":"grid","style":"eu"},{"file":"art-v71-gingham-cherry.webp","title":"小格紋櫻桃","ratio":12.88462,"width":36,"form":"thin","theme":"daily","style":"kr"},{"file":"art-v71-sage-gold-stripes.webp","title":"鼠尾草金箔細紋","ratio":12.28049,"width":36,"form":"thin","theme":"grid","style":"modern"},{"file":"art-v71-shiba-gingham.webp","title":"柴柴探頭格紋","ratio":5.39264,"width":26,"form":"short","theme":"animal","style":"kr"},{"file":"art-v71-bougainvillea-window.webp","title":"九重葛的老窗台","ratio":4.71429,"width":26,"form":"short","theme":"plants","style":"tw"},{"file":"art-v71-midnight-fireworks.webp","title":"跨年夜的煙火","ratio":6.30189,"width":26,"form":"short","theme":"fest","style":"eu"},{"file":"art-v71-mountain-cloud-trail.webp","title":"山徑與雲海","ratio":5.70286,"width":26,"form":"short","theme":"travel","style":"jp"},{"file":"art-v71-breakfast-table.webp","title":"台式早餐小時光","ratio":6.44586,"width":26,"form":"short","theme":"daily","style":"tw"},{"file":"art-v71-garden-eel-reef.webp","title":"花園鰻探頭","ratio":6.62914,"width":26,"form":"short","theme":"animal","style":"kr"}];
+addedTapes.push(...tape71);
+const freshTapeId=i=>tapeRevisions.get(i)??i;
+// Short and fine strips describe actual geometry, not an inconsistent artwork label.
+// Photo overlays retain their own sticker classification.
+const tapeShape=i=>{const a=addedTapes[i-addedTapeStart];return a?(a.ratio>=9.5?"thin":"short"):(miniTapes[i-miniTapeStart]?.[1]||"short")};
+const tapeAspect=i=>addedTapes[i-addedTapeStart]?.ratio||(miniTapes[i-miniTapeStart]?.[1]==="thin"?12:6);
+const thinWidth=(i,w)=>tapeShape(i)==="thin"?Math.min(w,tapeAspect(i)*2.6):w;
 const fairyTape=x=>!!x&&(x.fairy===true||/storybook|toy-box|pastel-sea|sanrio|frost-window|balloons-pastel|kitchen-apron|woods-|stitch-hibiscus|alice-teaparty|rapunzel-braid|three-circle-mouse|mouse-gingham-bow|toy-cowboy/.test(x.file));
 words.tape.push(...addedTapes.map(x=>x.title));
 let tapeForm="all";
@@ -219,7 +237,7 @@ const resetMulti=()=>{manageMulti=false;managePicked.clear();};
 const recentKey="ting-tape-diary-recent-materials-v1";
 let recentMaterials=(()=>{try{
  const items=JSON.parse(localStorage.getItem(recentKey)||"[]");
- return Array.isArray(items)?items.filter(v=>v&&typeof v.g==="string"&&Number.isInteger(v.i)).slice(0,5):[];
+ return Array.isArray(items)?items.filter(v=>v&&typeof v.g==="string"&&Number.isInteger(v.i)).slice(0,5).map(v=>v.g==="tape"&&tapeRevisions.has(v.i)?{...v,i:freshTapeId(v.i)}:v):[];
 }catch{return [];}})();
 const recentSignature=o=>JSON.stringify(Object.keys(o||{}).sort().map(k=>[k,o[k]]));
 const favoriteMaterialKey="ting-tape-diary-material-favorites-v1";
@@ -228,7 +246,7 @@ const favoriteMaterialGroups=new Set(stickerItems.map(o=>favoriteMaterialID(o.g,
 const favoriteMaterialKind=(g,i)=>favoriteMaterialGroups.has(favoriteMaterialID(g,i))?"sticker":g==="tape"&&words.tape[i]&&!hiddenLegacyTapes.has(i)?"tape":null;
 const favoriteMaterials=(()=>{try{
  const items=JSON.parse(localStorage.getItem(favoriteMaterialKey)||"[]");
- return new Set(Array.isArray(items)?items.filter(x=>typeof x==="string"&&/^[A-Za-z0-9_-]+:\d{1,6}$/.test(x)).slice(0,3000):[]);
+ return new Set(Array.isArray(items)?items.filter(x=>typeof x==="string"&&/^[A-Za-z0-9_-]+:\d{1,6}$/.test(x)).slice(0,3000).map(x=>x.startsWith("tape:")?"tape:"+freshTapeId(+x.slice(5)):x):[]);
 }catch{return new Set();}})();
 const isFavoriteMaterial=(g,i)=>favoriteMaterials.has(favoriteMaterialID(g,i));
 function repaintMaterialFavorite(){
@@ -419,7 +437,7 @@ function showDate(){
  paintDayHoliday(isMonth);
  const moonLine=$("dayLunar");
  moonLine.textContent=isMonth?'':lunarFull(date);moonLine.hidden=!moonLine.textContent;
- $("year").textContent=date.getFullYear();$("weekdays").hidden=!isMonth;$("dategrid").hidden=!isMonth;$("daypaper").hidden=isMonth;page.dataset.view=view;
+ $("year").textContent=date.getFullYear();$("weekdays").hidden=!isMonth;$("dategrid").hidden=!isMonth;$("daypaper").hidden=isMonth;$("daynote").hidden=isMonth;page.dataset.view=view;
  setPressed($("month"),isMonth);setPressed($("day"),!isMonth&&!journalOnly);setPressed($("journalTab"),journalOnly);
  $("diaryFolio").hidden=journalOnly;$("diaryTools").hidden=journalOnly;
  updateHolidayCoverage();
@@ -945,17 +963,17 @@ function inkFindLayer(rows,wanted,delta,rect){
  // Consider only the next overlap in the current direction, even if unrelated page decorations are in between.
  const start=delta>0?Math.min(...wantedPositions)+1:Math.max(...wantedPositions)-1;
  for(let i=start;i>=0&&i<rows.length;i+=delta){
-  const r=rows[i];if(wanted.has(r.o))continue;
+  const r=rows[i];if(r===textLayer||wanted.has(r.o))continue;
   const poly=r.type==="piece"?inkPiecePolygon(r.o,rect):null;
   if(wantedPositions.some(j=>(i-j)*delta>0&&(poly?poly.length&&inkTouchPoly(rows[j].o,poly,rect):inkTouchInk(rows[j].o,r.o,rect))))return i;
  }return -1;
 }
 function moveInkStack(delta){
- const wanted=new Set(selectedInk()),rows=stackRows(state(current));
+ const wanted=new Set(selectedInk()),rows=layerRows(state(current));
  const i=inkFindLayer(rows,wanted,delta,page.getBoundingClientRect());if(i<0)return;
  const target=rows[i],moving=rows.filter((r,j)=>wanted.has(r.o)&&(i-j)*delta>0);
  const rest=rows.filter(r=>!moving.includes(r));rest.splice(rest.indexOf(target)+(delta>0?1:0),0,...moving);
- remember();rest.forEach((r,j)=>{r.o.inkStack=j+1});renderDecor();inkDone();
+ remember();saveLayerRows(rest);renderDecor();inkDone();
  textStatus(delta>0?"已移到重疊素材上方。":"已移到重疊素材下方。");
 }
 
@@ -1057,24 +1075,43 @@ function scaleInk(factor){
  for(const line of lines)Object.assign(line,{points:line.points.map(scale),width:cap(line.width*factor,.1,150),...(line.erased?{erased:line.erased.map(e=>({...e,points:e.points.map(scale),rx:cap(e.rx*factor,.1,1000),ry:cap(e.ry*factor,.1,1000)}))}:{})});
  inkDone();
 }
+const textLayer={type:"text"};
+const textBehind=(o,type)=>o.underText===true||(o.underText!==false&&type==="marker"&&!stackRank(o));
 const stackRank=o=>Number.isSafeInteger(o?.inkStack)&&o.inkStack>0?o.inkStack:null;
 const isMixed=doc=>doc.ink.some(o=>stackRank(o)!=null)||doc.pieces.some(o=>stackRank(o)!=null);
 function stackRows(doc){
  const rows=[...doc.ink.filter(o=>o.kind==="marker").map(o=>({o,type:"marker"})),...doc.pieces.map(o=>({o,type:"piece"})),...doc.ink.filter(o=>o.kind!=="marker").map(o=>({o,type:"pen"}))];
- if(!isMixed(doc))return rows;
+ if(!isMixed(doc))return orderTextRows(rows);
  const assigned=rows.reduce((m,r)=>Math.max(m,stackRank(r.o)||0),0);
  const lastPiece=doc.pieces.reduce((m,o)=>Math.max(m,stackRank(o)||0),0);
  const rank=(r,i)=>stackRank(r.o)??(r.type==="marker"?-1+(i+1)/(rows.length+1):r.type==="piece"?lastPiece+(i+1)/(rows.length+1):assigned+1+(i+1)/(rows.length+1));
- return rows.map((r,i)=>({...r,rank:rank(r,i)})).sort((a,b)=>a.rank-b.rank);
+ return orderTextRows(rows.map((r,i)=>({...r,rank:rank(r,i)})).sort((a,b)=>a.rank-b.rank));
+}
+function orderTextRows(rows){
+ if(view!=="day")return rows;
+ return [...rows.filter(r=>textBehind(r.o,r.type)),...rows.filter(r=>!textBehind(r.o,r.type))];
+}
+function layerRows(doc){
+ const rows=stackRows(doc);
+ if(view==="day")rows.splice(rows.filter(r=>textBehind(r.o,r.type)).length,0,textLayer);
+ return rows;
+}
+function saveLayerRows(rows){
+ let below=view==="day",rank=0;
+ for(const r of rows){
+  if(r===textLayer){below=false;continue;}
+  r.o.inkStack=++rank;
+  if(view==="day")r.o.underText=below;
+ }
 }
 function moveStack(item,delta){
  if(!item)return;
- const rows=stackRows(state(current)),i=rows.findIndex(r=>r.o===item),j=i+delta;
+ const rows=layerRows(state(current)),i=rows.findIndex(r=>r.o===item),j=i+delta;
  if(i<0||j<0||j>=rows.length)return;
  remember();[rows[i],rows[j]]=[rows[j],rows[i]];
- rows.forEach((r,n)=>{r.o.inkStack=n+1});
+ saveLayerRows(rows);
  renderDecor();renderInk();if(mode==="ink")renderBrush();safe();
- textStatus(delta>0?"已往前一層。":"已往後一層。");
+ textStatus(view==="day"&&item.underText?"已移到日記文字下方。":delta>0?"已往前一層。":"已往後一層。");
 }
 
 function renderBrush(){
@@ -1084,7 +1121,7 @@ function renderBrush(){
  setPressed(inkTap,inkPickMode==="tap");setPressed(inkLasso,inkPickMode==="lasso");setPressed(inkMove,inkPickMode==="move");
  inkNext.hidden=inkPickMode!=="tap"||!inkCycle||inkCycle.list.length<2;inkClear.hidden=!n;
  inkCount.textContent=n?"已選 "+n+" 筆":"";
- const order=n?stackRows(state(current)):[],rect=page.getBoundingClientRect();
+ const order=n?layerRows(state(current)):[],rect=page.getBoundingClientRect();
  inkLower.disabled=!n||inkFindLayer(order,wanted,-1,rect)<0;inkRaise.disabled=!n||inkFindLayer(order,wanted,1,rect)<0;
  $("brushOptions").hidden=inkTask==="erase"||(isEdit&&!currentLine);
  $("brushColor").hidden=$("colors").hidden=$("brushOptions").hidden;
@@ -1175,7 +1212,8 @@ let captureBounds=null;
 function renderInk(){
  hi.replaceChildren();pen.replaceChildren();
  for(const old of decor.querySelectorAll(".ink-mixed-layer"))old.remove();
- const doc=state(current),mixed=isMixed(doc),ordered=mixed?stackRows(doc):null,depths=new Map(ordered?.map(({o},i)=>[o,i+1])||[]);
+ const doc=state(current),mixed=view==="day"||isMixed(doc),ordered=mixed?layerRows(doc):null,depths=new Map(ordered?.map(({o},i)=>[o,i+1])||[]);
+ if(view==="day")$("daynote").style.zIndex=String(ordered.indexOf(textLayer)+1);
  if(!mixed)for(const node of decor.children)if(node.dataset.piece)node.style.removeProperty("z-index");
  if(mixed){const depthById=new Map(doc.pieces.map(o=>[String(o.id),depths.get(o)]));for(const node of decor.children)if(node.dataset.piece)node.style.zIndex=String(depthById.get(node.dataset.piece)||0)}
  const highlights=[];
@@ -1304,7 +1342,7 @@ function material(g,i,o={}){
   const a=make("span","chip-art next-art"+(g==="tape"?" next-tape":g==="stamps"?" next-stamp":" release-sticker"));
   a.style.aspectRatio=String(asset.ratio||1);
   a.style.backgroundImage="url("+asset.file+")";
-  if(asset.form)a.dataset.form=asset.form;
+  if(asset.form)a.dataset.form=g==="tape"?tapeShape(i):asset.form;
   if(asset.detail)a.dataset.detail="true";
   if(asset.file==="art-approved-washi-sanrio-blue-gingham.webp")a.dataset.previewFocus="ears";
   if(asset.train)a.dataset.train="true";
@@ -1610,7 +1648,7 @@ function place([x,y]){
  const id=typeof crypto.randomUUID==="function"?crypto.randomUUID():Date.now()+"-"+Math.random();
  if(snugNote(contents))contents.noteEm=view==="month"?3.25:3.65;
  const w=fixedPaper(g,contents.i)?(view==="month"?24:36):g==="tape"&&addedTapes[contents.i-addedTapeStart]?(addedTapes[contents.i-addedTapeStart].width||28):g==="stamps"&&contents.i>=handwrittenStampStart?(view==="month"?13:22):snugNote(contents)?noteWidth(contents,contents.noteEm):g==="labels"?fitPieceText(contents.text,g,view,contents.i):g==="tape"?(miniTapes[contents.i-miniTapeStart]?.[1]==="short"?(view==="month"?13:19):miniTapes[contents.i-miniTapeStart]?.[1]==="thin"?(view==="month"?23:31):29):g==="postal"?(view==="month"?14:22):g==="notes"||g==="photos"?(view==="month"?24:36):(view==="month"?8:15);
- state(current).pieces.push({...contents,id,x:cap(x,38,962),y:cap(y,27,973),w,spin:0});
+ state(current).pieces.push({...contents,id,x:cap(x,38,962),y:cap(y,27,973),w:g==="tape"?thinWidth(contents.i,w):w,spin:0});
  if(g==="stamps"&&validStamp(contents.i)){stampBox.recent=[contents.i,...stampBox.recent.filter(i=>i!==contents.i)].slice(0,12);saveStampBox();if(stampCat==="recent")renderSwatches();}
  selected=id;renderDecor();const saved=safe();if(saved)rememberRecent(chosen);return saved;
 }
@@ -1684,7 +1722,7 @@ function updateInspector(){
  $("quickLevel").hidden=!active;showTapeLevel(o);
  $("quickChange").hidden=!active||!editableExtras.has(o?.g);
  if(o)$("selectedName").textContent=pieceName(o);
- const doc=state(current),order=isMixed(doc)?stackRows(doc).map(r=>r.o):doc.pieces;
+ const doc=state(current),order=view==="day"||isMixed(doc)?layerRows(doc).map(r=>r.o):doc.pieces;
  const position=order.indexOf(o);$("layerUp").disabled=position<0||position>=order.length-1;$("layerDown").disabled=position<=0;
 }
 function showControls(){if(mode!=="decor"||!selected)return;updateInspector();}
@@ -1702,7 +1740,7 @@ const placedActions=$("placedActions");
 function materialSeriesRoute(o){
  if(!o||!Number.isInteger(o.i)||o.i<0)return null;
  if(o.g==="tape"&&words.tape[o.i]){
-  const replacement=hiddenLegacyTapes.has(o.i)?addedTapes.findIndex(a=>a.title===words.tape[o.i]):-1;
+  const replacement=hiddenLegacyTapes.has(o.i)?addedTapes.findIndex((a,j)=>a.title===words.tape[o.i]&&!hiddenLegacyTapes.has(addedTapeStart+j)):-1;
   if(hiddenLegacyTapes.has(o.i)&&replacement<0)return null;
   const i=replacement<0?o.i:addedTapeStart+replacement,added=addedTapes[i-addedTapeStart];
   if(!hiddenLegacyTapes.has(i)&&i>=addedTapeStart+nextMaterials.tapes.length&&i<addedTapeStart+nextMaterials.tapes.length+nextMaterials.photo.length)return null;
@@ -1844,7 +1882,9 @@ function renderDecor(){
   }
   return b;
  });
- decor.replaceChildren(...display);if(isMixed(state(current)))renderInk();updateInspector();renderManager();
+ // Preserve the editable textarea node and its scroll/caret across decoration renders.
+ for(const node of [...decor.children])if(node.id!=="daynote")node.remove();
+ decor.append(...display);if(view==="day"||isMixed(state(current)))renderInk();updateInspector();renderManager();
 }
 function baseNoteEm(o,node,width){
  const text=node?.querySelector(".paper-text");
@@ -1950,7 +1990,7 @@ $("rotate").onclick=()=>pieceEdit(o=>o.spin=(o.spin+15)%360);
 function moveLayer(d){
  const doc=state(current),arr=doc.pieces,i=arr.findIndex(p=>p.id===selected),j=i+d;
  if(i<0||positionLocked(arr[i]))return;
- if(isMixed(doc)){moveStack(arr[i],d);return}
+ if(view==="day"||isMixed(doc)){moveStack(arr[i],d);return}
  if(j<0||j>=arr.length)return;
  pieceEdit((o,list)=>{[list[i],list[j]]=[list[j],list[i]];});textStatus(d>0?"這張素材往前一層。":"這張素材往後一層。");
 }
@@ -2116,11 +2156,11 @@ function matchesTape(i){
  const added=addedTapes[i-addedTapeStart];
  if(added){
   if(i>=addedTapeStart+nextMaterials.tapes.length&&i<addedTapeStart+nextMaterials.tapes.length+nextMaterials.photo.length)return false;
-  if(tapeForm!=="all"&&added.form!==tapeForm)return false;
+  if(tapeForm!=="all"&&tapeShape(i)!==tapeForm)return false;
   return tapeMode==="theme"?(tapeTheme==="all"||(tapeTheme==="fairy"?fairyTape(added)&&(fairyWashiSub==="all"||fairyOrigin(added)===fairyWashiSub):!fairyTape(added)&&tapeTheme===added.theme)):(tapeLook==="all"||tapeLook===added.style);
  }
  const mini=miniTapes[i-miniTapeStart];
- if(tapeForm!=="all"&&mini?.[1]!==tapeForm)return false;
+ if(tapeForm!=="all"&&tapeShape(i)!==tapeForm)return false;
  if(mini)return tapeMode==="theme"?(tapeTheme==="all"||tapeTheme===mini[2]):(tapeLook==="all"||tapeLook===mini[3]);
  const style=craftTape[i-craftTapeStart];
  if(style)return tapeMode==="theme"?(tapeTheme==="all"||tapeTheme===style[1]):(tapeLook==="all"||tapeLook===style[2]);
