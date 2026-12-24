@@ -92,7 +92,7 @@ let tapeForm="all";
 const miniCounts={short:miniTapes.filter(t=>t[1]==="short").length,thin:miniTapes.filter(t=>t[1]==="thin").length};
 const miniTapePositions=[];{const slots={short:0,thin:0};for(const tape of miniTapes)miniTapePositions.push(slots[tape[1]]++);}
 const postalTones=[["磚紅印泥","#995649"],["墨藍印泥","#425c81"],["松綠印泥","#527b72"],["灰紫印泥","#76658a"],["煤灰印泥","#555455"]];
-const paperFonts=[["溫柔手寫","hand"],["清楚黑體","sans"],["復古明體","ming"],["俏皮娃娃體","doll"],["清秀行楷","flow"]];
+const paperFonts=[["溫柔手寫","hand"],["清楚黑體","sans"],["復古明體","ming"],["俏皮娃娃體","doll"],["清秀行楷","flow"],["少女手寫","girl"],["細筆手寫","thin"],["隨性手寫","casual"],["文青手寫","literary"],["俏皮粗筆","marker"]];
 const fontIndex=s=>Math.max(0,paperFonts.findIndex(v=>v[1]===s));
 
 const classicStampCount=words.stamps.length;
@@ -444,7 +444,7 @@ function showDate(){
  // December's grid can show days from the following January.
  void TaiwanHolidays.refreshFor(isMonth&&date.getMonth()===11?date.getFullYear()+1:date.getFullYear());
  if(isMonth)renderGrid();
- else $("daynote").value=doc.note||"";
+ else {$("daynote").value=doc.note||"";applyDayNoteStyle(doc);}
  renderLittleJournal();
  googleCal.page(date,isMonth);if(journalOnly)$("dayGoogle").hidden=true;renderGoogleEvents();
  $("undo").disabled=!(history.get(current)?.length);
@@ -455,9 +455,9 @@ function showDate(){
 let copySheetNoticeTimer;
 const copySheetDialog=$("copySheetDialog"),copyTarget=$("copySheetDate"),copySheetHelp=$("copySheetHelp"),copySubmit=$("copySheetSubmit");
 let copySource="",copyPreview="";
-const emptyDay=()=>({ink:[],pieces:[],note:""});
+const emptyDay=()=>({ink:[],pieces:[],note:"",noteStyle:null});
 const validDay=p=>p&&typeof p==="object"&&!Array.isArray(p)&&typeof p.note==="string"&&Array.isArray(p.ink)&&Array.isArray(p.pieces);
-const paperFields=p=>({note:p.note,ink:p.ink,pieces:p.pieces});
+const paperFields=p=>({note:p.note,ink:p.ink,pieces:p.pieces,noteStyle:p.noteStyle?normalizedDayNoteStyle(p):null});
 function dayWritten(p){
  if(p===undefined)return false;
  if(!validDay(p))return true; // Fail closed on malformed data.
@@ -738,6 +738,111 @@ $("journalTab").onclick=()=>openTodayView(true);
 $("journalPrev").onclick=()=>step(-1);
 $("journalNext").onclick=()=>step(1);
 $("daynote").addEventListener("input",e=>{state(current).note=e.target.value;safe();if(view==="day")renderLittleJournal();});
+function normalizedDayNoteStyle(doc){
+ const v=doc?.noteStyle;
+ return {font:paperFonts.some(x=>x[1]===v?.font)?v.font:"hand",bold:v?.bold===true};
+}
+function applyDayNoteStyle(doc){
+ const v=normalizedDayNoteStyle(doc);
+ for(const field of [$("daynote"),$("diaryTypingInput")]){
+  if(!field)continue;
+  for(const [,id] of paperFonts)field.classList.toggle("type-"+id,id===v.font);
+  field.style.fontWeight=v.bold?"700":"";
+ }
+}
+// Edit in a top-anchored, separately scrollable paper panel. Android WebView may
+// report no viewport resize at all while the IME overlays the lower screen.
+(()=>{
+ const field=$("daynote"),paper=$("daypaper");
+ if(!field||!paper||document.documentElement.hasAttribute("data-widget"))return;
+ const panel=document.createElement("dialog");
+ panel.id="diaryTypingPanel";panel.setAttribute("aria-labelledby","diaryTypingTitle");
+ const shell=document.createElement("div");shell.className="diary-typing-shell";
+ const head=document.createElement("div");head.className="diary-typing-head";
+ const title=document.createElement("span");title.id="diaryTypingTitle";title.textContent="小日記";title.title="自動儲存";
+ const font=document.createElement("select");font.id="diaryNoteFont";font.setAttribute("aria-label","日記字體");
+ for(const [label,value] of paperFonts){const opt=document.createElement("option");opt.value=value;opt.textContent=label;font.append(opt);}
+ const bold=document.createElement("button");bold.type="button";bold.id="diaryNoteBold";bold.textContent="粗體";bold.setAttribute("aria-label","整篇粗體");bold.setAttribute("aria-pressed","false");
+ const done=document.createElement("button");done.type="button";done.textContent="完成";
+ const editor=document.createElement("textarea");editor.id="diaryTypingInput";
+ editor.maxLength=field.maxLength;editor.placeholder=field.placeholder;
+ editor.setAttribute("aria-label","編輯小日記");editor.autofocus=true;
+ head.append(title,font,bold,done);shell.append(head,editor);panel.append(shell);document.body.append(panel);
+ const vv=window.visualViewport;
+ let full=0,editingKey=null,frame=0,lastCommitted="",closing=false;
+ field.readOnly=true;
+ const screenHeight=()=>Math.min(window.innerHeight||document.documentElement.clientHeight||640,vv?.height||Infinity);
+ function matchPaper(){
+  const cs=getComputedStyle(field),rect=field.getBoundingClientRect();
+  const width=Math.max(1,rect.width-(field.offsetWidth-field.clientWidth));
+  panel.style.width=(width+2)+"px";
+  editor.style.width=width+"px";
+  // Font, line height and padding come from ONE shared relative-unit CSS rule.
+  // Never round-trip computed px into inline styles: WebView text zoom can scale
+  // those values twice, causing both larger text and earlier wrapping.
+
+ }
+ function fit(){
+  frame=0;if(!panel.open)return;
+  matchPaper();
+  const h=screenHeight(), top=vv?.offsetTop||0;
+  // Even if the keyboard produces NO resize, stay in the top third.
+  // When a real resize is detected, use the full available height.
+  const resized=full-h>70;
+  const wanted=resized?Math.min(420,h-16):Math.min(300,Math.floor(full*.32));
+  panel.style.top="calc("+Math.max(0,Math.round(top))+"px + var(--diary-safe-top, 0px) + 4px)";
+  const topInset=Math.max(4,panel.getBoundingClientRect().top-top);
+  panel.style.height=Math.max(72,Math.min(wanted,h-topInset-8))+"px";
+  if(document.activeElement===editor){
+   const caret=editor.selectionEnd;
+   if(caret===editor.value.length)editor.scrollTop=editor.scrollHeight;
+  }
+ }
+ function queue(){if(panel.open&&!frame)frame=requestAnimationFrame(fit);}
+ function commit(){
+  if(!editingKey||current!==editingKey||view!=="day")return;
+  if(editor.value===lastCommitted)return;
+  lastCommitted=editor.value;field.value=editor.value;
+  field.dispatchEvent(new Event("input",{bubbles:true}));
+ }
+ function open(e){
+  if(e?.type==="keydown"&&!["Enter"," "].includes(e.key))return;
+  if(field.hidden||paper.hidden||view!=="day"||page.dataset.mode!=="browse"||panel.open||closing||document.documentElement.hasAttribute("data-widget"))return;
+  e?.preventDefault();
+  editingKey=current;full=screenHeight();
+  const style=normalizedDayNoteStyle(state(current));font.value=style.font;
+  bold.setAttribute("aria-pressed",String(style.bold));applyDayNoteStyle(state(current));
+  editor.value=field.value;lastCommitted=editor.value;panel.showModal();fit();
+  editor.focus({preventScroll:true});
+  editor.setSelectionRange(editor.value.length,editor.value.length);editor.scrollTop=editor.scrollHeight;
+  queue();
+ }
+ function finish(){
+  if(!panel.open||closing)return;closing=true;commit();
+  editor.blur();panel.close();editingKey=null;
+  if(document.activeElement===field)field.blur();
+  closing=false;
+ }
+ function changeStyle(){
+  if(!panel.open||editingKey!==current)return;
+  commit();const doc=state(current),v={font:font.value,bold:bold.getAttribute("aria-pressed")==="true"};
+  if(v.font==="hand"&&!v.bold)delete doc.noteStyle;else doc.noteStyle=v;
+  applyDayNoteStyle(doc);safe();fit();
+ }
+ font.addEventListener("change",changeStyle);
+ bold.addEventListener("click",()=>{bold.setAttribute("aria-pressed",String(bold.getAttribute("aria-pressed")!=="true"));changeStyle();});
+ field.addEventListener("click",open);
+ field.addEventListener("keydown",open);
+ field.addEventListener("diary-open-editor",open);
+ editor.addEventListener("input",commit);
+ editor.addEventListener("compositionend",commit);
+ done.addEventListener("click",finish);
+ panel.addEventListener("cancel",e=>{e.preventDefault();finish();});
+ panel.addEventListener("close",()=>{if(editingKey){commit();editingKey=null;}});
+ window.addEventListener("resize",queue,{passive:true});
+ vv?.addEventListener("resize",queue,{passive:true});vv?.addEventListener("scroll",queue,{passive:true});
+})();
+
 function openDiarySettings(section){
  const dialog=$("diarySettings");
  if(!dialog.open)dialog.showModal();
@@ -2644,7 +2749,7 @@ $("journalToPaper").onclick=()=>{
  if(view!=="day")return;
  if(journalOnly){journalOnly=false;showDate();}
  if(mode!=="browse")setMode("browse");
- const field=$("daynote");field.scrollIntoView({block:"start"});field.focus({preventScroll:true});
+ const field=$("daynote");field.scrollIntoView({block:"start"});field.dispatchEvent(new Event("diary-open-editor"));
 };
 $("journalTodoForm").onsubmit=e=>{
  e.preventDefault();
@@ -2690,7 +2795,7 @@ showDate();setMode("browse");
  // Internal bridge: autosync may apply one verified day only while the user's
  // local page is still exactly the one the synchronizer compared.
  window.todayCloudApply=async(text,key,expected,guard=()=>{})=>{
-  if(busy||pending||(key===current&&(gesture||stroke||inkDrag||erasing||$("editMaterial").open||document.activeElement?.matches("textarea, input:not([type=checkbox]):not([type=radio]), [contenteditable=true]"))))return {status:"retry"};
+  if(busy||pending||(key===current&&(gesture||stroke||inkDrag||erasing||($("editMaterial").open||$("diaryTypingPanel")?.open)||document.activeElement?.matches("textarea, input:not([type=checkbox]):not([type=radio]), [contenteditable=true]"))))return {status:"retry"};
   const unchanged=()=>{
    const v=local[key];
    const raw=DiaryBackup.index(local,{keys:[key],includeEmpty:true})[key];
@@ -2710,15 +2815,15 @@ showDate();setMode("browse");
   },{recheckSame:true});
   guard();
   if(!unchanged())return {status:"changed"};
-  if(busy||pending||localStorage.getItem(storeKey)!==before||(key===current&&(gesture||stroke||inkDrag||erasing||$("editMaterial").open||document.activeElement?.matches("textarea, input:not([type=checkbox]):not([type=radio]), [contenteditable=true]"))))return {status:"retry"};
+  if(busy||pending||localStorage.getItem(storeKey)!==before||(key===current&&(gesture||stroke||inkDrag||erasing||($("editMaterial").open||$("diaryTypingPanel")?.open)||document.activeElement?.matches("textarea, input:not([type=checkbox]):not([type=radio]), [contenteditable=true]"))))return {status:"retry"};
   if(built.writes.length)await diaryExtras.writeBackupPhotos(built.writes);
   guard();
   if(!unchanged())return {status:"changed"};
-  if(busy||pending||localStorage.getItem(storeKey)!==before||(key===current&&(gesture||stroke||inkDrag||erasing||$("editMaterial").open||document.activeElement?.matches("textarea, input:not([type=checkbox]):not([type=radio]), [contenteditable=true]"))))return {status:"retry"};
+  if(busy||pending||localStorage.getItem(storeKey)!==before||(key===current&&(gesture||stroke||inkDrag||erasing||($("editMaterial").open||$("diaryTypingPanel")?.open)||document.activeElement?.matches("textarea, input:not([type=checkbox]):not([type=radio]), [contenteditable=true]"))))return {status:"retry"};
   const merged=built.next[key];
   localStorage.setItem(storeKey,JSON.stringify({...disk,[key]:merged}));
   Object.assign(local,disk,{[key]:merged});history.delete(key);
-  if(key===current){if(view==="day")$("daynote").value=merged.note||"";selected=null;clearInkSelection();renderDecor();renderInk();renderLittleJournal();$("undo").disabled=true;}
+  if(key===current){if(view==="day"){$("daynote").value=merged.note||"";applyDayNoteStyle(merged);}selected=null;clearInkSelection();renderDecor();renderInk();renderLittleJournal();$("undo").disabled=true;}
   else if(view==="month"){renderGrid();renderGoogleEvents();}
   window.dispatchEvent(new CustomEvent("today-backup-changed",{detail:{source:"cloud-sync",keys:[key]}}));
   return {status:"applied",doc:DiaryBackup.index(local,{keys:[key],includeEmpty:true})[key]};
