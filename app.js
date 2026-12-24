@@ -6,6 +6,8 @@ const colors={
  pen:[["墨藍","#314660"],["桂圓棕","#805848"],["苔綠","#48715b"],["莓果","#aa5367"],["紫藤","#776390"],["灰藍","#527a9d"],["炭黑","#323138"],["乾燥玫瑰","#a55772"],["磚紅","#9f4639"],["楓糖橘","#a55f36"],["芥末黃","#856722"],["深抹茶","#586638"],["孔雀綠","#267470"],["海島藍","#326c8f"],["葡萄紫","#573e76"],["冷霧灰","#696c79"]],
  marker:[["莓果粉","#ee8db0"],["奶油黃","#f4ce56"],["薄荷綠","#72c5a7"],["霧藍","#7eb8de"],["淡紫","#b69cdf"],["蜜桃","#edac77"],["珊瑚紅","#ef7e75"],["櫻花粉","#f1afc5"],["葡萄蘇打","#a18ce8"],["長春花藍","#919fef"],["冰河青","#74c9d6"],["酪梨綠","#a6bd69"],["嫩芽黃綠","#bed678"],["金盞橘","#ecad43"],["奶茶杏","#c9a985"],["丁香灰","#9c97ad"]]
 };
+colors.pen.push(...[["月光白","#ffffff"],["奶油米白","#fff2d5"],["霧銀藍","#d5e6fa"],["柔霧粉","#f5c8d8"],["淡薰衣紫","#e2d2f7"],["淺薄荷","#c4ebd7"],["香檳金","#f4d8a0"],["霜青","#bde8ed"]]);
+colors.marker.push(...[["星光黃","#fff29a"],["晨曦粉","#ffaed3"],["冰晶藍","#b0dcff"],["薄荷亮綠","#a9efcc"],["霓霧紫","#ddc4ff"],["蜜杏橘","#ffd2a0"]]);
 const words={
  mini:["晴天","晴時多雲","多雲","下雨","打雷","起風","雪花","月亮","雨傘","雨滴","粉愛心","空心愛心","雙愛心","笑臉星星","小閃光","流星","蝴蝶結","四葉草","小雛菊","氣球","完成","重要","鬧鐘","日期","音符","微笑","禮物","咖啡","信封","小葉子"],
  stickers:["歪頭山雀","三隻排排坐","飛行山雀","山雀抱小金庫","哈欠貓","圍巾柴犬","兩個腳印","賴床山雀","可頌","珍珠奶茶","飯糰","焦糖布丁","下雨的傘","紙飛機","藍行李箱","底片相機","奶油雛菊","春日櫻花","紅莓枝","笑臉雲","小金星","封蠟信","暖暖小屋","藍色手帳"],
@@ -738,9 +740,10 @@ $("journalTab").onclick=()=>openTodayView(true);
 $("journalPrev").onclick=()=>step(-1);
 $("journalNext").onclick=()=>step(1);
 $("daynote").addEventListener("input",e=>{state(current).note=e.target.value;safe();if(view==="day")renderLittleJournal();});
+const noteInkColors=[["自動配色","auto"],["墨藍","#314660"],["可可棕","#805848"],["灰黑","#323138"],["月光白","#ffffff"],["奶油米白","#fff2d5"],["霧銀藍","#d5e6fa"],["柔霧粉","#f5c8d8"],["淡薰衣紫","#e2d2f7"],["淺薄荷","#c4ebd7"],["香檳金","#f4d8a0"],["霜青","#bde8ed"]];
 function normalizedDayNoteStyle(doc){
  const v=doc?.noteStyle;
- return {font:paperFonts.some(x=>x[1]===v?.font)?v.font:"hand",bold:v?.bold===true};
+ return {font:paperFonts.some(x=>x[1]===v?.font)?v.font:"hand",bold:v?.bold===true,color:noteInkColors.some(x=>x[1]===v?.color)?v.color:"auto"};
 }
 function applyDayNoteStyle(doc){
  const v=normalizedDayNoteStyle(doc);
@@ -748,6 +751,7 @@ function applyDayNoteStyle(doc){
   if(!field)continue;
   for(const [,id] of paperFonts)field.classList.toggle("type-"+id,id===v.font);
   field.style.fontWeight=v.bold?"700":"";
+  if(v.color==="auto")field.style.removeProperty("--note-typed-color");else field.style.setProperty("--note-typed-color",v.color);
  }
 }
 // Edit in a top-anchored, separately scrollable paper panel. Android WebView may
@@ -762,12 +766,14 @@ function applyDayNoteStyle(doc){
  const title=document.createElement("span");title.id="diaryTypingTitle";title.textContent="小日記";title.title="自動儲存";
  const font=document.createElement("select");font.id="diaryNoteFont";font.setAttribute("aria-label","日記字體");
  for(const [label,value] of paperFonts){const opt=document.createElement("option");opt.value=value;opt.textContent=label;font.append(opt);}
+ const color=document.createElement("select");color.id="diaryNoteColor";color.setAttribute("aria-label","日記文字顏色");
+ for(const [label,value] of noteInkColors){const opt=document.createElement("option");opt.value=value;opt.textContent=label;color.append(opt);}
  const bold=document.createElement("button");bold.type="button";bold.id="diaryNoteBold";bold.textContent="粗體";bold.setAttribute("aria-label","整篇粗體");bold.setAttribute("aria-pressed","false");
  const done=document.createElement("button");done.type="button";done.textContent="完成";
  const editor=document.createElement("textarea");editor.id="diaryTypingInput";
  editor.maxLength=field.maxLength;editor.placeholder=field.placeholder;
  editor.setAttribute("aria-label","編輯小日記");editor.autofocus=true;
- head.append(title,font,bold,done);shell.append(head,editor);panel.append(shell);document.body.append(panel);
+ head.append(title,font,color,bold,done);shell.append(head,editor);panel.append(shell);document.body.append(panel);
  const vv=window.visualViewport;
  let full=0,editingKey=null,frame=0,lastCommitted="",closing=false;
  field.readOnly=true;
@@ -810,7 +816,7 @@ function applyDayNoteStyle(doc){
   if(field.hidden||paper.hidden||view!=="day"||page.dataset.mode!=="browse"||panel.open||closing||document.documentElement.hasAttribute("data-widget"))return;
   e?.preventDefault();
   editingKey=current;full=screenHeight();
-  const style=normalizedDayNoteStyle(state(current));font.value=style.font;
+  const style=normalizedDayNoteStyle(state(current));font.value=style.font;color.value=style.color;
   bold.setAttribute("aria-pressed",String(style.bold));applyDayNoteStyle(state(current));
   editor.value=field.value;lastCommitted=editor.value;panel.showModal();fit();
   editor.focus({preventScroll:true});
@@ -825,11 +831,11 @@ function applyDayNoteStyle(doc){
  }
  function changeStyle(){
   if(!panel.open||editingKey!==current)return;
-  commit();const doc=state(current),v={font:font.value,bold:bold.getAttribute("aria-pressed")==="true"};
-  if(v.font==="hand"&&!v.bold)delete doc.noteStyle;else doc.noteStyle=v;
+  commit();const doc=state(current),v={font:font.value,bold:bold.getAttribute("aria-pressed")==="true",color:color.value};
+  if(v.font==="hand"&&!v.bold&&v.color==="auto")delete doc.noteStyle;else doc.noteStyle=v;
   applyDayNoteStyle(doc);safe();fit();
  }
- font.addEventListener("change",changeStyle);
+ font.addEventListener("change",changeStyle);color.addEventListener("change",changeStyle);
  bold.addEventListener("click",()=>{bold.setAttribute("aria-pressed",String(bold.getAttribute("aria-pressed")!=="true"));changeStyle();});
  field.addEventListener("click",open);
  field.addEventListener("keydown",open);
@@ -850,19 +856,24 @@ function openDiarySettings(section){
 }
 $("openDiarySettings").onclick=()=>openDiarySettings();
 const backgroundKey="ting-tape-diary-paper-v1";
+const darkThemeKeys=new Set(["night-stars","black-hole","midnight-forest","deep-sea","violet-dusk"]);
 const paperBackgrounds=[
  ["dot","奶油點陣"],["grid","細藍方格"],["lined","鋼筆橫線"],["rice","米白纖維紙"],
  ["kraft","淡牛皮紙"],["kraft-grid","牛皮方格"],["linen","暖燕麥棉紙"],["mist","晨霧藍紙"],
- ["white","白紙"],["ivory","象牙白"],["butter","奶油黃"],["petal","櫻花粉"],["mint","薄荷綠"],["sky","晴空藍"],["lavender","薰衣紫"],["pebble","暖石灰"]
+ ["white","白紙"],["ivory","象牙白"],["butter","奶油黃"],["petal","櫻花粉"],["mint","薄荷綠"],["sky","晴空藍"],["lavender","薰衣紫"],["pebble","暖石灰"],
+ ...[["night-stars","夜晚星空"],["black-hole","神秘黑洞"],["midnight-forest","午夜森林"],["deep-sea","深海月光"],["violet-dusk","紫夜暮霧"]]
 ];
 function applyDiaryPaper(value){
  const selected=paperBackgrounds.some(([id])=>id===value)?value:"dot";
  if(selected==="dot")delete document.documentElement.dataset.diaryPaper;
  else document.documentElement.dataset.diaryPaper=selected;
+ document.documentElement.toggleAttribute("data-dark-paper",darkThemeKeys.has(selected));
+ // Choose a readable default for new strokes; previously written stroke colours stay intact.
+ if(darkThemeKeys.has(selected)&&hue.pen===0)hue.pen=16;else if(!darkThemeKeys.has(selected)&&hue.pen===16)hue.pen=0;
  for(const btn of $("paperChoices").querySelectorAll("button"))setPressed(btn,btn.dataset.paper===selected);
 }
 const paperTiles=$("paperChoices");
-for(const [start,end,label] of [[0,8,"紙紋"],[8,16,"素色"]]){
+for(const [start,end,label] of [[0,8,"紙紋"],[8,16,"素色"],[16,21,"夜色紙張"]]){
  const group=make("div","paper-tiles");group.setAttribute("aria-label",label);
  paperTiles.append(make("p","paper-category",label),group);
  for(const [id,label] of paperBackgrounds.slice(start,end)){
@@ -886,8 +897,10 @@ const diaryTones=[
  ["blue","晴空藍","#dcebf9","#dce9f8"],
  ["iris","薰衣紫","#ebe3f3","#ebe0f5"],
  ["honey","奶油黃","#f7eac2","#f4e7be"],
- ["stone","暖石灰","#e9e5df","#e9e5df"]
+ ["stone","暖石灰","#e9e5df","#e9e5df"],
+ ...[["night-stars","夜晚星空","#17263d","#26364e"],["black-hole","神秘黑洞","#16161d","#292732"],["midnight-forest","午夜森林","#182c28","#253e36"],["deep-sea","深海月光","#102b39","#1e3d4c"],["violet-dusk","紫夜暮霧","#2d2339","#3c304a"]]
 ];
+const toneAppliers={};
 for(const [axis,title,listId,swatch] of [
  ["outer","最外面的背景","outerToneChoices",2],
  ["frame","介面與月曆外框","frameToneChoices",3]
@@ -899,8 +912,10 @@ for(const [axis,title,listId,swatch] of [
   const id=diaryTones.some(t=>t[0]===value)?value:"original";
   if(id==="original")delete document.documentElement.dataset[attr];
   else document.documentElement.dataset[attr]=id;
+  document.documentElement.toggleAttribute(axis==="outer"?"data-dark-outer":"data-dark-frame",darkThemeKeys.has(id));
   for(const button of list.children)setPressed(button,button.dataset.tone===id);
  }
+ toneAppliers[axis]=applyTone;
  for(const tone of diaryTones){
   const [id,label]=tone, button=make("button","tone-option");
   button.type="button";button.dataset.tone=id;
@@ -916,6 +931,17 @@ for(const [axis,title,listId,swatch] of [
  }
  try{applyTone(localStorage.getItem(storeKey));}catch{applyTone("original");}
  window.addEventListener("storage",e=>{if(e.key===storeKey)applyTone(e.newValue);});
+}
+// Matching three-part sets are optional; each original independent selector remains.
+const presetHost=$("nightThemeSets");
+for(const [id,label,outer,frame] of diaryTones.filter(x=>darkThemeKeys.has(x[0]))){
+ const btn=make("button","night-set",label);btn.type="button";btn.style.setProperty("--night-swatch",outer);btn.style.setProperty("--night-frame",frame);
+ btn.onclick=()=>{
+  const keys=[["ting-tape-diary-outer-tone-v1",id],["ting-tape-diary-frame-tone-v1",id],[backgroundKey,id]], previous=keys.map(([k])=>localStorage.getItem(k));
+  try{keys.forEach(([k,v])=>localStorage.setItem(k,v));}catch{keys.forEach(([k],i)=>{try{previous[i]===null?localStorage.removeItem(k):localStorage.setItem(k,previous[i]);}catch{}});$("appearanceStatus").textContent="無法儲存配色，請重試。";return;}
+  toneAppliers.outer(id);toneAppliers.frame(id);applyDiaryPaper(id);$("appearanceStatus").textContent="已套用「"+label+"」三件組。";try{window.DiaryNative?.changed();}catch{}
+ };
+ presetHost.append(btn);
 }
 $("closeDiarySettings").onclick=()=>$("diarySettings").close();
 function setMode(m,keepSelection=false){

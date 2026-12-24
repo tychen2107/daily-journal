@@ -1,0 +1,103 @@
+/* 夜晚星空 */
+:root[data-diary-outer-tone="night-stars"]{--outer-start:#17263d;--outer-end:#0e1729;--outer-glow:#435478;--outer-text:#e7edf7;}
+:root[data-diary-frame-tone="night-stars"]{--ui-edge:#526780;--ui-head:#26364e;--ui-band:#30435d;--ui-rule:#536987;--ui-button:#354965;--ui-text:#e7edf7;--ui-active:#a4c7e8;}
+:is(:root[data-diary-paper="night-stars"],.paper-option[data-paper="night-stars"]){--paper-base:#192b43;--night-paper-text:#bed6f0;--paper-pattern:radial-gradient(#bed6f024 .55px,transparent .8px),radial-gradient(ellipse at 12% 6%,#43547835,transparent 82%);--paper-repeat:12px 12px,auto;}
+.paper-option[data-paper="night-stars"] .diary-paper-sample{color:#bed6f0;border-color:#526780;}
+/* 神秘黑洞 */
+:root[data-diary-outer-tone="black-hole"]{--outer-start:#16161d;--outer-end:#0d0d13;--outer-glow:#423849;--outer-text:#f0edf4;}
+:root[data-diary-frame-tone="black-hole"]{--ui-edge:#575263;--ui-head:#292732;--ui-band:#383340;--ui-rule:#565064;--ui-button:#37333f;--ui-text:#f0edf4;--ui-active:#bea8d5;}
+:is(:root[data-diary-paper="black-hole"],.paper-option[data-paper="black-hole"]){--paper-base:#202029;--night-paper-text:#d4c8e2;--paper-pattern:radial-gradient(#d4c8e224 .55px,transparent .8px),radial-gradient(ellipse at 12% 6%,#42384935,transparent 82%);--paper-repeat:12px 12px,auto;}
+.paper-option[data-paper="black-hole"] .diary-paper-sample{color:#d4c8e2;border-color:#575263;}
+/* 午夜森林 */
+:root[data-diary-outer-tone="midnight-forest"]{--outer-start:#182c28;--outer-end:#101f1d;--outer-glow:#355447;--outer-text:#e4f0e9;}
+:root[data-diary-frame-tone="midnight-forest"]{--ui-edge:#4c7163;--ui-head:#253e36;--ui-band:#314c42;--ui-rule:#4b6f60;--ui-button:#365347;--ui-text:#e4f0e9;--ui-active:#afd9c4;}
+:is(:root[data-diary-paper="midnight-forest"],.paper-option[data-paper="midnight-forest"]){--paper-base:#20352e;--night-paper-text:#c2e5d4;--paper-pattern:radial-gradient(#c2e5d424 .55px,transparent .8px),radial-gradient(ellipse at 12% 6%,#35544735,transparent 82%);--paper-repeat:12px 12px,auto;}
+.paper-option[data-paper="midnight-forest"] .diary-paper-sample{color:#c2e5d4;border-color:#4c7163;}
+/* 深海月光 */
+:root[data-diary-outer-tone="deep-sea"]{--outer-start:#102b39;--outer-end:#0c1d28;--outer-glow:#3a6471;--outer-text:#e1f0f2;}
+:root[data-diary-frame-tone="deep-sea"]{--ui-edge:#487786;--ui-head:#1e3d4c;--ui-band:#2b4c5b;--ui-rule:#477584;--ui-button:#2e5260;--ui-text:#e1f0f2;--ui-active:#a9d7e2;}
+:is(:root[data-diary-paper="deep-sea"],.paper-option[data-paper="deep-sea"]){--paper-base:#1a3342;--night-paper-text:#bfe3e9;--paper-pattern:radial-gradient(#bfe3e924 .55px,transparent .8px),radial-gradient(ellipse at 12% 6%,#3a647135,transparent 82%);--paper-repeat:12px 12px,auto;}
+.paper-option[data-paper="deep-sea"] .diary-paper-sample{color:#bfe3e9;border-color:#487786;}
+/* 紫夜暮霧 */
+:root[data-diary-outer-tone="violet-dusk"]{--outer-start:#2d2339;--outer-end:#1c182b;--outer-glow:#65506e;--outer-text:#f1e7f3;}
+:root[data-diary-frame-tone="violet-dusk"]{--ui-edge:#756282;--ui-head:#3c304a;--ui-band:#483a58;--ui-rule:#6b597b;--ui-button:#4d3e5c;--ui-text:#f1e7f3;--ui-active:#d8b9df;}
+:is(:root[data-diary-paper="violet-dusk"],.paper-option[data-paper="violet-dusk"]){--paper-base:#34283f;--night-paper-text:#e3cce9;--paper-pattern:radial-gradient(#e3cce924 .55px,transparent .8px),radial-gradient(ellipse at 12% 6%,#65506e35,transparent 82%);--paper-repeat:12px 12px,auto;}
+.paper-option[data-paper="violet-dusk"] .diary-paper-sample{color:#e3cce9;border-color:#756282;}
+
+/* Independent axes: the outer layer never dictates the paper or frame text. */
+:root[data-dark-outer]:not([data-widget]) body{background:radial-gradient(ellipse at 94% 8%,var(--outer-glow) 0%,transparent 42%),linear-gradient(160deg,var(--outer-start),var(--outer-end));}
+:root[data-dark-outer] :is(.cover h1,.cover p,.cover .eyebrow){color:var(--outer-text,#edf2f8)}
+:root[data-dark-frame]:not([data-dark-outer]) :is(.cover h1,.cover p,.cover .eyebrow){color:#304d66}
+:root[data-diary-outer-tone="night-stars"]:not([data-widget]) body{background:radial-gradient(#e3edff70 .65px,transparent 1px) 6px 8px/53px 57px,radial-gradient(#e4d5b04d .7px,transparent 1px) 23px 20px/91px 83px,radial-gradient(ellipse at 96% 4%,#495e85,transparent 46%),linear-gradient(160deg,#17263d,#0e1729);}
+:root[data-diary-outer-tone="black-hole"]:not([data-widget]) body{background:radial-gradient(ellipse at 100% 5%,#101015 0 7%,#61526b55 7.5% 9%,#302a3a 10% 15%,transparent 30%),linear-gradient(155deg,#201e2a,#0d0d13);}
+:root[data-diary-outer-tone="midnight-forest"]:not([data-widget]) body{background:radial-gradient(#d9d9a54f .8px,transparent 1.2px) 10px 7px/79px 67px,radial-gradient(ellipse at 85% 6%,#416e56,transparent 45%),linear-gradient(160deg,#182c28,#101f1d);}
+:root[data-diary-outer-tone="deep-sea"]:not([data-widget]) body{background:radial-gradient(ellipse at 94% 4%,#57939b77,transparent 35%),radial-gradient(ellipse at 15% 85%,#1e50626e,transparent 60%),linear-gradient(150deg,#102b39,#0c1d28);}
+:root[data-diary-outer-tone="violet-dusk"]:not([data-widget]) body{background:radial-gradient(ellipse at 90% 6%,#735a846e,transparent 42%),radial-gradient(ellipse at 8% 55%,#66415a45,transparent 55%),linear-gradient(150deg,#2d2339,#1c182b);}
+/* New matching set tiles, not a replacement for the existing three selectors. */
+.night-theme-sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;margin:.35rem 0}
+.night-set{background:linear-gradient(145deg,var(--night-frame),var(--night-swatch));color:#fff8f1!important;border:1px solid #a9b3c07a;border-radius:.65rem;min-height:43px;font-size:.75rem;font-weight:700;padding:.35rem .15rem;text-shadow:0 1px 2px #0008;}
+/* Dark frame: readable header, choices and tool controls, independent of page. */
+:root[data-dark-frame] :is(#diaryFolio,.tools,.diary-settings,.diary-settings>details,.settings-head,.day-google,.little-journal,.journal-card,.manage-panel,.composition,.writing-zoom-controls,.writing-zoom,.google-calendar,dialog:not(#diaryTypingPanel)){
+ background-color:var(--ui-head);color:var(--ui-text);border-color:var(--ui-edge);
+}
+:root[data-dark-frame] :is(.folio-head,.week,.journal-date,.diary-settings .settings-head){color:var(--ui-text)}
+:root[data-dark-frame] .folio-head #year{background:var(--ui-band);color:var(--ui-text);}
+:root[data-dark-frame] .folio-head h2.is-red-date,:root[data-dark-frame] .week b:first-child,:root[data-dark-frame] .week b:last-child,:root[data-dark-frame] .day-holiday{color:#ffb9b9}
+:root[data-dark-frame] .day-holiday.is-makeup-workday{color:var(--ui-text)}
+:root[data-dark-frame] :is(.tools p,.diary-settings p,.diary-settings summary,.diary-settings legend,.journal-date,.journal-count,.journal-quiet,.journal-old,.journal-water p,.journal-settings summary,.ink-selection-count,#stickerCount,.manage-empty,.google-calendar p){color:var(--ui-text);}
+:root[data-dark-frame] :is(.switch button,.top-actions button,.folio-head .nav button,.toolmodes button,.tabs button,.soft,.settings-head button,.cats button,.tone-option,.paper-option,.journal-card button,.journal-shortcuts button,.manage-choose,.preset-tags button,.piece-tools button,.ink-stack-actions button,.writing-zoom-controls button,.google-calendar button,.diary-settings button:not(.night-set),.compose-options select,.composition select,.composition textarea,.diary-settings input,.diary-settings select,.journal-todo-form input,.habit-edit input,.journal-cup-form input,#stickerSearch){
+ color:var(--ui-text);background-color:var(--ui-button);border-color:var(--ui-edge);
+}
+:root[data-dark-frame] :is(button[aria-pressed=true]):not(.piece-core,.colors button,.night-set){background-color:var(--ui-band);border-color:var(--ui-active);color:var(--ui-text);}
+:root[data-dark-frame] :is(.diary-settings input,.diary-settings textarea,#stickerSearch,.journal-todo-form input)::placeholder{color:#bdcbd1;}
+:root[data-dark-frame] :is(.journal-tick,.journal-tick.on,.journal-cup,.journal-moods .journal-mood-stamp,.journal-moods .journal-mood-stamp[aria-pressed=true]){background:var(--ui-button);color:var(--ui-text);border-color:var(--ui-edge);}
+:root[data-dark-frame] .journal-tick.on,:root[data-dark-frame] .journal-moods .journal-mood-stamp[aria-pressed=true]{border-color:var(--ui-active);background:var(--ui-band);}
+:root[data-dark-frame] .journal-cup svg{stroke:var(--ui-active);}
+:root[data-dark-frame] :is(.journal-old a,.diary-settings a){color:var(--ui-active);}
+:root[data-dark-frame] .journal-todos label:has(:checked) span{color:var(--ui-active);}
+:root[data-dark-frame] .day-google .google-event-label{color:var(--ui-text)}
+:root[data-dark-frame] .day-google .google-day-snippet{background:var(--ui-band);color:var(--ui-text);}
+/* Page text, holidays and calendar borders follow the paper, not the frame. */
+:root[data-dark-paper] :is(#page,.widget-week-tail,.journal-widget-paper){--ink:var(--night-paper-text);--rose:#ffb4b9;color:var(--night-paper-text)}
+:root[data-dark-paper] :is(#page,.widget-week-tail) .date{color:var(--night-paper-text);border-inline-end-color:#bfd1e23c!important;border-bottom-color:#bfd1e23c!important;}
+:root[data-dark-paper] :is(#page,.widget-week-tail) .date.off{opacity:.65;color:#c1ccd8;}
+:root[data-dark-paper] :is(#page,.widget-week-tail) .date .lunar{color:#b5c7d6;}
+:root[data-dark-paper] :is(#page,.widget-week-tail) .date.is-red-date .n,:root[data-dark-paper] .date .holiday-name{color:#ffb7bd;}
+:root[data-dark-paper] :is(#page,.widget-week-tail) .date.is-makeup-workday .n,:root[data-dark-paper] .date.is-makeup-workday .holiday-name{color:var(--night-paper-text)}
+:root[data-dark-paper] :is(#page,.widget-week-tail) .date.today .n{background:#cfdfef;color:#263a54;border-color:#f0efe6;}
+:root[data-dark-paper] :is(#page,.widget-week-tail) .date:hover{background:#e5ecff13;}
+:root[data-dark-paper] :is(#page,.widget-week-tail) .google-day-snippet{background:#dce8f0;color:#294557;}
+:root[data-dark-paper] :is(#page,.widget-week-tail) .snippet{background:#283951cc;color:#e9eff4;}
+:root[data-dark-paper] :is(#page,.widget-week-tail) .chip-art{mix-blend-mode:normal;}
+:root[data-dark-paper] :is(#daynote,#diaryTypingInput){--typed-default:var(--night-paper-text);}
+#daynote,#diaryTypingInput{color:var(--note-typed-color,var(--typed-default,#344b62))!important;}
+:root[data-dark-paper] #daynote::placeholder,:root[data-dark-paper] #diaryTypingInput::placeholder{color:#b5c7d6;}
+:root[data-dark-paper] #diaryTypingPanel{background:var(--paper-base);color:var(--night-paper-text);border-color:#8496ad;}
+:root[data-dark-paper] #diaryTypingInput{background-color:var(--paper-base);background-image:var(--paper-pattern);background-size:var(--paper-repeat);box-shadow:inset 0 0 0 1px #8eacc44c;}
+#diaryNoteColor{font:inherit;min-width:0;max-width:26%;color:#31546b;background:#fffdf7;border:1px solid #b5cbd5;border-radius:.45rem;padding:.25rem .12rem;min-height:34px;}
+#diaryTypingPanel #diaryNoteFont{max-width:29%;min-width:0}
+#diaryTypingPanel .diary-typing-head{gap:.15rem;padding-inline:.25rem}
+#diaryTypingPanel .diary-typing-head button{padding-inline:.3rem}
+:root[data-dark-paper] #diaryTypingPanel :is(.diary-typing-head,button,select){color:var(--night-paper-text);background:var(--paper-base);border-color:#8496ad;}
+:root[data-dark-paper] #diaryTypingPanel #diaryNoteBold[aria-pressed=true]{background:#708399;color:#101d32}
+:root[data-dark-paper] .journal-widget-paper :is(h2,h3,small,p,.journal-widget-todos li.done){color:var(--night-paper-text);}
+:root[data-dark-paper] .journal-widget-date,:root[data-dark-paper] .journal-widget-habit-list span{color:#263849;background:#dce7e9;border-color:#a3b9c4;}
+:root[data-dark-paper] .journal-widget-habit-list .done{background:#bdddc9;color:#244b38}
+:root[data-dark-paper] .journal-widget-progress{background:#415568}
+:root[data-dark-paper] .journal-widget-progress span{background:#9fd9d0}
+:root[data-dark-paper][data-widget] body{background:var(--paper-base);}
+:root[data-dark-paper][data-widget] #googleEntries{background:var(--paper-base);color:var(--night-paper-text);}
+:root[data-dark-paper][data-widget] #googleEntries .native-event{background:#dce8f0;color:#294557;}
+/* White pen needs a visible ring even on white/light tool panels. */
+#colors button i{outline:1px solid #8496a36e;outline-offset:-1px;}
+@media(max-width:340px){#diaryTypingTitle{font-size:.66rem}#diaryTypingPanel .diary-typing-head button{font-size:.71rem;padding-inline:.22rem}.night-theme-sets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Quiet, distinct dark paper textures. Same grid coordinates, no content shifts. */
+:is(:root[data-diary-paper="black-hole"],.paper-option[data-paper="black-hole"]){--paper-pattern:radial-gradient(#d4c8e22b .5px,transparent .8px),radial-gradient(ellipse at 10% 5%,#42384930,transparent 80%);--paper-repeat:16px 16px,auto;}
+:is(:root[data-diary-paper="midnight-forest"],.paper-option[data-paper="midnight-forest"]){--paper-pattern:linear-gradient(#b4d0bb15 1px,transparent 1px),linear-gradient(90deg,#b4d0bb15 1px,transparent 1px),radial-gradient(ellipse at 10% 0,#35544728,transparent 80%);--paper-repeat:16px 16px,16px 16px,auto;}
+:is(:root[data-diary-paper="deep-sea"],.paper-option[data-paper="deep-sea"]){--paper-pattern:radial-gradient(#bfe3e92b .55px,transparent .85px),radial-gradient(ellipse at 5% 5%,#3a647142,transparent 90%);--paper-repeat:14px 14px,auto;}
+:is(:root[data-diary-paper="violet-dusk"],.paper-option[data-paper="violet-dusk"]){--paper-pattern:repeating-linear-gradient(0deg,transparent 0 23px,#e3cce91c 23px 24px),radial-gradient(ellipse at 12% 6%,#65506e30,transparent 85%);--paper-repeat:auto,auto;}
+:root[data-dark-outer] footer,:root[data-dark-outer] footer a{color:#c5ccd9}
+:root[data-dark-frame] .day-lunar{color:var(--ui-text)}
+:root[data-dark-frame] .paper-option:not([data-paper="night-stars"],[data-paper="black-hole"],[data-paper="midnight-forest"],[data-paper="deep-sea"],[data-paper="violet-dusk"]) .diary-paper-sample{color:#38526a}
+:root[data-dark-frame] .paper-option .diary-paper-caption{color:var(--ui-text)}
+:root[data-dark-outer] .appearance-preview{background:linear-gradient(160deg,var(--outer-start),var(--outer-end))}

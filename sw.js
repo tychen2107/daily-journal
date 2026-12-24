@@ -2,7 +2,7 @@
 // Use the legacy script URL, but never touch another GitHub Pages app's caches.
 const scope = new URL(self.registration.scope);
 const prefix = "tychen-daily-journal-pwa:" + scope.origin + scope.pathname + ":";
-const VERSION = "v0.75-more-fonts";
+const VERSION = "v0.76-night-themes";
 const CACHE = prefix + VERSION;
 const files = [
   "font-girl.woff2",
@@ -640,6 +640,7 @@ const files = [
   "pwa.js",
   "sticker-packs.js",
   "style.css",
+  "night-themes.css",
   "taiwan-holidays.js",
   "tape-style.js"
 ];
