@@ -177,7 +177,7 @@ stickerCats.push(["punch","胖奇"],["numbers","拼貼數字"],["pikmin","皮克
 const alphabetGroup="pack-alphabet";
 const alphabetFamilies=[["jelly", "透色果凍"], ["fabric", "縫線布標"], ["collage", "彩色拼貼"], ["round", "圓筆"], ["slant", "微斜原子筆"], ["pencil", "細長鉛筆"]];
 const alphabetOrder=[..."ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"];
-const alphabetPalette=[["牛仔藍","#395984"],["可可棕","#744f42"],["石墨灰","#42434a"],["乾燥玫瑰","#955769"]];
+const alphabetPalette=[["牛仔藍","#395984"],["可可棕","#744f42"],["石墨灰","#42434a"],["乾燥玫瑰","#955769"],["奶油白","#fff2d8"],["霧藍","#b9d8f2"],["蜜桃粉","#f8bdc2"],["淡薰衣草","#d7c7f2"]];
 const alphabetDefaults={round:0,slant:1,pencil:2};
 const alphabetStyleOf=i=>alphabetFamilies[Math.floor(i/52)]?.[0];
 const alphabetToneFor=style=>letterInk??alphabetDefaults[style]??0;
