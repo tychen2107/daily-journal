@@ -5,7 +5,7 @@ const DiaryCloud2=(()=>{
  // Client web identifiers only; authentication and Firestore Rules enforce access.
  const builtInWeb={projectId:"daily-journal-6d340",apiKey:"AIzaSyC8IE8Scup_1OOTNld7Myu-sg7dGqA6Td0",appId:"1:616182195471:web:be9b0b4e975e7579de0a7a"};
  const keyOK=k=>/^(m:\d{4}-(0[1-9]|1[0-2])|d:\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2]\d|3[01]))$/.test(k);
- const hashOK=h=>typeof h==="string"&&/^[a-f0-9]{64}$/.test(h), idOK=h=>typeof h==="string"&&/^[a-z0-9-]{1,100}$/i.test(h);
+ const hashOK=h=>typeof h==="string"&&/^[a-f0-9]{64}$/.test(h), idOK=h=>typeof h==="string"&&(/^[a-z0-9-]{1,100}$/i.test(h)||/^\d{10,16}-0\.\d{1,24}$/.test(h));
  const check=(ok,m)=>{if(!ok)throw new Error(m);};
  const mimeOK=m=>["image/jpeg","image/png","image/webp"].includes(m);
  const str=new TextEncoder();
@@ -79,6 +79,14 @@ const DiaryCloud2=(()=>{
   return {cloudBases,text:JSON.stringify({format:"tape-diary-backup",version:1,exportedAt:new Date().toISOString(),pages,
    photos:Object.fromEntries(Object.entries(photos).map(([id,entry])=>[id,entry.data]))})};
  }
+ function prefsDecision({configured,local,remote,base,receive}){
+  if(!remote)return configured?"push":"skip";
+  if(local===remote)return "same";
+  if(!configured&&receive)return "pull";
+  if(base&&base.remote===remote&&base.local!==local)return "push";
+  if(base&&base.local===local&&base.remote!==remote&&receive)return "pull";
+  return "conflict";
+ }
  function repo(api,db,u,guard){
   const ref=(...args)=>api.doc(db,root,u.uid,...args), collection=(...args)=>api.collection(db,root,u.uid,...args);
   async function putAsset(sha,a){
@@ -147,11 +155,26 @@ const DiaryCloud2=(()=>{
    check(q.exists()&&h.active===true&&h.data?.toUint8Array,"這頁目前無法還原。");
    return {...h,data:h.data.toUint8Array()};
   }
-  return {push,pull,list,month,getAsset,changes,inspect};
+  async function getJournalSettings(){
+   guard();const snap=await api.getDocFromServer(ref("settings","journal"));guard();
+   if(!snap.exists())return null;
+   const x=snap.data();check(x.schema===1&&hashOK(x.revision)&&typeof x.json==="string"&&x.json.length<=8192&&await fp(x.json)===x.revision,"雲端打卡設定格式不完整。");
+   const prefs=DiaryBackup.journalSettings(JSON.parse(x.json));check(prefs,"雲端打卡設定格式不完整。");return {prefs,revision:x.revision};
+  }
+  async function putJournalSettings(prefs,base){
+   const clean=DiaryBackup.journalSettings(prefs);check(clean,"打卡設定格式不完整。");const json=canon(clean),revision=await fp(json);check(json.length<=8192,"打卡設定超過容量。");
+   const path=ref("settings","journal");
+   return api.runTransaction(db,async tx=>{const before=await tx.get(path);guard();const remote=before.data()?.revision||null;
+    if(remote===revision)return "same";
+    if(remote!==(base||null))return "conflict";
+    tx.set(path,{schema:1,json,revision,updatedAt:api.serverTimestamp()});return "saved";
+   });
+  }
+  return {push,pull,list,month,getAsset,changes,inspect,getJournalSettings,putJournalSettings};
  }
- const CDN="https://www.gstatic.com/firebasejs/11.10.0/firebase-";
+ const CDN="./firebase-sdk/firebase-";
  const mod=async()=>Object.assign({},...await Promise.all([import(CDN+"app.js"),import(CDN+"auth.js"),import(CDN+"firestore.js")]));
- const explain=e=>({"auth/unauthorized-domain":"請先把本網站加進 Firebase Authentication 的授權網域。","auth/operation-not-allowed":"這個 Firebase 專案還沒啟用 Google 登入。","auth/popup-blocked":"請在 Chrome 或 Safari 直接打開網站，允許登入視窗。","auth/popup-closed-by-user":"已取消登入。","permission-denied":"Firebase 權限還沒開放，請確認規則與登入帳號。","resource-exhausted":"Firebase 用量已到上限，這次未能完成同步。手機上的內容仍保留，可從「手動備份與換機」匯出含照片的備份。","unavailable":"暫時連不上 Firebase；本機內容仍保留。"})[e?.code]||e?.message||"無法完成雲端操作。";
+ const explain=e=>({"android/cancelled":"已取消 Google 登入，沒有變更手帳。","android/no-account":"這支手機沒有可用的 Google 帳號。請先到 Android 設定加入帳號。","android/provider":"無法開啟 Google 帳號選擇器。請更新 Google Play 服務後再試。","android/credential":"Google 登入尚未完成，請檢查 Android Firebase 簽章設定再試。","android/webview":"請更新 Android System WebView 或 Chrome。檔案備份仍可用。","android/timeout":"Google 登入已逾時，請再試。","auth/unauthorized-domain":"請先把本網站加進 Firebase Authentication 的授權網域。","auth/operation-not-allowed":"這個 Firebase 專案還沒啟用 Google 登入。","auth/popup-blocked":"請在 Chrome 或 Safari 直接打開網站，允許登入視窗。","auth/popup-closed-by-user":"已取消登入。","permission-denied":"Firebase 權限還沒開放，請確認規則與登入帳號。","resource-exhausted":"Firebase 用量已到上限，這次未能完成同步。手機上的內容仍保留，可從「手動備份與換機」匯出含照片的備份。","unavailable":"暫時連不上 Firebase；本機內容仍保留。"})[e?.code]||e?.message||"無法完成雲端操作。";
  function mount(target){
   if(!target||target.dataset.ready)return;target.dataset.ready="1";
   const e=(tag,s)=>{const n=document.createElement(tag);if(s)n.textContent=s;return n;}, b=s=>Object.assign(e("button",s),{type:"button"});
@@ -167,9 +190,11 @@ const DiaryCloud2=(()=>{
   monthLabel.append(pickMonth);monthBar.className="bar backup-buttons";monthBar.append(monthLabel,restoreMonth);
   bar.className="bar backup-buttons";bar.append(login,logout,first,turnOn,turnOff,show);results.hidden=true;
   results.append(monthBar,e("p","可一次預覽整個月，或自己勾選最多 45 頁。確認前不會改動本機。照片較多時可分批。"),grid,restore,next);
+  const prefsBox=e("details"),prefsBar=e("div"),savePrefs=b("備份打卡設定"),restorePrefs=b("還原打卡設定");
+  prefsBar.className="bar backup-buttons";prefsBar.append(savePrefs,restorePrefs);prefsBox.append(e("summary","打卡設定備份"),e("p","同帳號雙向同步打卡項目、排序與喝水設定。兩台設定不同時先保留兩份，可在此手動選擇；不會改動紙頁。"),prefsBar);
   const conflictBox=e("section"),conflictTitle=e("strong"),conflictList=e("ul");
   conflictBox.hidden=true;conflictBox.append(conflictTitle,e("p","原本的兩份都保留。請逐頁決定；清空整頁不會自動刪除雲端備份。"),conflictList);
-  status.setAttribute("role","status");box.append(e("summary","Firebase 雲端同步與備份"),e("p","登入並開啟雙向同步後，只傳有變更的手帳頁和新照片。同一天兩台都改過，會先讓你選。雲端滿了仍可在本機寫，並從「手動備份與換機」匯出。"),setup,bar,account,status,conflictBox,results);target.append(box);
+  status.setAttribute("role","status");box.append(e("summary","雲端備份（影片僅保留封面照片）"),e("p","登入並開啟雙向同步後，只傳有變更的手帳頁和新照片。同一天兩台都改過，會先讓你選。雲端滿了仍可在本機寫，並從「手動備份與換機」匯出。"),setup,bar,prefsBox,account,status,conflictBox,results);target.append(box);
   const msg=s=>status.textContent=s;
   const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f;}catch{return f;}};
   const save=(k,v)=>{try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));}catch{}};
@@ -201,14 +226,15 @@ const DiaryCloud2=(()=>{
    const wrong=u&&!ownerOK(u);if(wrong)account.textContent+="（與這本手帳連結的帳號不同）";
    renderConflicts(u&&!wrong?u:null);
    for(const k of box.querySelectorAll("button"))k.disabled=busy;
+   prefsBox.hidden=!u||!!wrong;
    if(wrong){first.disabled=true;turnOn.disabled=true;show.disabled=true;}
   }
   const work=async fn=>{if(busy)return;busy=true;draw();try{return await fn();}catch(x){msg(explain(x));}finally{busy=false;draw();}};
   async function connect(){
    check(!!config,"請先填寫網頁設定。");
-   return init??=(async()=>{api=await mod();app=api.initializeApp(config,"ting-diary-cloud");auth=api.initializeAuth(app,{persistence:api.browserLocalPersistence,popupRedirectResolver:api.browserPopupRedirectResolver});db=api.getFirestore(app);await auth.authStateReady();})().catch(x=>{init=null;throw x;});
+   return init??=(async()=>{api=await mod();app=api.initializeApp(config,"ting-diary-cloud");auth=api.initializeAuth(app,{persistence:api.browserLocalPersistence});db=api.initializeFirestore(app,{experimentalForceLongPolling:true});await auth.authStateReady();})().catch(x=>{init=null;throw x;});
   }
-  const client=u=>repo(api,db,u,()=>guard(u));
+  const client=u=>repo(api,db,u,()=>{guard(u);check(ownerOK(u),"帳號不符，操作中止。");});
   async function rememberApplied(u,key,head,doc){
    setBase(u,key,head.revision,await fp(canon(doc)));
    update(u,"conflicts",key,null);update(u,"pending",key,null);
@@ -266,6 +292,26 @@ const DiaryCloud2=(()=>{
    draining=batch.length===25;
    return {count,retry};
   }
+  async function syncJournalPrefs(u,receive){
+   const c=client(u),local=window.todayJournalPrefs(),configured=window.todayJournalPrefsConfigured();
+   check(local,"本機打卡設定格式不完整。");const digest=await fp(canon(local)),remote=await c.getJournalSettings(),base=scoped(u,"journalPrefsBase",null);
+   guard(u);check(ownerOK(u),"帳號不符。");
+   const latest=window.todayJournalPrefs();
+   if(await fp(canon(latest))!==digest||window.todayJournalPrefsConfigured()!==configured)return "";
+   const decision=prefsDecision({configured,local:digest,remote:remote?.revision,base,receive});
+   if(decision==="same"){save(storage(u,"journalPrefsBase"),{remote:digest,local:digest});return "";}
+   if(decision==="push"){
+    const outcome=await c.putJournalSettings(local,remote?.revision);guard(u);
+    if(outcome==="conflict")return " 打卡設定有兩份，請在打卡設定備份區選擇。";
+    save(storage(u,"journalPrefsBase"),{remote:digest,local:digest});return " 打卡設定已備份。";
+   }
+   if(decision==="pull"){
+    if(!window.todayApplyJournalPrefs(remote.prefs))return " 本機打卡設定未能還原。";
+    guard(u);save(storage(u,"journalPrefsBase"),{remote:remote.revision,local:remote.revision});return " 打卡設定已還原。";
+   }
+   if(decision==="conflict")return " 打卡設定有兩份，請在打卡設定備份區選擇。";
+   return "";
+  }
   async function sync(u,{receive=false}={}){
    bindBook(u);
    const state=receive?await download(u):{count:0,retry:0};
@@ -298,7 +344,9 @@ const DiaryCloud2=(()=>{
    guard(u);
    if(receive){save(storage(u,"scan"),true);if(before===edits&&scoped(u,"dirty",null)===mark)save(storage(u,"dirty"),null);}
    const conflicts=Object.keys(scoped(u,"conflicts",{})).length;
-   msg((receive?"已接收 "+state.count+" 頁，":"")+"已備份 "+completed+" 頁。"+(conflicts?" "+conflicts+" 頁等你選版本。":"")+(state.retry?" 有雲端頁面正在編輯或暫時讀不到，會再試。":"")+(skipped?" "+skipped+" 頁的照片讀不到或單頁過大，舊版仍安全。":""));
+   let prefStatus="";try{prefStatus=await syncJournalPrefs(u,receive);}catch(x){prefStatus=" 打卡設定尚未同步，請確認新版規則。";}
+   guard(u);
+   msg((receive?"已接收 "+state.count+" 頁，":"")+"已備份 "+completed+" 頁。"+(conflicts?" "+conflicts+" 頁等你選版本。":"")+(state.retry?" 有雲端頁面正在編輯或暫時讀不到，會再試。":"")+(skipped?" "+skipped+" 頁的照片讀不到或單頁過大，舊版仍安全。":"")+prefStatus);
   }
   async function resolve(u,key,cloud){
    bindBook(u);const c=client(u),display=scoped(u,"conflicts",{})[key],raw=await at(key);check(!!display,"這一頁已不需要決定版本。");
@@ -325,7 +373,7 @@ const DiaryCloud2=(()=>{
   function renderConflicts(u){
    const records=u?Object.entries(scoped(u,"conflicts",{})).sort((a,b)=>b[0].localeCompare(a[0])):[];
    conflictTitle.textContent="待處理的同步衝突："+records.length;
-   box.querySelector("summary").textContent="Firebase 雲端同步與備份"+(records.length?"（"+records.length+" 頁待處理）":"");
+   box.querySelector("summary").textContent="雲端備份（影片僅保留封面照片）"+(records.length?"（"+records.length+" 頁待處理）":"");
    conflictBox.hidden=!records.length;conflictList.replaceChildren();
    for(const [key,r] of records.slice(0,50)){
     const row=e("li",key.slice(2)+"・"+(key.startsWith("m:")?"月曆":"每日手帳")+" "),cloud=b("用雲端版本"),device=b(r.kind==="cleared"?"這台先留空白":"用這台裝置的版本");
@@ -354,11 +402,25 @@ const DiaryCloud2=(()=>{
    save(cfgKey,config);save(keepLogin+":"+config.projectId,null);setup.open=false;msg("網頁設定已儲存。請確認 Firebase 後台有開啟 Google 登入並加好授權網域。");
   });};
   login.onclick=()=>work(async()=>{
-   if(!auth){msg("準備 Google 登入…");await connect();if(!auth.currentUser){msg("連線已準備好，再按一次「Google 登入」選帳號。");return;}}
-   if(!auth.currentUser){const provider=new api.GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});await api.signInWithPopup(auth,provider);}
+   check(typeof window.DiaryCloudAndroid?.credential==="function","這個 Android 版本無法開啟 Google 登入。檔案備份仍可用。");
+   if(!auth){msg("準備 Google 登入…");await connect();}
+   if(!auth.currentUser){
+    const idToken=await window.DiaryCloudAndroid.credential();
+    await api.signInWithCredential(auth,api.GoogleAuthProvider.credential(idToken));
+   }
    save(keepLogin+":"+config.projectId,true);connected();
   });
-  logout.onclick=()=>work(async()=>{active=false;clearTimeout(timer);await api.signOut(auth);save(keepLogin+":"+config.projectId,null);issued=null;results.hidden=true;msg("已登出，手機手帳仍保留。");});
+  savePrefs.onclick=()=>work(async()=>{
+   const u=who();bindBook(u);const c=client(u),local=window.todayJournalPrefs(),remote=await c.getJournalSettings();check(local,"本機打卡設定無法讀取。");
+   if(!confirm(remote?"將這台裝置的打卡設定取代雲端設定？每日打卡紀錄不會改動。":"備份這台裝置的打卡設定到原 Google 帳號？"))return;
+   guard(u);const result=await c.putJournalSettings(local,remote?.revision);guard(u);if(result!=="conflict"){const digest=await fp(canon(local));save(storage(u,"journalPrefsBase"),{remote:digest,local:digest});}msg(result==="conflict"?"雲端設定剛有變動，請重新核對。":"打卡設定已備份。");
+  });
+  restorePrefs.onclick=()=>work(async()=>{
+   const u=who();check(ownerOK(u),"請切回這本手帳的 Google 帳號。");const remote=await client(u).getJournalSettings();check(remote,"雲端尚無打卡設定備份。");
+   if(!confirm("還原雲端 "+remote.prefs.habits.length+" 個打卡項目及喝水設定？這台裝置的打卡設定會被取代；日期紀錄不變。"))return;
+   bindBook(u);check(window.todayApplyJournalPrefs(remote.prefs),"無法還原打卡設定。");guard(u);save(storage(u,"journalPrefsBase"),{remote:remote.revision,local:remote.revision});msg("打卡設定已還原。");
+  });
+  logout.onclick=()=>work(async()=>{active=false;clearTimeout(timer);await api.signOut(auth);window.DiaryCloudAndroid?.signOut();save(keepLogin+":"+config.projectId,null);issued=null;results.hidden=true;msg("已登出，手機手帳仍保留。");});
   first.onclick=()=>work(async()=>{const u=who();if(confirm("把有變更的頁面與新照片備份到 "+(u.email||"登入的 Google 帳號")+"？同日期如果雲端另有版本，不會蓋掉。"))await sync(u);});
   turnOn.onclick=()=>work(async()=>{
    const u=who();if(!confirm("開啟這台裝置與 "+(u.email||"登入的 Google 帳號")+" 的雙向同步？只會自動套用你沒修改的頁面，有衝突會請你選。"))return;
@@ -394,6 +456,7 @@ const DiaryCloud2=(()=>{
    const u=who(),c=client(u);msg("正在讀取這個月的雲端頁面…");
    await preview(u,c,await c.month(pickMonth.value));
   });
+  window.addEventListener("today-journal-prefs-changed",()=>{const u=auth?.currentUser;if(u&&active&&ownerOK(u))schedule(1500);});
   window.addEventListener("today-backup-changed",event=>{
    const d=event.detail, u=auth?.currentUser;if(!u||d?.source==="cloud-sync")return;
    if(d?.source==="import"&&d.cloudBases&&Array.isArray(d.acceptedKeys)&&issued?.uid===u.uid){
@@ -411,10 +474,10 @@ const DiaryCloud2=(()=>{
   if(config&&load(keepLogin+":"+config.projectId,false))work(async()=>{await connect();if(auth.currentUser)connected();});
   draw();
  }
- return {cfg,packPage,unpackPage,restorePacket,choice,receiveChoice,accountScope,repo,mount};
+ return {cfg,packPage,unpackPage,restorePacket,choice,receiveChoice,prefsDecision,accountScope,repo,mount};
 })();
 if(typeof document!=="undefined"){
- const start=()=>DiaryCloud2.mount(document.getElementById("firebaseBackupMount"));
+ const start=()=>{if(new URL(location.href).searchParams.has("native"))DiaryCloud2.mount(document.getElementById("firebaseBackupMount"));};
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 }
 

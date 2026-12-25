@@ -1,0 +1,17 @@
+/* Story preview is a compact optional action inside 本頁素材. */
+#storyShareOpen{white-space:nowrap}
+.story-share-dialog{width:min(94vw,420px);max-height:91dvh;overflow:auto;padding:.75rem;border-radius:.95rem;box-sizing:border-box}
+.story-share-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.story-share-head h2{margin:.2rem 0;font-size:1.1rem}
+.story-share-dialog p{font-size:.82rem;line-height:1.45;margin:.45rem 0;overflow-wrap:anywhere}
+#storySharePage{font-weight:700;color:var(--ui-text,#40586b)}
+.story-share-quiet{opacity:.88}
+#storyShareOptions{display:grid;gap:.3rem;padding:.5rem .55rem;border:1px solid var(--ui-edge,#ccd6d8);border-radius:.6rem;margin:.45rem 0;font-size:.78rem}
+#storyShareOptions legend{font-size:.82rem;font-weight:650}
+#storyShareOptions label{display:flex;align-items:center;gap:.45rem;line-height:1.35;min-height:29px;font-size:.78rem}
+#storyShareOptions input{flex:none;accent-color:var(--ui-active,#66869b);width:17px;height:17px;margin:0}
+.story-preview-shell{display:flex;justify-content:center;min-height:1rem;background:var(--ui-band,#e5e6e3);border-radius:.65rem;padding:.36rem}
+#storySharePreview{display:block;max-width:100%;width:auto;height:min(45dvh,430px);object-fit:contain;border-radius:.45rem;box-shadow:0 3px 12px #24323e29}
+.story-share-actions{display:flex;gap:.4rem;justify-content:flex-end;flex-wrap:wrap;position:sticky;bottom:0;background:var(--ui-head,#fffdf6);padding:.38rem 0 .12rem}
+.story-share-actions button{min-height:40px;white-space:nowrap;flex:1}
+html[data-dark-frame] .story-preview-shell{background:var(--ui-band)}

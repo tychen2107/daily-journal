@@ -110,7 +110,7 @@ const modeNames={notes:"便利貼",labels:"標籤",photos:"照片",postal:"地�
 const compositionGroups=new Set(["notes","labels","photos"]);
 const editableExtras=new Set(Object.keys(modeNames));
 const artworkGroups=new Set(["mini","stickers","season","tape","stamps"]);
-const pieceName=o=>o?.g==="postal"?"地名郵戳・"+(o.text||"未填地名"):o?.g==="notes"||o?.g==="labels"?o.text?.trim()?.slice(0,24)||modeNames[o.g]:o?.g==="photos"?"照片・"+(frames[o.i]?.[0]||"拍立得"):words[o?.g]?.[o?.i]||"舊素材";
+const pieceName=o=>o?.g==="postal"?"地名郵戳・"+(o.text||"未填地名"):o?.g==="notes"||o?.g==="labels"?o.text?.trim()?.slice(0,24)||modeNames[o.g]:o?.g==="photos"?(o.videoId?"短片・":"照片・")+(frames[o.i]?.[0]||"拍立得"):words[o?.g]?.[o?.i]||"舊素材";
 const pickStyles=(select,values,value=0)=>{select.replaceChildren(...values.map(([label],i)=>{const o=make("option",null,label);o.value=i;return o;}));select.value=String(value);};
 
 function tapeImage(type,bg,ink){
@@ -1968,10 +1968,10 @@ $("placedActionCopy").onclick=()=>{
 function renderDecor(){
  const display=state(current).pieces.map(o=>{
   const b=make("div","piece"+(o.id===selected?" selected":"")+(o.g==="tape"?" piece-tape":""));
-  b.dataset.piece=o.id;b.dataset.positionLocked=String(positionLocked(o));b.dataset.edge=o.y<170?"top":o.x>800?"right":"";
+  if(o.g==="photos"&&o.videoId)b.classList.add("video-piece");b.dataset.piece=o.id;b.dataset.positionLocked=String(positionLocked(o));b.dataset.edge=o.y<170?"top":o.x>800?"right":"";
   sizePiece(b,o);
   const core=make("button","piece-core");core.type="button";
-  core.tabIndex=mode==="decor"&&!positionLocked(o)?0:-1;core.setAttribute("aria-label","編輯已貼的"+pieceName(o));
+  core.tabIndex=(mode==="decor"&&!positionLocked(o)||mode==="browse"&&o.videoId)?0:-1;core.setAttribute("aria-label",(mode==="browse"&&o.videoId?"播放":"編輯已貼的")+pieceName(o));
   core.append(material(o.g,o.i,o));
   if(o.g==="tape"&&Number.isFinite(o.ratio)&&o.ratio>0)core.firstElementChild.style.aspectRatio=String(o.ratio);
   core.setAttribute("aria-haspopup","dialog");core.setAttribute("aria-keyshortcuts","Shift+F10");
@@ -1984,7 +1984,7 @@ function renderDecor(){
    e.preventDefault();if(!gesture&&!placedActions.open)showPlacedActions(o);
   });
   core.addEventListener("pointerdown",e=>activateGesture(e,o,false));
-  core.addEventListener("click",e=>{if(mode==="decor"&&(selected!==o.id||e.detail===0))selectPiece(o.id);});
+  core.addEventListener("click",e=>{if(mode==="browse"&&o.g==="photos"&&o.videoId){e.stopPropagation();DiaryVideo.play(o);return;}if(mode==="decor"&&(selected!==o.id||e.detail===0))selectPiece(o.id);});
   const grip=make("button","spin-grip","↻");grip.type="button";grip.tabIndex=-1;
   grip.setAttribute("aria-label","拖曳圓把手旋轉或縮放");
   grip.addEventListener("pointerdown",e=>activateGesture(e,o,true));
@@ -2161,8 +2161,15 @@ function userMaterial(g,i,o){
   art.classList.add("photo-material","frame-"+k);
   const image=make("img");image.alt="";image.draggable=false;
   const clip=make("span","photo-image");clip.append(image);art.append(clip);
-  if(k==="edge"||k==="film"||k==="postage")clip.style.aspectRatio=String(cap(Number(o.ratio)||1,.2,5));
+  if(["edge","film","postage","torn","ticket-photo","arched","album"].includes(k))clip.style.aspectRatio=String(cap(Number(o.ratio)||1,.2,5));
+  if(k==="tv-retro"||k==="tv-modern")clip.style.aspectRatio=k==="tv-retro"?"4 / 3":"16 / 9";
+  if(k==="ticket-photo"){const stub=make("span","frame-ticket-stub");stub.setAttribute("aria-hidden","true");art.append(stub);}
+  if(k==="album")for(const pos of ["tl","tr","bl","br"]){const corner=make("span","frame-album-corner "+pos);corner.setAttribute("aria-hidden","true");art.append(corner);}
+  if(k==="tv-retro"){const panel=make("span","tv-controls");panel.setAttribute("aria-hidden","true");panel.append(make("i","tv-knob"),make("i","tv-knob small"),make("i","tv-speaker"));art.append(panel,make("span","tv-feet"));}
+  if(k==="tv-modern"){const stand=make("span","tv-stand");stand.setAttribute("aria-hidden","true");stand.append(make("span","tv-neck"),make("span","tv-foot"));art.append(stand);}
+
   if(o.photoId)photoUrl(o.photoId).then(url=>{if(url)image.src=url;else{image.remove();clip.classList.add("photo-missing");clip.textContent="找不到照片";}});
+  if(o.videoId)DiaryVideo.badge(clip,o);
   return art;
  }
  const chosenColor=labelColors[o.color]||labelColors[g==="labels"?0:5];
@@ -2245,8 +2252,26 @@ $("photoFile").onchange=async e=>{
   chosen={g:"photos",i:frame,...result};
   const saved=place(spot);chosen=null;
   $("photoHint").textContent=saved?"已貼上日曆並存於這個瀏覽器。雲端備份狀態可到設定查看。":"目前沒能保存這張照片，請保留頁面，先別重新整理。";
-  if(saved)textStatus("照片已貼好，可以拖曳移動，或按「修改」換相框。");
+  if(saved)textStatus("照片已貼好，可拖曳移動、雙指旋轉縮放，或按「修改」換相框。");
  }catch(err){if(request===latestPhoto)$("photoHint").textContent=err?.userPhoto||"無法存照片。請確認這個瀏覽器允許儲存資料。";}
+};
+// Android's existing document chooser needs a wildcard to show videos.
+if(window.DiaryNative)$("videoFile").accept="video/*,application/json";
+$("videoFile").onchange=async e=>{
+ const file=e.target.files?.[0],orig=current;if(!file)return;
+ const request=++latestPhoto,frame=+$("photoFrame").value;e.target.value="";chosen=null;
+ const stillHere=()=>request===latestPhoto&&mode==="decor"&&group==="photos"&&current===orig;
+ $("videoHint").textContent="正在讀取短片…";
+ try{
+  const result=await DiaryVideo.open(file,{canSave:stillHere});
+  if(!stillHere())return;
+  if(!result){$("videoHint").textContent="已取消，未新增短片。雲端僅備份封面照片。";return;}
+  const {kept,...asset}=result,candidates=[[500,455],[740,420],[270,440],[510,670],[750,650],[270,650],[520,230],[740,200],[270,220]];
+  const score=([x,y])=>state(current).pieces.reduce((sum,p)=>sum+Math.max(0,(p.w*6+110)-Math.hypot(x-p.x,y-p.y)),0);
+  chosen={g:"photos",i:frame,...asset};const saved=place(candidates.reduce((a,b)=>score(b)<score(a)?b:a));chosen=null;
+  $("videoHint").textContent=saved?(kept?"已貼上相容的小影片原檔（未重新壓縮）。":"已壓縮並貼上短片。")+" 雲端僅備份封面照片。":"尚未能保存頁面，請保留畫面。";
+  if(saved)textStatus("短片已貼好，和照片一樣可移動、旋轉、修改相框。完成編輯後點一下播放。");
+ }catch(err){if(request===latestPhoto)$("videoHint").textContent=err?.message||"短片無法儲存。";}
 };
 document.fonts?.addEventListener?.("loadingdone",()=>{if(group==="notes")previewText();});
 function fitPieceText(text,g,view,i){
@@ -2655,12 +2680,18 @@ function journalPrefs(){
   cup:Number.isInteger(p?.cup)&&p.cup>=50&&p.cup<=3000?p.cup:null,
   goal:Number.isInteger(p?.goal)&&p.goal>=200&&p.goal<=6000?p.goal:null};
 }
+window.todayJournalPrefs=()=>DiaryBackup.journalSettings(journalPrefs());
+window.todayJournalPrefsConfigured=()=>localStorage.getItem(JOURNAL_PREFS)!==null;
+window.todayApplyJournalPrefs=p=>{const clean=DiaryBackup.journalSettings(p);if(!clean)return false;return changeJournalPrefs(clean)===true;};
 function changeJournalPrefs(p){
- try{localStorage.setItem(JOURNAL_PREFS,JSON.stringify(p));}catch{return;}
- renderLittleJournal();renderHabitSettings();
+ try{localStorage.setItem(JOURNAL_PREFS,JSON.stringify(p));}catch{return false;}
+ renderLittleJournal();renderHabitSettings();window.dispatchEvent(new Event("today-journal-prefs-changed"));return true;
 }
 function renderHabitSettings(){
  const p=journalPrefs(),list=$("habitSettingsRows");
+ let recovery=$("recoverOldHabits");if(!recovery){recovery=make("button","soft","從舊打卡找回項目");recovery.id="recoverOldHabits";recovery.type="button";list.before(recovery);}
+ const known=new Set(p.habits.map(h=>h.id)),old=DiaryBackup.legacyHabits(local).filter(h=>!known.has(h.id)).slice(0,Math.max(0,40-p.habits.length));
+ recovery.hidden=!old.length;recovery.onclick=()=>{if(confirm("找回 "+old.length+" 個曾經打卡的自訂項目？以前的紀錄不變，找回後可自行停用或刪除。")){const f=journalPrefs();f.habits.push(...old);changeJournalPrefs(f);}};
  list.replaceChildren(...p.habits.map((h,i)=>{
   const row=make("div","habit-edit"+(h.active?"":" archived")),field=make("input");
   field.value=h.label;field.maxLength=48;field.setAttribute("aria-label","打卡項目名稱："+h.label);
@@ -2796,13 +2827,15 @@ showDate();setMode("browse");
 {
  let pending=null,busy=false,cloudBases=null,cloudGuard=null,protectedPages=null;
  const message=text=>{$("backupStatus").textContent=text;};
+ const habitBox=document.createElement("label");habitBox.hidden=true;habitBox.id="backupHabitBox";const habitTick=document.createElement("input");habitTick.type="checkbox";habitTick.id="backupHabitRestore";const habitInfo=document.createElement("span");habitBox.append(habitTick,habitInfo);$("backupCompare").after(habitBox);
+
  let backupScopeChosen=false;
  function refreshPeriods(){
   const ctl=$("backupPeriod"),prior=ctl.value,{years,months}=DiaryBackup.periods(local);
   const opt=(value,label)=>{const item=make("option",null,label);item.value=value;return item;};
   const group=(label,keys,labels)=>{const g=make("optgroup");g.label=label;g.append(...keys.map(k=>opt(k,labels(k))));return g;};
   ctl.replaceChildren(opt("","整本手帳"),...(years.length?[group("依年份",years,k=>k+" 年")]:[]),...(months.length?[group("依月份",months,k=>k.replace("-"," 年 ")+" 月")]:[]));
-  const requested=backupScopeChosen?prior:(months.includes(dkey(date).slice(0,7))?dkey(date).slice(0,7):months[0]||"");
+  const requested=backupScopeChosen?prior:"";
   if([...ctl.options].some(o=>o.value===requested))ctl.value=requested;
  }
  $("backupPeriod").addEventListener("change",()=>{backupScopeChosen=true;});
@@ -2810,7 +2843,7 @@ showDate();setMode("browse");
  window.addEventListener("today-backup-changed",()=>{if($("backupPanel").open)refreshPeriods();});
  const setBusy=v=>{busy=v;for(const id of ["backupExport","backupChoose","backupApply","backupCancel","backupSaveBefore","backupPeriod"])$(id).disabled=v;};
  function resetBackup(){
-  pending=null;cloudBases=null;cloudGuard=null;protectedPages=null;$("backupPreview").hidden=true;$("backupReplace").checked=false;$("backupReplace").disabled=true;
+  pending=null;cloudBases=null;cloudGuard=null;protectedPages=null;habitBox.hidden=true;habitTick.checked=false;$("backupPreview").hidden=true;$("backupReplace").checked=false;$("backupReplace").disabled=true;
  }
  function saveDownload(blob,name){
   const url=URL.createObjectURL(blob),a=document.createElement("a");
@@ -2858,18 +2891,19 @@ showDate();setMode("browse");
  async function downloadBackup(protect=false){
   const keys=protect&&pending?DiaryBackup.plan(local,pending).conflicts:null,
    period=protect?"":$("backupPeriod").value;
-  const packet=await DiaryBackup.snapshot(local,diaryExtras.readBackupPhoto,{period,keys});
-  if(protect&&packet.missingPhotos.length)throw new Error("這本手帳有照片讀不到。為了保護原本頁面，先不開放取代。");
+  const packet=await DiaryBackup.snapshot(local,diaryExtras.readBackupPhoto,{period,keys,includeVideos:true});
+  if(protect&&(packet.missingPhotos.length||packet.missingVideos?.length))throw new Error("這本手帳有照片或影片讀不到。為了保護原本頁面，先不開放取代。");
   if(!protect&&!period){
+   packet.journalSettings=journalPrefs();
    try{const rows=readGroups();if(rows.length)packet.deviceGroups=rows;}
    catch{throw new Error("這本手帳的組合暫時無法讀取，原有資料沒有變更。可先選擇月份或年份匯出紙頁。");}
   }
-  if(!Object.keys(packet.pages).length&&!packet.deviceGroups?.length)throw new Error("這本手帳在選定範圍還沒有內容。");
+  if(!Object.keys(packet.pages).length&&!packet.deviceGroups?.length&&!packet.journalSettings)throw new Error("這本手帳在選定範圍還沒有內容。");
   const scope=protect?"取代前":period||"整本";
   const text=JSON.stringify(packet),blob=new Blob([text],{type:"application/json"});
   if(blob.size>DiaryBackup.max)throw new Error("這本手帳超過單一備份檔上限，請選擇按年或按月下載。");
   saveDownload(blob,"貼貼日曆備份-"+scope+"-"+dkey(new Date())+"-"+new Date().toTimeString().slice(0,8).replaceAll(":","")+".json");
-  const summary="已送出下載："+Object.keys(packet.pages).length+" 頁、"+Object.keys(packet.photos).length+" 張照片。"+(packet.deviceGroups?.length?" 包含 "+packet.deviceGroups.length+" 組素材組合。":"");
+  const summary="已送出下載："+Object.keys(packet.pages).length+" 頁、"+Object.keys(packet.photos).length+" 張照片、"+Object.keys(packet.videos||{}).length+" 段短片。"+(packet.deviceGroups?.length?" 包含 "+packet.deviceGroups.length+" 組素材組合。":"");
   message(summary+(packet.missingPhotos.length?"有 "+packet.missingPhotos.length+" 張照片本來就讀不到，備份無法還原這些照片。":"請到下載資料夾確認。"));
   return packet.pages;
  }
@@ -2884,20 +2918,39 @@ showDate();setMode("browse");
  $("backupChoose").onclick=()=>{if(!busy)$("backupFile").click();};
  $("backupCancel").onclick=()=>{resetBackup();message("已取消，原本的手帳沒有變更。");};
  $("backupFile").onchange=async ev=>{
-  const file=ev.target.files?.[0];ev.target.value="";
+  const input=ev.target,file=input.files?.[0];
   if(!file||busy)return;
   resetBackup();setBusy(true);message("正在檢查備份…");
   try{
    if(file.size>DiaryBackup.max)throw new Error("這份備份超過 128 MB，這個版本無法匯入。");
-   previewPacket(await file.text());
-  }catch(e){message(e?.message?.startsWith("這份")?e.message:"備份格式不正確或檔案不完整，原本的手帳沒有變更。");}
-  finally{setBusy(false);}
+   if(file.size===0)throw new Error("這份備份是 0 KB（空檔案），請重新備份。");
+   // Keep the input's selected file alive until all reading finishes. Some
+   // Android document providers revoke the temporary URI on input reset.
+   let text;
+   try{
+    const buf=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error||new Error("read"));reader.onabort=()=>reject(new Error("abort"));reader.readAsArrayBuffer(file);});
+    const bytes=new Uint8Array(buf);if(bytes.length!==file.size)throw new Error("length");
+    const utf16=bytes[0]===255&&bytes[1]===254?"utf-16le":bytes[0]===254&&bytes[1]===255?"utf-16be":"utf-8";
+    text=new TextDecoder(utf16).decode(bytes);
+   }catch{
+    try{if(typeof file.text!=="function")throw new Error("unsupported");text=await file.text();}
+    catch{throw new Error("這份備份無法從手機讀取（"+Math.round(file.size/1024)+" KB）。請另存到下載資料夾再試。");}
+   }
+   if(typeof text!=="string"||!text.trim())throw new Error("這份備份沒有可讀取的文字。");
+   previewPacket(text);
+  }catch(e){message(e?.backupDiagnostic||e?.message?.startsWith("這份")?e.message:"備份已讀取，但匯入檢查遇到問題。原本的手帳沒有變更。");}
+  finally{input.value="";setBusy(false);}
  };
  function previewPacket(text,cloud=false){
    let packet;
-   try{packet=DiaryBackup.read(text,{manual:!cloud});}catch(e){packet=LittleJournal.parseOld(text);if(!packet||cloud)throw e;}
+   try{packet=DiaryBackup.read(text,{manual:!cloud});}catch(e){if(cloud)throw e;try{packet=LittleJournal.parseOld(text.replace(/^\uFEFF/,""));}catch{throw e;}if(!packet)throw e;}
    const p=DiaryBackup.plan(local,packet);pending=packet;
-   $("backupCompare").textContent=(packet.legacy?"舊版《今日亭好》："+Object.keys(packet.pages).length+" 天。會補入日記、心情、已打卡習慣與待辦；同日期會保留新版已寫的日記與紙面。":"可新增 "+p.fresh.length+" 頁，已有相同內容 "+p.same.length+" 頁，同日期但內容不同 "+p.conflicts.length+" 頁。")+(packet.missingPhotos.length?"備份有 "+packet.missingPhotos.length+" 張照片未附檔。":"")+backupTemplateImport(packet.deviceGroups);
+   const candidate=!cloud&&packet.journalSettings, oldMarks=DiaryBackup.legacyHabits(packet.pages);
+   const canRecover=oldMarks.some(h=>!journalPrefs().habits.some(x=>x.id===h.id));
+   habitBox.hidden=!(candidate||canRecover);habitTick.checked=!!candidate&&localStorage.getItem(JOURNAL_PREFS)==null;
+   habitInfo.textContent=candidate?"一併還原打卡項目、順序及喝水設定（取代本機打卡設定）":"找回已打過卡的舊自訂項目（不包含從未打卡的項目）";
+
+   $("backupCompare").textContent=(packet.legacy?"舊版《今日亭好》："+Object.keys(packet.pages).length+" 天。會補入日記、心情、已打卡習慣與待辦；同日期會保留新版已寫的日記與紙面。":"可新增 "+p.fresh.length+" 頁，已有相同內容 "+p.same.length+" 頁，同日期但內容不同 "+p.conflicts.length+" 頁。")+(packet.missingPhotos.length?"備份有 "+packet.missingPhotos.length+" 張照片未附檔。":"")+(packet.videos?" 含 "+Object.keys(packet.videos).length+" 段短片。":"")+(packet.missingVideos?.length?" 有 "+packet.missingVideos.length+" 段只保留封面。":"")+backupTemplateImport(packet.deviceGroups);
    $("backupConflicts").hidden=!p.conflicts.length;
    $("backupConflicts").textContent=p.conflicts.length?"日期："+p.conflicts.slice(0,12).map(k=>k.slice(2)).join("、")+(p.conflicts.length>12?" 等 "+p.conflicts.length+" 頁":""):"";
    $("backupReplaceTools").hidden=packet.legacy||!p.conflicts.length;
@@ -2928,10 +2981,11 @@ showDate();setMode("browse");
     const url=URL.createObjectURL(blob);
     try{const image=new Image();image.src=url;await image.decode();if(image.naturalWidth*image.naturalHeight>10e6)throw new Error("photo size");}
     finally{URL.revokeObjectURL(url);}
-   });
-   if(built.changed||built.writes.length){
+   },{recheckSame:!!packet.videos,includeVideos:!!packet.videos});
+   if(built.changed||built.writes.length||built.videoWrites?.length){
     if(JSON.stringify(local)!==before)throw new Error("edited");
     if(built.writes.length)await diaryExtras.writeBackupPhotos(built.writes);
+    if(built.videoWrites?.length)await DiaryVideo.write(built.videoWrites);
     if(JSON.stringify(local)!==before)throw new Error("edited");
     if(cloudGuard)cloudGuard(acceptedKeys.length>0);
     localStorage.setItem(storeKey,JSON.stringify(built.next));
@@ -2940,8 +2994,13 @@ showDate();setMode("browse");
    }
    if(cloudGuard)cloudGuard(acceptedKeys.length>0);
    window.dispatchEvent(new CustomEvent("today-backup-changed",{detail:{source:"import",cloudBases,acceptedKeys}}));
+   let prefMessage="";
+   if(!habitBox.hidden&&habitTick.checked){
+    if(packet.journalSettings){changeJournalPrefs(packet.journalSettings);prefMessage=" 已還原打卡設定。";}
+    else {const prefs=journalPrefs(),known=new Set(prefs.habits.map(h=>h.id));const restore=DiaryBackup.legacyHabits(packet.pages).filter(h=>!known.has(h.id));prefs.habits.push(...restore.slice(0,40-prefs.habits.length));changeJournalPrefs(prefs);prefMessage=" 已找回舊自訂打卡項目，請到設定確認。";}
+   }
    const templates=backupTemplateImport(packet.deviceGroups,true);
-   resetBackup();refreshPeriods();message("已匯入 "+built.changed+" 頁。"+(built.skipped?"保留這裡原有的 "+built.skipped+" 頁。":"")+"請翻到原來的日期確認。"+templates);
+   resetBackup();refreshPeriods();message("已匯入 "+built.changed+" 頁、恢復 "+(built.videoWrites?.length||0)+" 段短片。"+(built.skipped?"保留這裡原有的 "+built.skipped+" 頁。":"")+"請翻到原來的日期確認。"+templates+prefMessage);
   }catch(e){if(e.message==="unprotected"){protectedPages=null;$("backupReplace").checked=false;$("backupReplace").disabled=true;message("這次要取代的頁面有變動。請重新下載受影響頁面的備份。");}else message(e.message==="edited"?"手帳在匯入期間有改動，沒有取代任何頁面。請再按一次確認匯入。":"無法匯入，可能是照片損毀或手機空間不足。原本的頁面沒有被取代。");}
   finally{setBusy(false);}
  };

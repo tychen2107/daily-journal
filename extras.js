@@ -1,7 +1,7 @@
 "use strict";
 const diaryExtras=(()=>{
  const papers=[["便利貼","butter"],["方格紙","squared"],["橫線紙","ruled"],["票根","ticket"],["明信片","postcard"],["純文字","bare"]];
- const frames=[["拍立得","instant"],["圓形","circle"],["愛心","heart"],["無邊框","edge"],["底片","film"],["郵票","postage"]];
+ const frames=[["拍立得","instant"],["圓形","circle"],["愛心","heart"],["無邊框","edge"],["底片","film"],["郵票","postage"],["拼圖","puzzle"],["手撕相紙","torn"],["旅行票券","ticket-photo"],["拱形小窗","arched"],["復古相簿角","album"],["復古電視機","tv-retro"],["現代電視","tv-modern"]];
  const labelColors=[["午夜藍","#304766","#ffffff"],["磚紅","#954d44","#ffffff"],["森林綠","#47725e","#ffffff"],["莓果粉","#a35472","#ffffff"],["葡萄紫","#6f5887","#ffffff"],["奶油黃","#f4d580","#493a38"],["薄荷青","#bce0ce","#284a46"],["杏奶","#efd8bd","#553d34"]];
  const presets="值班 休假 發薪日 生日 紀念日 旅行 演唱會 聚餐 約會 預約 截止 完成 重要 運動 讀書 買東西".split(" ");
  const faces=[["超開心","#b25971","M13 22q3-5 6 0m10 0q3-5 6 0m-18 5h14q-2 9-7 9t-7-9"],["微微笑","#b98244","M17 20h.1m14 0h.1M17 28q7 8 14 0"],["普通","#a38339","M17 20h.1m14 0h.1M18 29h12"],["有點難過","#647998","M17 20h.1m14 0h.1M17 33q7-8 14 0"],["快哭了","#79698d","M15 23l6-3m6 0 6 3M18 33q6-8 12 0m4-7q4 3 0 5"],["生氣","#a35a4f","M14 18l7 5m13-5-7 5M18 32q6-6 12 0"],["累累","#6b7872","M14 23q3 2 6 0m8 0q3 2 6 0m-13 6a3 3 0 1 0 6 0a3 3 0 1 0-6 0"],["害羞","#bd7b82","M14 21q3 5 6 0m8 0q3 5 6 0M20 30q4 3 8 0m-13-4v2m18-2v2"]];
@@ -43,6 +43,12 @@ const diaryExtras=(()=>{
  function photos(){return new Promise((res,rej)=>{const req=indexedDB.open("ting-diary-photos",1);req.onupgradeneeded=()=>req.result.createObjectStore("photos");req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error);});}
  async function photoAccess(mode,fn){const db=await photos();return new Promise((res,rej)=>{const tx=db.transaction("photos",mode);let r;try{r=fn(tx.objectStore("photos"));}catch(err){db.close();rej(err);return;}tx.oncomplete=()=>{db.close();res(r?.result);};tx.onabort=tx.onerror=()=>{db.close();rej(tx.error);};});}
  function photoUrl(id){if(!photoURLs.has(id))photoURLs.set(id,photoAccess("readonly",s=>s.get(id)).then(b=>b?URL.createObjectURL(b):null).catch(()=>null));return photoURLs.get(id);}
+ function drawPhotoCrop(ctx,image,area){
+  const {cx,cy,w,h,angle=0}=area;
+  ctx.save();ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);ctx.imageSmoothingQuality="high";
+  ctx.translate(ctx.canvas.width/2,ctx.canvas.height/2);ctx.scale(ctx.canvas.width/w,ctx.canvas.height/h);
+  ctx.rotate(angle*Math.PI/180);ctx.translate(-cx,-cy);ctx.drawImage(image,0,0);ctx.restore();
+ }
  async function preparePhoto(file){
   const issue=message=>Object.assign(new Error(message),{userPhoto:message});
   if(!file||file.size<=0)throw issue("沒有讀到照片內容，請從相簿重新選一張。");
@@ -54,12 +60,15 @@ const diaryExtras=(()=>{
   catch{dispose();throw issue("這個瀏覽器讀不開這張照片。若是 HEIC，請改傳 JPG 或 PNG。");}
   async function save(area){
    const iw=image.naturalWidth,ih=image.naturalHeight;
-   const {x=0,y=0,w=iw,h=ih}=area||{};
-   if(![x,y,w,h].every(Number.isFinite)||x<0||y<0||w<=0||h<=0||x+w>iw+.01||y+h>ih+.01)throw issue("裁切範圍不正確，請重新調整後再試。");
+   const {x=0,y=0,w=iw,h=ih}=area||{},rotated=area&&Number.isFinite(area.angle);
+   if(rotated){
+    const {cx,cy,angle}=area,r=angle*Math.PI/180,ex=(Math.abs(Math.cos(r))*w+Math.abs(Math.sin(r))*h)/2,ey=(Math.abs(Math.sin(r))*w+Math.abs(Math.cos(r))*h)/2;
+    if(![cx,cy,w,h,angle].every(Number.isFinite)||w<=0||h<=0||cx-ex<-.01||cy-ey<-.01||cx+ex>iw+.01||cy+ey>ih+.01)throw issue("裁切範圍不正確，請重新調整後再試。");
+   }else if(![x,y,w,h].every(Number.isFinite)||x<0||y<0||w<=0||h<=0||x+w>iw+.01||y+h>ih+.01)throw issue("裁切範圍不正確，請重新調整後再試。");
    const scale=Math.min(1,960/Math.max(w,h)),c=document.createElement("canvas");
    c.width=Math.max(1,Math.round(w*scale));c.height=Math.max(1,Math.round(h*scale));
    const ctx=c.getContext("2d");if(!ctx)throw issue("這個瀏覽器無法裁切照片。");
-   ctx.imageSmoothingQuality="high";ctx.drawImage(image,x,y,w,h,0,0,c.width,c.height);
+   ctx.imageSmoothingQuality="high";if(rotated)drawPhotoCrop(ctx,image,area);else ctx.drawImage(image,x,y,w,h,0,0,c.width,c.height);
    const out=await new Promise((resolve,reject)=>c.toBlob(blob=>blob?resolve(blob):reject(issue("照片無法讀取。")),"image/webp",.84));
    const photoId=typeof crypto.randomUUID==="function"?crypto.randomUUID():Date.now()+"-"+Math.random();
    try{await photoAccess("readwrite",store=>store.put(out,photoId));}
@@ -71,5 +80,5 @@ const diaryExtras=(()=>{
  async function makePhoto(file){const editor=await preparePhoto(file);try{return await editor.save();}finally{editor.dispose();}}
  const readBackupPhoto=id=>photoAccess("readonly",s=>s.get(id));
  const writeBackupPhotos=entries=>photoAccess("readwrite",s=>{let r;for(const [id,blob] of entries)r=s.add(blob,id);return r;});
- return {papers,frames,labelColors,presets,faces,tapes,tapeSvg,photoUrl,makePhoto,preparePhoto,readBackupPhoto,writeBackupPhotos};
+ return {papers,frames,labelColors,presets,faces,tapes,tapeSvg,photoUrl,makePhoto,preparePhoto,drawPhotoCrop,readBackupPhoto,writeBackupPhotos};
 })();
