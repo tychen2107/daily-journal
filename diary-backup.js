@@ -66,6 +66,7 @@ const DiaryBackup=(()=>{
     if(!finite(item.x,0,1000)||!finite(item.y,0,1000)||!finite(item.w,0.2,100)||!finite(item.spin,-1e6,1e6))throw invalid(where+"：位置、大小或角度");
     for(const field of ["text","font","fit"])if(own(item,field)&&(typeof item[field]!=="string"||item[field].length>300))throw invalid(where+"：文字樣式");
     if(own(item,"color")&&!finite(item.color,0,100))throw invalid(where+"：顏色");
+    if(own(item,"mirrorX")&&typeof item.mirrorX!=="boolean")throw invalid(where+"：左右翻轉格式");
     if(item.g==="photos"&&!idOK(item.photoId))throw invalid(where+"：照片識別碼");
     if(own(item,"videoId")&&(item.g!=="photos"||!idOK(item.videoId)||!finite(item.videoLength,.01,30)))throw invalid(where+"：短片識別或長度");
     if(Object.keys(item).some(k=>/^video/i.test(k)&&!["videoId","videoLength"].includes(k)))throw invalid(where+"：短片欄位");

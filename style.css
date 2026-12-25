@@ -196,7 +196,7 @@ main{max-width:740px;margin:auto;padding:clamp(.6rem,2.5vw,1rem) clamp(.52rem,2.
 #googleEntries li{display:flex;align-items:baseline;gap:.58rem;padding:.28rem 0}#googleEntries a{color:#355771;overflow-wrap:anywhere}
 .google-event-time{color:#526979;font-variant-numeric:tabular-nums;flex:0 0 3.15rem}
 .google-day-snippet{display:flex;align-items:center;gap:.1rem;max-width:100%;font-size:clamp(.54rem,1.65vw,.73rem);line-height:1.15;color:#36586b;background:#e5edf2;border-radius:.18rem;padding:.08rem .14rem;margin-top:.13rem;overflow:hidden}
-.google-event-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.google-day-snippet small{flex-shrink:0;font-size:.8em}
+.google-event-label{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}.google-day-snippet{align-items:flex-start}.google-day-snippet small{flex-shrink:0;font-size:.8em;align-self:flex-start}
 .backup-panel{margin-top:8px}
 .backup-buttons{justify-content:flex-start;flex-wrap:wrap;gap:8px}
 .backup-panel p{margin:.6rem 0}
@@ -386,11 +386,12 @@ footer a{color:#456b7a;text-underline-offset:.18em}
 .native-event-title{font-weight:600}
 
 /* The selected-material toolbar stays within reach while the page scrolls. */
-#quickEdit{position:fixed;z-index:40;top:calc(var(--diary-safe-top) + .35rem);max-width:calc(100vw - 12px);
+#quickEdit{position:fixed;z-index:40;top:calc(var(--diary-safe-top) + .35rem);width:max-content;max-width:calc(100vw - 12px);
  background:var(--ui-head,#fffcf5);border-color:var(--ui-edge,#98b3bf);padding:.22rem;gap:.22rem}
 #quickEdit button{min-height:44px;min-width:44px;padding:.28rem .45rem;font-size:.79rem;line-height:1.2;white-space:nowrap}
-#quickEdit :is(#layerUp,#layerDown,#quickChange,#quickDone){background:var(--ui-band,#e5edf0);color:var(--ui-text,#3a5870)}
+#quickEdit :is(#layerUp,#layerDown,#quickChange,#quickMirror,#quickDone){background:var(--ui-band,#e5edf0);color:var(--ui-text,#3a5870)}
 #quickEdit :is(#layerUp,#layerDown):disabled{opacity:.4}
+#quickEdit #quickMirror[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--ui-text,#476279)}
 @media(max-width:570px){#quickEdit #selectedName{display:none}}
 @media(max-width:320px){#quickEdit{gap:.15rem}#quickEdit button{padding-inline:.26rem}}
 
@@ -547,3 +548,6 @@ footer a{color:#456b7a;text-underline-offset:.18em}
 .tv-stand{position:absolute;display:block;bottom:0;left:31%;width:38%;height:12%;pointer-events:none}
 .tv-neck{position:absolute;display:block;top:0;left:43%;width:14%;height:72%;background:linear-gradient(90deg,#424852,#858b92,#41464e)}
 .tv-foot{position:absolute;display:block;bottom:0;left:0;width:100%;height:34%;border-radius:55% 55% 20% 20%;background:linear-gradient(180deg,#858b92,#3f454d);box-shadow:0 1px 1px #252b3450}
+
+/* New individual sprite crops preserve natural proportions in small swatches. */
+.swatches .chip-art.release-sticker[data-sprite="true"]{width:min(93%,56px,calc(52px * var(--sprite-ratio)));max-height:none;min-height:0}

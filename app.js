@@ -27,6 +27,8 @@ releaseArt.stickers.push(...[{"file":"sharkcat-01.webp","group":"pack-sharkcat",
 const release413={"stamp":[{"file":"stamp-murmur-01.webp","title":"忍不了一點","ratio":3.22581},{"file":"stamp-murmur-02.webp","title":"不小心買了","ratio":3.57143},{"file":"stamp-murmur-03.webp","title":"差點遲到","ratio":3.2967},{"file":"stamp-murmur-04.webp","title":"不小心熬夜","ratio":3.61446}],"sticker":[{"file":"bird-clockout-01.webp","title":"山雀盯時鐘","ratio":0.93165,"group":"pack-paper-night-birds","category":"birds","series":""},{"file":"bird-clockout-02.webp","title":"山雀叼包飛走","ratio":1.64985,"group":"pack-paper-night-birds","category":"birds","series":""},{"file":"bird-grid-01.webp","title":"扒格子山雀","ratio":0.6205,"group":"pack-paper-night-birds","category":"birds","series":""},{"file":"bird-grid-02.webp","title":"山雀腳印","ratio":1.16327,"group":"pack-paper-night-birds","category":"birds","series":""},{"file":"bird-grid-03.webp","title":"紅莓果","ratio":0.85135,"group":"pack-paper-night-birds","category":"birds","series":""},{"file":"bird-weather-01.webp","title":"圍巾山雀・今天很冷","ratio":1.25225,"group":"pack-paper-night-weather","category":"weather","series":""},{"file":"bird-weather-02.webp","title":"趴平山雀・今天很熱","ratio":2.19763,"group":"pack-paper-night-weather","category":"weather","series":""},{"file":"door-paw-413.webp","title":"門縫探爪","ratio":0.89568,"group":"pack-paper-night-cats","category":"cats","series":""},{"file":"slippers-413.webp","title":"奶油黃拖鞋","ratio":1.36946,"group":"pack-paper-night-daily","category":"daily","series":""},{"file":"late-bird-01.webp","title":"差點遲到・山雀穿鞋","ratio":1.48883,"group":"pack-paper-night-birds","category":"birds","series":""},{"file":"late-bird-02.webp","title":"差點遲到・灑出的咖啡","ratio":0.8128,"group":"pack-paper-night-birds","category":"birds","series":""},{"file":"late-bird-03.webp","title":"差點遲到・鑰匙","ratio":0.9419,"group":"pack-paper-night-birds","category":"birds","series":""},{"file":"laundry-01.webp","title":"洗完忘了收・曬衣繩","ratio":4.14286,"group":"pack-paper-night-daily","category":"daily","series":""},{"file":"laundry-02.webp","title":"洗完忘了收・綠條紋襪","ratio":0.65903,"group":"pack-paper-night-daily","category":"daily","series":""},{"file":"laundry-03.webp","title":"洗完忘了收・木衣夾","ratio":0.89804,"group":"pack-paper-night-daily","category":"daily","series":""},{"file":"laundry-04.webp","title":"洗完忘了收・藍格毛巾","ratio":1.1215,"group":"pack-paper-night-daily","category":"daily","series":""},{"file":"rain-home-01.webp","title":"玄關滴雨傘","ratio":0.71488,"group":"pack-paper-night-weather","category":"weather","series":""},{"file":"rain-home-02.webp","title":"雨天的小雨靴","ratio":1.20707,"group":"pack-paper-night-weather","category":"weather","series":""},{"file":"rain-home-03.webp","title":"雨窗指尖愛心","ratio":1.09204,"group":"pack-paper-night-weather","category":"weather","series":""},{"file":"rain-home-04.webp","title":"雨夜暖燈","ratio":0.91644,"group":"pack-paper-night-weather","category":"weather","series":""},{"file":"rain-home-05.webp","title":"回家門口墊","ratio":1.78033,"group":"pack-paper-night-weather","category":"weather","series":""},{"file":"rain-home-06.webp","title":"雨後水窪","ratio":1.82946,"group":"pack-paper-night-weather","category":"weather","series":""},{"file":"magnet-fridge-01.webp","title":"草莓磁鐵","ratio":0.8125,"group":"pack-paper-night-daily","category":"daily","series":""},{"file":"magnet-fridge-02.webp","title":"橙片磁鐵","ratio":1.0,"group":"pack-paper-night-daily","category":"daily","series":""},{"file":"magnet-fridge-03.webp","title":"貓掌磁鐵","ratio":0.91941,"group":"pack-paper-night-daily","category":"daily","series":""},{"file":"magnet-fridge-04.webp","title":"藍陶雛菊磁鐵","ratio":1.04943,"group":"pack-paper-night-daily","category":"daily","series":""}],"tape":[{"file":"washi-rain-413.webp","title":"雨天的濕腳印紙膠帶","ratio":9.09091,"theme":"sky","style":"kr","form":"standard","width":28},{"file":"washi-flower-413.webp","title":"雛菊兩端霧藍紙膠帶","ratio":7.18072,"theme":"plants","style":"kr","form":"standard","width":28}],"note":[{"file":"note-fridge-01.webp","title":"蜂蜜撕邊紙","ratio":0.89423,"id":"note-fridge-01","template":true},{"file":"note-fridge-02.webp","title":"霧藍格紋紙","ratio":0.90347,"id":"note-fridge-02","template":true},{"file":"note-fridge-03.webp","title":"蜜桃清單紙","ratio":0.87711,"id":"note-fridge-03","template":true},{"file":"note-fridge-04.webp","title":"燕麥捲角紙","ratio":0.86988,"id":"note-fridge-04","template":true},{"file":"cotton-emboss-01.webp","title":"淺茶棉紙","ratio":3.20652,"id":"cotton-emboss-01","template":true},{"file":"cotton-emboss-02.webp","title":"霧藍棉紙","ratio":3.29609,"id":"cotton-emboss-02","template":true},{"file":"cotton-emboss-03.webp","title":"鼠尾草棉紙","ratio":3.31461,"id":"cotton-emboss-03","template":true}]};
 releaseArt.stickers.push(...release413.sticker);
 releaseArt.notes.push(...release413.note);
+// v0.82: append new stickers with immutable IDs and atlas crops.
+releaseArt.stickers.push(...[{"group":"pack-ahua","title":"今天很冷","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-02.webp","ratio":0.81428571,"region":[1672,447,342,420,2048,2045]},{"group":"pack-ahua","title":"今天很熱","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-02.webp","ratio":1.05700713,"region":[1217,447,445,421,2048,2045]},{"group":"pack-ahua","title":"等打卡","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-04.webp","ratio":0.87989556,"region":[1227,405,337,383,2048,1996]},{"group":"pack-ahua","title":"不小心買了","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-03.webp","ratio":0.8510101,"region":[5,1256,337,396,2048,2048]},{"group":"pack-ahua","title":"雨天回家","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-03.webp","ratio":0.8725,"region":[1640,426,349,400,2048,2048]},{"group":"pack-ahua","title":"差點遲到","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-03.webp","ratio":0.91842105,"region":[380,1662,349,380,2048,2048]},{"group":"pack-ahua","title":"不小心熬夜","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-04.webp","ratio":0.93005181,"region":[1191,5,359,386,2048,1996]},{"group":"pack-ahua","title":"貼手帳","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-04.webp","ratio":0.87080103,"region":[844,5,337,387,2048,1996]},{"group":"pack-ahua","title":"賴床","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-04.webp","ratio":1.02617801,"region":[5,801,392,382,2048,1996]},{"group":"pack-ahua","title":"今日上山","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-02.webp","ratio":0.87228916,"region":[414,1312,362,415,2048,2045]},{"group":"pack-ahua","title":"今日下海","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-03.webp","ratio":1.06716418,"region":[5,844,429,402,2048,2048]},{"group":"pack-ahua","title":"認真打電腦","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-01.webp","ratio":1.06430155,"region":[5,973,480,451,2048,2033]},{"group":"pack-ahua","title":"下班喝一杯","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-02.webp","ratio":0.98806683,"region":[797,882,414,419,2048,2045]},{"group":"pack-ahua","title":"貓咪佔鍵盤","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-02.webp","ratio":1.05811138,"region":[1173,1312,437,413,2048,2045]},{"group":"pack-ahua","title":"趕著打卡","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-03.webp","ratio":1.043257,"region":[352,1256,410,393,2048,2048]},{"group":"pack-ahua","title":"追垃圾車","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-04.webp","ratio":1.05483029,"region":[1574,405,404,383,2048,1996]},{"group":"pack-ahua","title":"按了鬧鐘還起不來","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-03.webp","ratio":1.04146341,"region":[420,5,427,410,2048,2048]},{"group":"pack-ahua","title":"下班吃火鍋","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-02.webp","ratio":0.95913462,"region":[5,1312,399,416,2048,2045]},{"group":"pack-ahua","title":"出門忘了鑰匙","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-04.webp","ratio":0.87798408,"region":[407,801,331,377,2048,1996]},{"group":"pack-ahua","title":"吹頭髮","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-03.webp","ratio":0.95800525,"region":[5,1662,365,381,2048,2048]},{"group":"pack-ahua","title":"偷吃鹽酥雞","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-03.webp","ratio":0.76861702,"region":[1728,5,289,376,2048,2048]},{"group":"pack-ahua","title":"捷運差點睡過站","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-04.webp","ratio":0.89037433,"region":[1113,801,333,374,2048,1996]},{"group":"pack-ahua","title":"陽台曬衣服","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-01.webp","ratio":1.03004292,"region":[495,495,480,466,2048,2033]},{"group":"pack-ahua","title":"回家先攤五分鐘","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-01.webp","ratio":1.00680272,"region":[5,1434,444,441,2048,2033]},{"group":"pack-ahua","title":"托腮看窗外","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-04.webp","ratio":0.94818653,"region":[1560,5,366,386,2048,1996]},{"group":"pack-ahua","title":"咖啡廳聽歌喝奶茶","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-04.webp","ratio":0.98704663,"region":[5,405,381,386,2048,1996]},{"group":"pack-ahua","title":"宵夜買到了","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-03.webp","ratio":1.00995025,"region":[444,844,406,402,2048,2048]},{"group":"pack-ahua","title":"試筆試到手背上","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-04.webp","ratio":0.99152542,"region":[1520,1576,351,354,2048,1996]},{"group":"pack-ahua","title":"聽演唱會","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-04.webp","ratio":1.01960784,"region":[785,1576,364,357,2048,1996]},{"group":"pack-ahua","title":"出國啦","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-01.webp","ratio":1.00208768,"region":[901,5,480,479,2048,2033]},{"group":"pack-ahua","title":"機上看日出","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-01.webp","ratio":1.03448276,"region":[985,495,480,464,2048,2033]},{"group":"pack-ahua","title":"行李箱塞爆","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-03.webp","ratio":0.85,"region":[739,1662,323,380,2048,2048]},{"group":"pack-ahua","title":"旅行留影","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-01.webp","ratio":0.51145038,"region":[1765,5,201,393,2048,2033]},{"group":"pack-ahua","title":"今天吃冰淇淋","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-03.webp","ratio":0.93846154,"region":[1122,1256,366,390,2048,2048]},{"group":"pack-ahua","title":"旅行拍照","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-04.webp","ratio":1.07377049,"region":[1111,1193,393,366,2048,1996]},{"group":"pack-ahua","title":"睡衣喝熱飲","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-04.webp","ratio":1.04032258,"region":[364,1193,387,372,2048,1996]},{"group":"pack-ahua","title":"行李箱拉不上","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-02.webp","ratio":1.12412178,"region":[924,5,480,427,2048,2045]},{"group":"pack-daily-duo","title":"咖啡聊是非","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-01.webp","ratio":1.10599078,"region":[877,1434,480,434,2048,2033]},{"group":"pack-daily-duo","title":"開心喝飲料","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-02.webp","ratio":1.11111111,"region":[5,5,480,432,2048,2045]},{"group":"pack-daily-new","title":"今天吃冰淇淋","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-01.webp","ratio":0.875,"region":[5,5,420,480,2048,2033]},{"group":"pack-daily-new","title":"今天吃刨冰","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-01.webp","ratio":0.95,"region":[435,5,456,480,2048,2033]},{"group":"pack-daily-new","title":"戰利品怎麼塞","category":"qdaily","series":"日常生活","file":"art-v82-sticker-sheet-05.webp","ratio":1.42433234,"region":[391,5,480,337,2048,1619]},{"group":"pack-sanrio-winter","title":"KT・麵包紙袋","category":"fairy-series","series":"三麗鷗","file":"art-v82-sticker-sheet-04.webp","ratio":0.83646113,"origin":"三麗鷗","region":[1456,801,312,373,2048,1996]},{"group":"pack-sanrio-winter","title":"KT・插花","category":"fairy-series","series":"三麗鷗","file":"art-v82-sticker-sheet-04.webp","ratio":0.91891892,"origin":"三麗鷗","region":[761,1193,340,370,2048,1996]},{"group":"pack-sanrio-winter","title":"KT・草莓腳踏車","category":"fairy-series","series":"三麗鷗","file":"art-v82-sticker-sheet-03.webp","ratio":0.89182058,"origin":"三麗鷗","region":[1414,1662,338,379,2048,2048]},{"group":"pack-sanrio-winter","title":"美樂蒂・寫信","category":"fairy-series","series":"三麗鷗","file":"art-v82-sticker-sheet-04.webp","ratio":0.94414894,"origin":"三麗鷗","region":[748,801,355,376,2048,1996]},{"group":"pack-sanrio-winter","title":"美樂蒂・草莓椅喝茶","category":"fairy-series","series":"三麗鷗","file":"art-v82-sticker-sheet-04.webp","ratio":0.93565684,"origin":"三麗鷗","region":[5,1193,349,373,2048,1996]},{"group":"pack-sanrio-winter","title":"美樂蒂・蕾絲傘","category":"fairy-series","series":"三麗鷗","file":"art-v82-sticker-sheet-03.webp","ratio":0.87368421,"origin":"三麗鷗","region":[1072,1662,332,380,2048,2048]},{"group":"pack-sanrio-winter","title":"庫洛米・月亮抱熊","category":"fairy-series","series":"三麗鷗","file":"art-v82-sticker-sheet-04.webp","ratio":0.98319328,"origin":"三麗鷗","region":[1159,1576,351,357,2048,1996]},{"group":"pack-sanrio-winter","title":"庫洛米・閱讀","category":"fairy-series","series":"三麗鷗","file":"art-v82-sticker-sheet-04.webp","ratio":1.00554017,"origin":"三麗鷗","region":[5,1576,363,361,2048,1996]},{"group":"pack-sanrio-winter","title":"庫洛米・遊戲手把","category":"fairy-series","series":"三麗鷗","file":"art-v82-sticker-sheet-05.webp","ratio":1.11246201,"origin":"三麗鷗","region":[1281,5,366,329,2048,1619]},{"group":"pack-sanrio-winter","title":"大耳狗・雲端飛行","category":"fairy-series","series":"三麗鷗","file":"art-v82-sticker-sheet-05.webp","ratio":1.13707165,"origin":"三麗鷗","region":[5,359,365,321,2048,1619]},{"group":"pack-sanrio-winter","title":"大耳狗・抱枕午睡","category":"fairy-series","series":"三麗鷗","file":"art-v82-sticker-sheet-05.webp","ratio":1.53284672,"origin":"三麗鷗","region":[1048,1333,420,274,2048,1619]},{"group":"pack-sanrio-winter","title":"大耳狗・藍色茶杯","category":"fairy-series","series":"三麗鷗","file":"art-v82-sticker-sheet-05.webp","ratio":1.1588785,"origin":"三麗鷗","region":[380,359,372,321,2048,1619]},{"group":"pack-dimoo-winter","title":"DIMOO・金黃星燈","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-03.webp","ratio":0.86956522,"origin":"泡泡瑪特","region":[772,1256,340,391,2048,2048]},{"group":"pack-dimoo-winter","title":"DIMOO・月亮睡夢","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-04.webp","ratio":1.17142857,"origin":"泡泡瑪特","region":[396,405,451,385,2048,1996]},{"group":"pack-dimoo-winter","title":"DIMOO・小旅行","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-03.webp","ratio":0.86138614,"origin":"泡泡瑪特","region":[856,426,348,404,2048,2048]},{"group":"pack-dimoo-winter","title":"DIMOO・薰衣草星毯","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-03.webp","ratio":1.02970297,"origin":"泡泡瑪特","region":[1214,426,416,404,2048,2048]},{"group":"pack-dimoo-winter","title":"DIMOO・薄荷雨傘","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-02.webp","ratio":0.94562648,"origin":"泡泡瑪特","region":[807,447,400,423,2048,2045]},{"group":"pack-dimoo-winter","title":"DIMOO・粉紅蘑菇","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-03.webp","ratio":1.00985222,"origin":"泡泡瑪特","region":[436,426,410,406,2048,2048]},{"group":"pack-dimoo-winter","title":"DIMOO・小飛機","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-02.webp","ratio":0.9744186,"origin":"泡泡瑪特","region":[495,5,419,430,2048,2045]},{"group":"pack-dimoo-winter","title":"DIMOO・熱可可","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-02.webp","ratio":0.89761905,"origin":"泡泡瑪特","region":[5,882,377,420,2048,2045]},{"group":"pack-dimoo-winter","title":"DIMOO・冬夜燈","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-02.webp","ratio":0.93647059,"origin":"泡泡瑪特","region":[5,447,398,425,2048,2045]},{"group":"pack-skullpanda-winter","title":"SKULLPANDA・月亮收藏","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-02.webp","ratio":0.86091127,"origin":"泡泡瑪特","region":[1647,882,359,417,2048,2045]},{"group":"pack-skullpanda-winter","title":"SKULLPANDA・暗紅玫瑰","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-02.webp","ratio":0.94047619,"origin":"泡泡瑪特","region":[392,882,395,420,2048,2045]},{"group":"pack-skullpanda-winter","title":"SKULLPANDA・午夜茶會","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-02.webp","ratio":0.91062802,"origin":"泡泡瑪特","region":[786,1312,377,414,2048,2045]},{"group":"pack-skullpanda-winter","title":"SKULLPANDA・冰晶","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-01.webp","ratio":0.81081081,"origin":"泡泡瑪特","region":[1300,973,360,444,2048,2033]},{"group":"pack-skullpanda-winter","title":"SKULLPANDA・假面舞會","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-01.webp","ratio":0.93363844,"origin":"泡泡瑪特","region":[459,1434,408,437,2048,2033]},{"group":"pack-skullpanda-winter","title":"SKULLPANDA・珍珠貝殼","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-02.webp","ratio":0.90566038,"origin":"泡泡瑪特","region":[413,447,384,424,2048,2045]},{"group":"pack-skullpanda-winter","title":"SKULLPANDA・紫霧夢境","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-01.webp","ratio":0.94407159,"origin":"泡泡瑪特","region":[495,973,422,447,2048,2033]},{"group":"pack-skullpanda-winter","title":"SKULLPANDA・黑白琴鍵","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-01.webp","ratio":0.76631579,"origin":"泡泡瑪特","region":[1391,5,364,475,2048,2033]},{"group":"pack-skullpanda-winter","title":"SKULLPANDA・森林飛蛾","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-01.webp","ratio":0.91594828,"origin":"泡泡瑪特","region":[1475,495,425,464,2048,2033]},{"group":"pack-dimoo-faces","title":"DIMOO・開心","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-05.webp","ratio":1.18794326,"origin":"泡泡瑪特","region":[1706,1014,335,282,2048,1619]},{"group":"pack-dimoo-faces","title":"DIMOO・眨眼","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-05.webp","ratio":1.19572954,"origin":"泡泡瑪特","region":[5,1333,336,281,2048,1619]},{"group":"pack-dimoo-faces","title":"DIMOO・驚訝","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-05.webp","ratio":1.19928826,"origin":"泡泡瑪特","region":[351,1333,337,281,2048,1619]},{"group":"pack-dimoo-faces","title":"DIMOO・委屈","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-05.webp","ratio":1.21863799,"origin":"泡泡瑪特","region":[698,1333,340,279,2048,1619]},{"group":"pack-dimoo-faces","title":"DIMOO・生氣","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-02.webp","ratio":1.18815331,"origin":"泡泡瑪特","region":[976,1738,341,287,2048,2045]},{"group":"pack-dimoo-faces","title":"DIMOO・睡著","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-03.webp","ratio":1.20906801,"origin":"泡泡瑪特","region":[1350,844,480,397,2048,2048]},{"group":"pack-dimoo-faces","title":"DIMOO・紫色微笑","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-03.webp","ratio":1.20300752,"origin":"泡泡瑪特","region":[860,844,480,399,2048,2048]},{"group":"pack-skullpanda-faces","title":"SKULLPANDA・眨眼","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-05.webp","ratio":1.16451613,"origin":"泡泡瑪特","region":[748,690,361,310,2048,1619]},{"group":"pack-skullpanda-faces","title":"SKULLPANDA・微笑","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-05.webp","ratio":1.17096774,"origin":"泡泡瑪特","region":[1119,690,363,310,2048,1619]},{"group":"pack-skullpanda-faces","title":"SKULLPANDA・驚訝","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-05.webp","ratio":1.16129032,"origin":"泡泡瑪特","region":[1492,690,360,310,2048,1619]},{"group":"pack-skullpanda-faces","title":"SKULLPANDA・傲嬌","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-05.webp","ratio":1.1474359,"origin":"泡泡瑪特","region":[380,690,358,312,2048,1619]},{"group":"pack-skullpanda-faces","title":"SKULLPANDA・害羞","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-05.webp","ratio":1.13015873,"origin":"泡泡瑪特","region":[1464,359,356,315,2048,1619]},{"group":"pack-skullpanda-faces","title":"SKULLPANDA・閉眼","category":"fairy-series","series":"泡泡瑪特","file":"art-v82-sticker-sheet-05.webp","ratio":1.16242038,"origin":"泡泡瑪特","region":[5,690,365,314,2048,1619]},{"group":"pack-cats-extra","title":"橘貓翻肚肚","category":"cats","series":"貓咪","file":"art-v82-sticker-sheet-02.webp","ratio":0.96357616,"region":[5,1738,291,302,2048,2045]},{"group":"pack-cats-extra","title":"賓士貓門後偷看","category":"cats","series":"貓咪","file":"art-v82-sticker-sheet-01.webp","ratio":0.86868687,"region":[1777,1434,258,297,2048,2033]},{"group":"pack-cats-extra","title":"布偶貓抓鞋帶","category":"cats","series":"貓咪","file":"art-v82-sticker-sheet-05.webp","ratio":1.07142857,"region":[346,1014,330,308,2048,1619]},{"group":"pack-cats-extra","title":"三花貓小窩","category":"cats","series":"貓咪","file":"art-v82-sticker-sheet-05.webp","ratio":0.99691358,"region":[1657,5,323,324,2048,1619]},{"group":"pack-cats-extra","title":"虎斑貓舔爪","category":"cats","series":"貓咪","file":"art-v82-sticker-sheet-05.webp","ratio":0.97507788,"region":[762,359,313,321,2048,1619]},{"group":"pack-cats-extra","title":"黑貓嚇到泡泡","category":"cats","series":"貓咪","file":"art-v82-sticker-sheet-02.webp","ratio":1.03010033,"region":[306,1738,308,299,2048,2045]},{"group":"pack-cats-extra","title":"摺耳貓抱小鳥玩偶","category":"cats","series":"貓咪","file":"art-v82-sticker-sheet-02.webp","ratio":1.07394366,"region":[1666,1738,305,284,2048,2045]},{"group":"pack-cats-extra","title":"橘貓賓士碰額頭","category":"cats","series":"貓咪","file":"art-v82-sticker-sheet-02.webp","ratio":1.17525773,"region":[624,1738,342,291,2048,2045]},{"group":"pack-dogs-extra","title":"柴犬翻肚討摸","category":"dogs","series":"狗狗腳印","file":"art-v82-sticker-sheet-05.webp","ratio":1.00653595,"region":[1388,1014,308,306,2048,1619]},{"group":"pack-dogs-extra","title":"赤柴摸摸頭","category":"dogs","series":"狗狗腳印","file":"art-v82-sticker-sheet-05.webp","ratio":1.153125,"region":[1085,359,369,320,2048,1619]},{"group":"pack-dogs-extra","title":"臘腸套襪子","category":"dogs","series":"狗狗腳印","file":"art-v82-sticker-sheet-02.webp","ratio":1.14634146,"region":[1327,1738,329,287,2048,2045]},{"group":"pack-dogs-extra","title":"瑪爾濟斯窗邊吹風","category":"dogs","series":"狗狗腳印","file":"art-v82-sticker-sheet-05.webp","ratio":1.07119741,"region":[5,1014,331,309,2048,1619]},{"group":"pack-dogs-extra","title":"柯基落葉鼻尖","category":"dogs","series":"狗狗腳印","file":"art-v82-sticker-sheet-03.webp","ratio":0.89576547,"region":[1762,1662,275,307,2048,2048]},{"group":"pack-dogs-extra","title":"黃金獵犬踩水","category":"dogs","series":"狗狗腳印","file":"art-v82-sticker-sheet-05.webp","ratio":1.13355049,"region":[686,1014,348,307,2048,1619]},{"group":"pack-dogs-extra","title":"黑柴邀請玩耍","category":"dogs","series":"狗狗腳印","file":"art-v82-sticker-sheet-05.webp","ratio":1.08794788,"region":[1044,1014,334,307,2048,1619]},{"group":"pack-dogs-extra","title":"博美聞花","category":"dogs","series":"狗狗腳印","file":"art-v82-sticker-sheet-05.webp","ratio":1.20437956,"region":[1478,1333,330,274,2048,1619]},{"group":"pack-birds-extra","title":"山雀望遠鏡","category":"birds","series":"山雀","file":"art-v82-sticker-sheet-04.webp","ratio":0.9375,"region":[857,405,360,384,2048,1996]},{"group":"pack-birds-extra","title":"雙雀共用圍巾","category":"birds","series":"山雀","file":"art-v82-sticker-sheet-03.webp","ratio":1.03333333,"region":[1498,1256,403,390,2048,2048]},{"group":"pack-birds-extra","title":"背包山雀小旅行","category":"birds","series":"山雀","file":"art-v82-sticker-sheet-04.webp","ratio":1.10277778,"region":[378,1576,397,360,2048,1996]},{"group":"pack-travel-extra","title":"黃昏車站","category":"travel","series":"交通旅行","file":"art-v82-sticker-sheet-03.webp","ratio":1.02205882,"region":[1301,5,417,408,2048,2048]},{"group":"pack-travel-extra","title":"草地海岸燈塔","category":"travel","series":"交通旅行","file":"art-v82-sticker-sheet-03.webp","ratio":1.03186275,"region":[5,426,421,408,2048,2048]},{"group":"pack-travel-extra","title":"春櫻紅橋","category":"travel","series":"交通旅行","file":"art-v82-sticker-sheet-03.webp","ratio":1.06112469,"region":[857,5,434,409,2048,2048]},{"group":"pack-travel-extra","title":"櫻花富士山人孔蓋","category":"travel","series":"交通旅行","file":"art-v82-sticker-sheet-02.webp","ratio":0.99756691,"region":[1620,1312,410,411,2048,2045]},{"group":"pack-travel-extra","title":"旅行護照收納夾","category":"travel","series":"交通旅行","file":"art-v82-sticker-sheet-04.webp","ratio":1.00257069,"region":[444,5,390,389,2048,1996]},{"group":"pack-daily-extra","title":"紫藤藍窗","category":"daily","series":"手帳日常","file":"art-v82-sticker-sheet-02.webp","ratio":0.9928401,"region":[1221,882,416,419,2048,2045]},{"group":"pack-daily-extra","title":"山雀刺繡框","category":"daily","series":"手帳日常","file":"art-v82-sticker-sheet-02.webp","ratio":0.91784038,"region":[1414,5,391,426,2048,2045]},{"group":"pack-daily-extra","title":"復古風景底片","category":"daily","series":"手帳日常","file":"art-v82-sticker-sheet-05.webp","ratio":1.15727003,"region":[881,5,390,337,2048,1619]},{"group":"pack-daily-extra","title":"古董香水噴瓶","category":"daily","series":"手帳日常","file":"art-v82-sticker-sheet-03.webp","ratio":0.98540146,"region":[5,5,405,411,2048,2048]},{"group":"pack-food-extra","title":"紅豆鯛魚燒","category":"food","series":"食物飲料","file":"art-v82-sticker-sheet-05.webp","ratio":1.09302326,"region":[5,5,376,344,2048,1619]},{"group":"pack-food-extra","title":"水果三明治","category":"food","series":"食物飲料","file":"art-v82-sticker-sheet-04.webp","ratio":1.1,"region":[5,5,429,390,2048,1996]},{"group":"pack-food-extra","title":"紅豆車輪餅","category":"food","series":"食物飲料","file":"art-v82-sticker-sheet-04.webp","ratio":1.12295082,"region":[1514,1193,411,366,2048,1996]},{"group":"pack-plants-extra","title":"金色含羞草花束","category":"plants","series":"花草四季","file":"art-v82-sticker-sheet-01.webp","ratio":0.92378753,"region":[1367,1434,400,433,2048,2033]},{"group":"pack-plants-extra","title":"鈴蘭","category":"plants","series":"花草四季","file":"art-v82-sticker-sheet-01.webp","ratio":0.8261851,"region":[1670,973,366,443,2048,2033]},{"group":"pack-plants-extra","title":"玻璃罩小多肉","category":"plants","series":"花草四季","file":"art-v82-sticker-sheet-01.webp","ratio":0.81573034,"region":[927,973,363,445,2048,2033]},{"group":"pack-onsen-extra","title":"楓葉露天溫泉","category":"travel","series":"交通旅行","file":"art-v82-sticker-sheet-01.webp","ratio":1.02564103,"region":[5,495,480,468,2048,2033]},{"group":"pack-marks-cute","title":"玫瑰細絲帶","category":"marks","series":"可愛符號","file":"art-v82-sticker-sheet-01.webp","ratio":1.19008264,"region":[1545,1885,144,121,2048,2033]},{"group":"pack-marks-cute","title":"紫格蝴蝶結","category":"marks","series":"可愛符號","file":"art-v82-sticker-sheet-01.webp","ratio":1.19008264,"region":[1699,1885,144,121,2048,2033]},{"group":"pack-marks-cute","title":"蜂蜜細蝴蝶結","category":"marks","series":"可愛符號","file":"art-v82-sticker-sheet-02.webp","ratio":1.53191489,"region":[1815,5,144,94,2048,2045]},{"group":"pack-marks-cute","title":"雙心星芒","category":"marks","series":"可愛符號","file":"art-v82-sticker-sheet-01.webp","ratio":1.18032787,"region":[1391,1885,144,122,2048,2033]},{"group":"pack-marks-cute","title":"奶油點點心","category":"marks","series":"可愛符號","file":"art-v82-sticker-sheet-01.webp","ratio":1.16129032,"region":[1237,1885,144,124,2048,2033]},{"group":"pack-marks-cute","title":"金藍閃閃","category":"marks","series":"可愛符號","file":"art-v82-sticker-sheet-01.webp","ratio":1.02857143,"region":[159,1885,144,140,2048,2033]},{"group":"pack-marks-cute","title":"三色小星","category":"marks","series":"可愛符號","file":"art-v82-sticker-sheet-01.webp","ratio":1.07462687,"region":[621,1885,144,134,2048,2033]},{"group":"pack-marks-cute","title":"月亮星光","category":"marks","series":"可愛符號","file":"art-v82-sticker-sheet-01.webp","ratio":0.92361111,"region":[1910,495,133,144,2048,2033]},{"group":"pack-marks-cute","title":"粉色小花","category":"marks","series":"可愛符號","file":"art-v82-sticker-sheet-01.webp","ratio":1.125,"region":[929,1885,144,128,2048,2033]},{"group":"pack-marks-cute","title":"藍紫雙花","category":"marks","series":"可愛符號","file":"art-v82-sticker-sheet-01.webp","ratio":1.00699301,"region":[5,1885,144,143,2048,2033]},{"group":"pack-marks-cute","title":"小花勾勾","category":"marks","series":"可愛符號","file":"art-v82-sticker-sheet-01.webp","ratio":1.09923664,"region":[775,1885,144,131,2048,2033]},{"group":"pack-marks-cute","title":"粉紅圈勾","category":"marks","series":"可愛符號","file":"art-v82-sticker-sheet-01.webp","ratio":1.06666667,"region":[467,1885,144,135,2048,2033]},{"group":"pack-marks-cute","title":"藍色捲捲箭頭","category":"marks","series":"可愛符號","file":"art-v82-sticker-sheet-03.webp","ratio":1.92,"region":[1840,844,144,75,2048,2048]},{"group":"pack-marks-cute","title":"蜜桃點點箭頭","category":"marks","series":"可愛符號","file":"art-v82-sticker-sheet-01.webp","ratio":1.30909091,"region":[1853,1885,144,110,2048,2033]},{"group":"pack-marks-cute","title":"紫色雙向箭頭","category":"marks","series":"可愛符號","file":"art-v82-sticker-sheet-04.webp","ratio":3.06382979,"region":[1778,801,144,47,2048,1996]},{"group":"pack-marks-cute","title":"三色小圓點","category":"marks","series":"可愛符號","file":"art-v82-sticker-sheet-04.webp","ratio":3.27272727,"region":[1881,1576,144,44,2048,1996]},{"group":"pack-marks-cute","title":"愛心點點串","category":"marks","series":"可愛符號","file":"art-v82-sticker-sheet-04.webp","ratio":3.27272727,"region":[5,1947,144,44,2048,1996]},{"group":"pack-marks-cute","title":"藍色波浪底線","category":"marks","series":"可愛符號","file":"art-v82-sticker-sheet-04.webp","ratio":4.64516129,"region":[159,1947,144,31,2048,1996]},{"group":"pack-marks-cute","title":"星星驚嘆號","category":"marks","series":"可愛符號","file":"art-v82-sticker-sheet-01.webp","ratio":1.14285714,"region":[1083,1885,144,126,2048,2033]},{"group":"pack-marks-cute","title":"花花問號","category":"marks","series":"可愛符號","file":"art-v82-sticker-sheet-01.webp","ratio":1.05109489,"region":[313,1885,144,137,2048,2033]}]);
 const releaseStickerSets=Object.fromEntries([...new Set(releaseArt.stickers.map(x=>x.group))].map(g=>[g,releaseArt.stickers.filter(x=>x.group===g)]));
 for(const [g,items] of Object.entries(releaseStickerSets))words[g]=items.map(x=>x.title);
 const bubbleStart=originalPapers.length;
@@ -216,7 +218,7 @@ words.punch.forEach((name,i)=>stickerItems.push({g:"punch",i,name,key:"punch",la
 const craftGroup="pack-paper-goods";
 words[craftGroup]=["歪頭看你山雀","雪枝午睡山雀","橘貓的午睡墊","叼小花的柴犬","焙茶格紋杯","草莓生乳捲","翻開的小手帳","莓紅封蠟信","粉色小波斯菊","藍雨傘與雨靴","復古釉彩花磚","海邊小燈塔"];
 const craftCats=["birds","birds","cats","dogs","food","food","daily","daily","plants","weather","daily","travel"];
-stickerItems.unshift(...words[craftGroup].map((name,i)=>({g:craftGroup,i,name,key:craftCats[i],label:"日常小紙物 水彩 手繪 "+(stickerCats.find(([key])=>key===craftCats[i])?.[1]||"")})));
+stickerItems.unshift(...words[craftGroup].map((name,i)=>({g:craftGroup,i,name,key:craftCats[i],label:"日常小紙物 水彩 手繪 "+(stickerCats.find(([key])=>key===craftCats[i])?.[1]||"")})).filter(x=>x.i!==11));
 const plushGroups={
   "pack-toy-sanrio":["三麗鷗",3,3,["大耳狗","Hello Kitty","美樂蒂","庫洛米","布丁狗","帕恰狗","酷企鵝","大眼蛙","雙星仙子","大耳狗・笑眼","Hello Kitty・午睡","美樂蒂・笑眼","庫洛米・眨眼","布丁狗・午睡","帕恰狗・眨眼","酷企鵝・驚訝","大眼蛙・開懷","雙星仙子・午睡"]],
   "pack-toy-popmart":["泡泡瑪特",3,2,["SKULLPANDA","DIMOO","CHAKA","星星人","MOLLY","SKULLPANDA・眨眼","DIMOO・黑髮小雲","CHAKA・閉眼","星星人・微笑","MOLLY・皺眉"]]
@@ -235,6 +237,12 @@ const history=new Map();
 let manageMulti=false;
 const managePicked=new Set();
 const positionLocked=o=>o?.locked===true;
+ // Only visual pieces mirror: never live notes, labels, numbers, letters, postmarks,
+ // or stamp lettering; video playback controls and original clips stay unchanged.
+ const canMirrorPiece=o=>!!o&&typeof o.g==="string"&&
+  (o.g==="photos"?!o.videoId:!["notes","labels","postal","numbers",alphabetGroup,"stamps"].includes(o.g)&&
+   Object.hasOwn(words,o.g)&&Number.isInteger(o.i)&&!!words[o.g][o.i]);
+ const pieceMirrored=o=>canMirrorPiece(o)&&o.mirrorX===true;
 const resetMulti=()=>{manageMulti=false;managePicked.clear();};
 const recentKey="ting-tape-diary-recent-materials-v1";
 let recentMaterials=(()=>{try{
@@ -244,6 +252,55 @@ let recentMaterials=(()=>{try{
 const recentSignature=o=>JSON.stringify(Object.keys(o||{}).sort().map(k=>[k,o[k]]));
 const favoriteMaterialKey="ting-tape-diary-material-favorites-v1";
 const favoriteMaterialID=(g,i)=>g+":"+i;
+
+// Catalogue-only ordering: never reorder a pack's immutable numeric IDs.
+const dailyActorOrder=["pack-qdaily","pack-daily-new","pack-ahua","pack-daily-duo"];
+function diaryCharacterRank(item){
+ if(item.key==="qdaily")return [Math.max(0,dailyActorOrder.indexOf(item.g)),item.i];
+ if(item.key==="fairy-series"){
+  const origin=fairySeries.indexOf(item.sub),name=item.name.toLocaleLowerCase();
+  let key=99;
+  if(item.sub==="三麗鷗"){
+   const names=[/大耳狗|cinnamoroll/,/hello kitty|^kt(?:・|$)|凱蒂/,/美樂蒂|my melody/,/庫洛米|kuromi/,/布丁狗/,/帕恰狗/,/酷企鵝/,/大眼蛙/,/雙星仙子|雙子星/];
+   key=names.findIndex(r=>r.test(name));if(key<0)key=99;
+  }else if(item.sub==="泡泡瑪特"){
+   const names=[/dimoo/,/skullpanda/,/chaka/,/星星人/,/molly/];
+   key=names.findIndex(r=>r.test(name));if(key<0)key=99;
+  }else if(item.sub==="四毛八毛"){
+   key=/四毛八毛/.test(name)?2:/四毛/.test(name)?0:/八毛/.test(name)?1:99;
+  }else if(item.sub==="迪士尼"){
+   key=item.g==="collection-princess"?Math.floor(item.i/2):
+       /蜂蜜/.test(name)?10:/柴郡|黑桃|紅心/.test(name)?11:99;
+  }else if(item.sub==="原創童話"){
+   key=/水晶鞋|午夜星芒/.test(name)?0:/雲朵郵票|蠟封信封/.test(name)?1:/兔子|小白兔/.test(name)?2:/森林可頌/.test(name)?3:/月亮裁縫/.test(name)?4:99;
+  }
+  // Old peeking heads then new emoticon variants, then full illustrated outfits.
+  const format=/^pack-toy-/.test(item.g)?0:/-faces$/.test(item.g)?1:2;
+  return [origin<0?99:origin,key,format];
+ }
+ if(item.key==="cats"){
+  const name=item.name;
+  if(/橘貓賓士|虎斑白貓|兩貓|雙貓/.test(name))return [97];
+  if(item.g==="pack-sharkcat")return [0];
+  const breeds=[/橘貓/,/賓士/,/三花/,/布偶/,/虎斑/,/黑貓/,/灰貓/,/摺耳/,/暹羅/,/白貓/];
+  const i=breeds.findIndex(r=>r.test(name));return [i<0?99:i+1];
+ }
+ if(item.key==="dogs"){
+  const breeds=[/柴犬|赤柴|黑柴/,/臘腸/,/柯基/,/黃金獵犬/,/瑪爾濟斯/,/博美/,/米格魯/,/鬥牛犬/,/貴賓/,/哈士奇/,/拉拉/,/雪納瑞/,/斑點狗/,/邊境牧羊犬/,/巴哥/,/西高地/,/薩路基/,/蝴蝶犬/];
+  const i=breeds.findIndex(r=>r.test(item.name));return [i<0?99:i];
+ }
+ return [0];
+}
+const arrangedStickerCats=new Set(["qdaily","fairy-series","cats","dogs"]);
+const compareCharacterRank=(a,b)=>{const aa=diaryCharacterRank(a),bb=diaryCharacterRank(b);for(let i=0;i<Math.max(aa.length,bb.length);i++){const delta=(aa[i]??0)-(bb[i]??0);if(delta)return delta;}return 0;};
+const arrangedBlocks=new Map([...arrangedStickerCats].map(k=>[k,stickerItems.filter(x=>x.key===k).sort(compareCharacterRank)]));
+const emittedStickerCats=new Set(),orderedStickerItems=[];
+for(const item of stickerItems){
+ if(!arrangedStickerCats.has(item.key)){orderedStickerItems.push(item);continue;}
+ if(!emittedStickerCats.has(item.key)){emittedStickerCats.add(item.key);orderedStickerItems.push(...arrangedBlocks.get(item.key));}
+}
+stickerItems.splice(0,stickerItems.length,...orderedStickerItems);
+
 const favoriteMaterialGroups=new Set(stickerItems.map(o=>favoriteMaterialID(o.g,o.i)));
 const favoriteMaterialKind=(g,i)=>favoriteMaterialGroups.has(favoriteMaterialID(g,i))?"sticker":g==="tape"&&words.tape[i]&&!hiddenLegacyTapes.has(i)?"tape":null;
 const favoriteMaterials=(()=>{try{
@@ -290,8 +347,13 @@ function positionMaterialPreview(){
  if(!materialPreviewChoice)return;
  const {anchor}=materialPreviewChoice, box=anchor.getBoundingClientRect(), v=window.visualViewport;
  const top=v?.offsetTop||0,left=v?.offsetLeft||0, viewW=v?.width||innerWidth, viewH=v?.height||innerHeight;
- if(!anchor.isConnected||box.bottom<top||box.top>top+viewH){closeMaterialPreview();return}
  const inset=10,w=materialPreview.offsetWidth,h=materialPreview.offsetHeight;
+ // A phone may scroll or resize its visual viewport right after a tap.
+ // Keep the selected material preview visible even if its original anchor moves.
+ if(!anchor.isConnected||box.bottom<top||box.top>top+viewH||box.right<left||box.left>left+viewW){
+  materialPreview.style.left=cap(left+(viewW-w)/2,left+inset,Math.max(left+inset,left+viewW-w-inset))+"px";
+  materialPreview.style.top=cap(top+viewH-h-18,top+inset,Math.max(top+inset,top+viewH-h-inset))+"px";return;
+ }
  const fitsAbove=box.top-h-8>=top+inset, fitsBelow=box.bottom+h+8<=top+viewH-inset;
  const y=fitsAbove?box.top-h-8:fitsBelow?box.bottom+8:box.top-h-8;
  materialPreview.style.left=cap(box.left+(box.width-w)/2,left+inset,Math.max(left+inset,left+viewW-w-inset))+"px";
@@ -300,7 +362,7 @@ function positionMaterialPreview(){
 function setupMaterialPreview(){
  if(materialPreview)return;
  const style=make("style");
- style.textContent=`.material-peek[hidden]{display:none!important}.material-peek{position:fixed;z-index:1200;width:min(248px,calc(100vw - 20px));box-sizing:border-box;padding:9px 11px;background:#fffaf1;color:#544741;border:1px solid #b8cdd1;border-radius:15px;box-shadow:0 5px 18px #59473732;text-align:center}.material-peek h2{margin:0 0 5px;font:700 .83rem/1.2 var(--body,system-ui);overflow-wrap:anywhere}.material-peek-art{display:grid;place-items:center;margin:0 0 6px;background:#f5eeea99;border-radius:9px;min-height:31px;padding:2px 3px}.material-peek-art .chip-art{display:block;box-sizing:border-box;width:108px;height:auto;max-height:none;margin:0;pointer-events:none}.material-peek-art[data-tape="true"] .chip-art{width:100%;background-repeat:no-repeat}.material-peek-art .chip-art.stamp:has(svg){width:87px}.material-peek-art .chip-art:not([style*="aspect-ratio"]){aspect-ratio:1}.material-peek-art[data-tape="true"] .chip-art:not([style*="aspect-ratio"]){aspect-ratio:6}.material-peek-art .chip-art[data-overlay="light"]{background-color:#949aa9}.material-peek{pointer-events:none}.material-peek h2{padding:0 34px}.material-peek-favorite{position:absolute;left:4px;top:3px;min-height:30px;min-width:30px;padding:0;font-size:1rem;pointer-events:auto}.material-peek-favorite[aria-pressed="true"]{color:#a84661}.material-peek-favorite[hidden]{display:none}.material-peek-dismiss{position:absolute;top:3px;right:4px;min-height:30px;min-width:30px;padding:0;font-size:1rem;pointer-events:auto}.material-peek-hint{font-size:.72rem;margin:0;color:#6d6058}@media(max-height:450px){.material-peek-art .chip-art:not(.tape):not(.next-tape){width:74px}}`;
+ style.textContent=`.material-peek[hidden]{display:none!important}.material-peek{position:fixed;z-index:1200;width:min(248px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;box-sizing:border-box;padding:9px 11px;background:#fffaf1;color:#544741;border:1px solid #b8cdd1;border-radius:15px;box-shadow:0 5px 18px #59473732;text-align:center}.material-peek h2{margin:0 0 5px;font:700 .83rem/1.2 var(--body,system-ui);overflow-wrap:anywhere}.material-peek-art{display:grid;place-items:center;margin:0 0 6px;background:#f5eeea99;border-radius:9px;min-height:31px;padding:2px 3px}.material-peek-art .chip-art{display:block;box-sizing:border-box;width:108px;height:auto;max-height:none;margin:0;pointer-events:none}.material-peek-art[data-tape="true"] .chip-art{width:100%;background-repeat:no-repeat}.material-peek-art .chip-art.stamp:has(svg){width:87px}.material-peek-art .chip-art:not([style*="aspect-ratio"]){aspect-ratio:1}.material-peek-art[data-tape="true"] .chip-art:not([style*="aspect-ratio"]){aspect-ratio:6}.material-peek-art .chip-art[data-overlay="light"]{background-color:#949aa9}.material-peek{pointer-events:none}.material-peek h2{padding:0 34px}.material-peek-favorite{position:absolute;left:4px;top:3px;min-height:30px;min-width:30px;padding:0;font-size:1rem;pointer-events:auto}.material-peek-favorite[aria-pressed="true"]{color:#a84661}.material-peek-favorite[hidden]{display:none}.material-peek-dismiss{position:absolute;top:3px;right:4px;min-height:30px;min-width:30px;padding:0;font-size:1rem;pointer-events:auto}.material-peek-hint{font-size:.72rem;margin:0;color:#6d6058}@media(max-height:450px){.material-peek-art .chip-art:not(.tape):not(.next-tape){width:74px}}`;
  document.head.append(style);
  materialPreview=make("section","material-peek");materialPreview.hidden=true;
  materialPreview.setAttribute("role","dialog");materialPreview.setAttribute("aria-label","素材放大預覽");
@@ -536,7 +598,7 @@ function monthPngModel(doc,year,month){
   p.x>=0&&p.x<=1000&&p.y>=0&&p.y<=1000&&p.w>0&&p.w<=100).map((p,k)=>({
    g:p.g,i:p.i,x:p.x,y:p.y,w:p.w,spin:p.spin%360,color:Number.isInteger(p.color)?p.color:undefined,
    bloom:Number.isInteger(p.bloom)?p.bloom:undefined,
-   ratio:p.g==='tape'&&Number.isFinite(p.ratio)&&p.ratio>=.15&&p.ratio<=200?p.ratio:undefined,k,rank:stackRank(p)
+   ratio:p.g==='tape'&&Number.isFinite(p.ratio)&&p.ratio>=.15&&p.ratio<=200?p.ratio:undefined,tapeRepeat:p.g==='tape'&&p.tapeRepeat===true,mirrorX:pieceMirrored(p),k,rank:stackRank(p)
   }));
  pieces.sort((a,b)=>(a.rank??Number.MAX_SAFE_INTEGER)-(b.rank??Number.MAX_SAFE_INTEGER)||a.k-b.k);
  const start=1-new Date(year,month,1,12).getDay();
@@ -557,7 +619,7 @@ function pngDrawPieceStyle(p,stage,sourceWidth){
  const holder=make("div","piece" +(p.g==="tape"?" piece-tape":"")),core=make("div","piece-core");
  holder.style.width=p.w+"%";holder.style.setProperty("--spin","0deg");holder.style.left="50%";holder.style.top="50%";
  const el=material(p.g,p.i,{color:p.color,bloom:p.bloom});
- if(p.ratio!=null)el.style.aspectRatio=String(p.ratio);
+ if(p.ratio!=null&&!p.tapeRepeat)el.style.aspectRatio=String(p.ratio);
  core.append(el);holder.append(core);stage.append(holder);
  try{
   const css=getComputedStyle(el),r=el.getBoundingClientRect();
@@ -573,7 +635,7 @@ function pngDrawPieceStyle(p,stage,sourceWidth){
   }
   const src=raw?pngLocalArt(raw):null;
   if(!src)return null;
-  return {src,w,h,bg:css.backgroundColor,pos:[css.backgroundPositionX,css.backgroundPositionY],size:css.backgroundSize,
+  return {src,w,h:p.tapeRepeat&&p.ratio?w/p.ratio:h,repeatRatio:p.tapeRepeat&&p.ratio?w/h:null,bg:css.backgroundColor,pos:[css.backgroundPositionX,css.backgroundPositionY],size:css.backgroundSize,
    opacity:parseFloat(css.opacity)||1,blend:css.mixBlendMode,clip:css.clipPath};
  }finally{holder.remove();}
 }
@@ -612,29 +674,74 @@ function pngClip(ctx,raw,w,h){
  }
  ctx.beginPath();points.forEach(([x,y],i)=>ctx[i?"lineTo":"moveTo"](x*w/100-w/2,y*h/100-h/2));ctx.closePath();ctx.clip();
 }
+// Capture only fixed UI appearance, never calendar content or account data.
+function monthPngBackground(el){
+ const cs=getComputedStyle(el),style={};
+ for(const k of ["background-color","background-image","background-size","background-position","background-repeat"])style[k]=cs.getPropertyValue(k);
+ // Built-in paper textures are SVG data URLs; never fetch external backgrounds.
+ const urls=[...style["background-image"].matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi)];
+ if(urls.some(m=>!m[1].startsWith("data:image/svg+xml,")&&!m[1].startsWith("data:image/svg+xml;charset=utf-8,")))style["background-image"]="none";
+ return style;
+}
+function monthPngTheme(){
+ const css=x=>getComputedStyle(x);
+ const body=monthPngBackground(document.body),root=css(document.documentElement),frame=css($("diaryFolio")),week=css($("weekdays"));
+ const cells=[...$("dategrid").children].map(cell=>{
+  const c=css(cell),n=css(cell.querySelector(".n")),l=css(cell.querySelector(".lunar"));
+  return {line:c.borderBottomColor,right:c.borderRightWidth,down:c.borderBottomWidth,ink:n.color,lunar:l.color,opacity:Number(c.opacity)||1,today:cell.classList.contains("today"),todayBg:n.backgroundColor,todayEdge:n.borderTopColor};
+ });
+ return {body,outerColor:root.backgroundColor,frame:frame.backgroundColor,frameEdge:frame.borderTopColor,heading:css($("period")).color,week:week.backgroundColor,weekEdge:week.borderTopColor,weekday:[...$("weekdays").children].map(x=>css(x).color),paper:monthPngBackground(page),cells};
+}
+async function monthPngPaintBackground(ctx,style,x,y,w,h,logicalW,logicalH){
+ const color=style["background-color"];
+ if(color&&color!=="rgba(0, 0, 0, 0)"&&color!=="transparent"){ctx.fillStyle=color;ctx.fillRect(x,y,w,h);}
+ if(!style["background-image"]||style["background-image"]==="none")return true;
+ // Rasterize only an empty, styled rectangle. No DOM screenshots or private text.
+ const div=document.createElementNS("http://www.w3.org/1999/xhtml","div");
+ div.style.width=logicalW+"px";div.style.height=logicalH+"px";div.style.margin="0";div.style.padding="0";
+ for(const [key,val] of Object.entries(style))div.style.setProperty(key,val);
+ const xml='<svg xmlns="http://www.w3.org/2000/svg" width="'+Math.round(w)+'" height="'+Math.round(h)+'" viewBox="0 0 '+logicalW+' '+logicalH+'" preserveAspectRatio="none"><foreignObject width="'+logicalW+'" height="'+logicalH+'">'+new XMLSerializer().serializeToString(div)+'</foreignObject></svg>';
+ try{
+  const img=await pngImageLoad("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(xml),new Map());
+  // A renderer that disallows SVG foreignObject must not taint the final PNG.
+  const trial=document.createElement("canvas");trial.width=Math.round(w);trial.height=Math.round(h);const tc=trial.getContext("2d");
+  tc.drawImage(img,0,0,trial.width,trial.height);
+  if(tc.getImageData(Math.floor(trial.width/2),Math.floor(trial.height/2),1,1).data[3]===0)return false;
+  ctx.drawImage(trial,x,y,w,h);return true;
+ }catch{return false;}
+}
 async function renderMonthPng(model,sourceW,sourceH,token){
  const out=document.createElement("canvas"),W=1400,M=54,BW=W-2*M,top=207;
  const BH=Math.round(BW*cap(sourceH/sourceW,.62,1.55)),H=top+BH+M;
  out.width=W;out.height=H;
- const ctx=out.getContext("2d",{alpha:false}),memo=new Map();
- ctx.fillStyle="#f2eee5";ctx.fillRect(0,0,W,H);
- ctx.fillStyle="#fffcf4";ctx.beginPath();ctx.roundRect(24,24,W-48,H-48,34);ctx.fill();
- ctx.fillStyle="#596a61";ctx.font='600 55px sans-serif';ctx.textAlign="left";ctx.textBaseline="top";
+ const ctx=out.getContext("2d",{alpha:false}),memo=new Map(),theme=monthPngTheme();
+ ctx.fillStyle=theme.outerColor==="rgba(0, 0, 0, 0)"?"#e6eff3":theme.outerColor;ctx.fillRect(0,0,W,H);
+ const outerOK=await monthPngPaintBackground(ctx,theme.body,0,0,W,H,sourceW*W/BW,sourceH*H/BH);
+ if(token!==monthPngVersion)return null;
+ ctx.fillStyle=theme.frame;ctx.beginPath();ctx.roundRect(24,24,W-48,H-48,34);ctx.fill();
+ ctx.strokeStyle=theme.frameEdge;ctx.lineWidth=1.5;ctx.stroke();
+ ctx.fillStyle=theme.heading;ctx.font='600 55px sans-serif';ctx.textAlign="left";ctx.textBaseline="top";
  ctx.fillText(model.year+" / "+String(model.month+1).padStart(2,"0"),M+2,58);
- ctx.fillStyle="#dfdfd1";ctx.fillRect(M+2,140,BW-4,2);
+ ctx.fillStyle=theme.week;ctx.fillRect(M,140,BW,67);
+ ctx.fillStyle=theme.weekEdge;ctx.fillRect(M,140,BW,2);
  const cw=BW/7,ch=BH/6;
  for(const [i,name] of [..."日一二三四五六"].entries()){
-  ctx.fillStyle=i===0||i===6?"#b56562":"#697d73";ctx.font='600 30px sans-serif';ctx.textAlign="center";
+  ctx.fillStyle=theme.weekday[i];ctx.font='600 30px sans-serif';ctx.textAlign="center";
   ctx.fillText(name,M+(i+.5)*cw,160);
  }
+ const paperOK=await monthPngPaintBackground(ctx,theme.paper,M,top,BW,BH,sourceW,sourceH);
+ if(token!==monthPngVersion)return null;
  ctx.textAlign="left";
  for(const [i,x] of model.days.entries()){
-  const px=M+(i%7)*cw,py=top+Math.floor(i/7)*ch;
-  ctx.fillStyle=x.muted?"#f7f4eb":(i%7===0||i%7===6)?"#fff7ef":"#fffdf7";
-  ctx.fillRect(px,py,cw,ch);
-  ctx.strokeStyle="#dfdfd5";ctx.lineWidth=1.75;ctx.strokeRect(px+.5,py+.5,cw,ch);
-  ctx.fillStyle=x.muted?"#a5a39c":x.red?"#bb625f":"#45565b";ctx.font='600 31px sans-serif';ctx.fillText(String(x.day),px+15,py+13);
-  if(x.lunar){ctx.fillStyle=x.muted?"#afaca2":"#777d70";ctx.font='500 17px sans-serif';ctx.textAlign="right";ctx.fillText(x.lunar,px+cw-13,py+20);ctx.textAlign="left";}
+  const px=M+(i%7)*cw,py=top+Math.floor(i/7)*ch,c=theme.cells[i];
+  ctx.save();ctx.globalAlpha=c.opacity;
+  ctx.strokeStyle=c.line;ctx.lineWidth=1.75;ctx.beginPath();
+  if(parseFloat(c.right)>0){ctx.moveTo(px+cw,py);ctx.lineTo(px+cw,py+ch);}
+  if(parseFloat(c.down)>0){ctx.moveTo(px,py+ch);ctx.lineTo(px+cw,py+ch);}ctx.stroke();
+  if(c.today&&c.todayBg!=="rgba(0, 0, 0, 0)"){ctx.fillStyle=c.todayBg;ctx.strokeStyle=c.todayEdge;ctx.beginPath();ctx.arc(px+35,py+32,27,0,Math.PI*2);ctx.fill();ctx.stroke();}
+  ctx.fillStyle=c.ink;ctx.font='600 31px sans-serif';ctx.fillText(String(x.day),px+15,py+13);
+  if(x.lunar){ctx.fillStyle=c.lunar;ctx.font='500 17px sans-serif';ctx.textAlign="right";ctx.fillText(x.lunar,px+cw-13,py+20);ctx.textAlign="left";}
+  ctx.restore();
  }
  const host=make("div","folio"),stage=make("div","page");
  host.inert=true;host.setAttribute("aria-hidden","true");
@@ -655,16 +762,27 @@ async function renderMonthPng(model,sourceW,sourceH,token){
     const sx=pngArtCoordinate(art.pos[0],w-iw),sy=pngArtCoordinate(art.pos[1],h-ih);
     ctx.save();
     try{
-     ctx.translate(M+piece.x*BW/1000,top+piece.y*BH/1000);ctx.rotate(piece.spin*Math.PI/180);
+     ctx.translate(M+piece.x*BW/1000,top+piece.y*BH/1000);ctx.rotate(piece.spin*Math.PI/180);if(piece.mirrorX===true)ctx.scale(-1,1);
      ctx.globalAlpha=art.opacity;ctx.globalCompositeOperation=art.blend==="multiply"?"multiply":"source-over";
-     pngClip(ctx,art.clip,w,h);
-     if(art.bg&&art.bg!=="rgba(0, 0, 0, 0)"&&art.bg!=="transparent"){ctx.fillStyle=art.bg;ctx.fillRect(-w/2,-h/2,w,h);}
-     ctx.drawImage(img,-w/2+sx,-h/2+sy,iw,ih);
+     if(art.repeatRatio){
+      const tileWidth=h*art.repeatRatio;
+      ctx.beginPath();ctx.rect(-w/2,-h/2,w,h);ctx.clip();
+      for(let left=-w/2,n=0;left<w/2&&n<128;left+=tileWidth,n++){
+       const [tw,th]=pngCanvasSize(art,tileWidth,h,img),tx=pngArtCoordinate(art.pos[0],tileWidth-tw),ty=pngArtCoordinate(art.pos[1],h-th);
+       ctx.save();ctx.translate(left+tileWidth/2,0);pngClip(ctx,art.clip,tileWidth,h);
+       if(art.bg&&art.bg!=="rgba(0, 0, 0, 0)"&&art.bg!=="transparent"){ctx.fillStyle=art.bg;ctx.fillRect(-tileWidth/2,-h/2,tileWidth,h);}
+       ctx.drawImage(img,-tileWidth/2+tx,-h/2+ty,tw,th);ctx.restore();
+      }
+     }else{
+      pngClip(ctx,art.clip,w,h);
+      if(art.bg&&art.bg!=="rgba(0, 0, 0, 0)"&&art.bg!=="transparent"){ctx.fillStyle=art.bg;ctx.fillRect(-w/2,-h/2,w,h);}
+      ctx.drawImage(img,-w/2+sx,-h/2+sy,iw,ih);
+     }
     }finally{ctx.restore();}
    }catch{missing++;}
   }
  }finally{ctx.restore();host.remove();}
- return {url:out.toDataURL("image/png"),missing};
+ return {url:out.toDataURL("image/png"),missing,textureFallback:!paperOK||!outerOK};
 }
 monthPngOpen.onclick=async()=>{
  if(view!=="month"||monthPngDialog.open)return;
@@ -680,7 +798,7 @@ monthPngOpen.onclick=async()=>{
   if(!result.url.startsWith("data:image/png;base64,"))throw Error("not a PNG");
   monthPng={url:result.url,filename:"貼貼日曆-"+key.slice(2)+".png"};
   monthPngImage.src=result.url;monthPngImage.hidden=false;
-  $("monthPngStatus").textContent=result.missing?"有 "+result.missing+" 個內建素材目前載不到，預覽沒放入這些素材。":"只有這個月的日期和內建裝飾。";
+  $("monthPngStatus").textContent=result.missing?"有 "+result.missing+" 個內建素材目前載不到，預覽沒放入這些素材。":"只有這個月的日期和內建裝飾。"+(result.textureFallback?" 這個裝置僅能繪製底色，紙紋或背景漸層無法完全顯示。":"");
   monthPngSave.disabled=false;
  }catch{if(token===monthPngVersion)$("monthPngStatus").textContent="無法製作預覽，沒有儲存或傳送任何東西。請關閉後再試。";}
 };
@@ -1473,6 +1591,7 @@ function material(g,i,o={}){
   const a=make("span","chip-art next-art"+(g==="tape"?" next-tape":g==="stamps"?" next-stamp":" release-sticker"));
   a.style.aspectRatio=String(asset.ratio||1);
   a.style.backgroundImage="url("+asset.file+")";
+  if(asset.region){const [x,y,w,h,sw,sh]=asset.region;a.dataset.sprite="true";a.style.setProperty("--sprite-ratio",String(w/h));a.style.backgroundSize=(sw/w*100)+"% "+(sh/h*100)+"%";a.style.backgroundPosition=(sw>w?x/(sw-w)*100:0)+"% "+(sh>h?y/(sh-h)*100:0)+"%";}
   if(asset.form)a.dataset.form=g==="tape"?tapeShape(i):asset.form;
   if(asset.detail)a.dataset.detail="true";
   if(asset.file==="art-approved-washi-sanrio-blue-gingham.webp")a.dataset.previewFocus="ears";
@@ -1792,7 +1911,7 @@ function showTapeLevel(o){
 function sizePiece(el,o){
  el.style.left=(o.x/10)+"%";el.style.top=(o.y/10)+"%";
  el.style.width=o.w+"%";el.style.setProperty("--spin",o.spin+"deg");
- if(o.g==="tape"&&Number.isFinite(o.ratio)&&o.ratio>0){const art=el.querySelector(".piece-core .chip-art");if(art)art.style.aspectRatio=String(o.ratio); }
+ if(o.g==="tape"&&Number.isFinite(o.ratio)&&o.ratio>0){const core=el.querySelector(".piece-core");if(core){if(o.tapeRepeat===true)updateTapeRepeat(core,o);else if(core.firstElementChild)core.firstElementChild.style.aspectRatio=String(o.ratio);}}
  if(snugNote(o)&&noteEm(o)!=null){
   el.dataset.noteReflow="";el.style.setProperty("--note-locked","calc(var(--diary-note-unit, 3.8px) * "+o.noteEm+")");
  }else{delete el.dataset.noteReflow;el.style.removeProperty("--note-locked");}
@@ -1824,7 +1943,7 @@ function tapeLengthGeometry(anchor,direction,delta,r,lines,threshold){
  const minShiftY=direction*sin>=0?anchor.y-25:975-anchor.y;
  const perX=Math.abs(cos)*5,perY=Math.abs(sin)*unit*500/r.height;
  const low=Math.max(5,anchor.w-Math.min(perX>1e-6?minShiftX/perX:Infinity,perY>1e-6?minShiftY/perY:Infinity));
- const high=Math.min(88,anchor.w+Math.min(perX>1e-6?maxShiftX/perX:Infinity,perY>1e-6?maxShiftY/perY:Infinity));
+ const high=Math.min(100,anchor.w+Math.min(perX>1e-6?maxShiftX/perX:Infinity,perY>1e-6?maxShiftY/perY:Infinity));
  let w=cap(anchor.w+direction*delta/unit,Math.min(low,anchor.w),Math.max(high,anchor.w)),guide=null;
  if(Math.abs(cos)>=Math.cos(8*Math.PI/180)&&lines.length){
   const projection=direction*unit*cos;
@@ -1841,7 +1960,7 @@ function tapeLengthGeometry(anchor,direction,delta,r,lines,threshold){
 }
 function resizeTape(o,anchor,direction,delta,r,lines,threshold,show=false){
  const {w,x,y,guide}=tapeLengthGeometry(anchor,direction,delta,r,tapeSnapEnabled?lines:[],threshold);
- Object.assign(o,{w,x,y});if(anchor.tapeThickness>0&&Math.abs(w-anchor.w)>1e-8)o.ratio=(w*r.width/100)/anchor.tapeThickness;
+ Object.assign(o,{w,x,y});if(anchor.tapeThickness>0&&Math.abs(w-anchor.w)>1e-8){o.ratio=cap((w*r.width/100)/anchor.tapeThickness,.15,200);o.tapeRepeat=true;}
  if(show){tapeSnapGuide.hidden=guide===null;if(guide!==null)tapeSnapGuide.style.left=(guide/r.width*100)+"%";}
 }
 function updateInspector(){
@@ -1851,6 +1970,7 @@ function updateInspector(){
  tapeSnap.hidden=!active||!canResizeTape(o);
  if(!tapeSnap.hidden){tapeSnap.textContent="吸齊格線："+(tapeSnapEnabled?"開":"關");setPressed(tapeSnap,tapeSnapEnabled);}
  $("quickLevel").hidden=!active;showTapeLevel(o);
+ $("quickMirror").hidden=!active||!canMirrorPiece(o);setPressed($("quickMirror"),pieceMirrored(o));
  $("quickChange").hidden=!active||!editableExtras.has(o?.g);
  if(o)$("selectedName").textContent=pieceName(o);
  const doc=state(current),order=view==="day"||isMixed(doc)?layerRows(doc).map(r=>r.o):doc.pieces;
@@ -1965,15 +2085,39 @@ $("placedActionCopy").onclick=()=>{
  const entry=placedAction;placedActions.close();
  if(entry?.key===current)duplicatePieces([entry.id]);
 };
+function placedArtwork(o){
+  const artwork=material(o.g,o.i,o);
+  return artwork;
+}
+function tapeRatioOf(art){
+ const parts=String(art.style.aspectRatio||"6").split("/").map(Number);const r=parts[0]/(parts[1]||1);
+ return Number.isFinite(r)&&r>0?r:6;
+}
+function updateTapeRepeat(core,o){
+ let root=core.firstElementChild;
+ if(!root?.classList.contains("tape-repeat-art")){
+  const original=placedArtwork(o),base=tapeRatioOf(original);
+  root=make("span","chip-art tape-repeat-art");root.dataset.tileRatio=String(base);
+  root.style.cssText="display:flex;align-items:stretch;justify-content:flex-start;overflow:hidden;background:none;max-height:none;pointer-events:none;gap:0";
+  // Generate from original catalogue art, not the already distorted element.
+  root.append(original);core.replaceChildren(root);
+ }
+ const base=+root.dataset.tileRatio,outer=cap(o.ratio,.15,200),tileWidth=base/outer*100,count=Math.max(1,Math.min(128,Math.ceil(outer/base)));
+ root.style.aspectRatio=String(outer);
+ while(root.children.length>count)root.lastElementChild.remove();
+ while(root.children.length<count)root.append(placedArtwork(o));
+ for(const tile of root.children){tile.style.width=tileWidth+"%";tile.style.maxWidth="none";tile.style.flex="0 0 "+tileWidth+"%";tile.style.height="100%";tile.style.margin="0";tile.style.maxHeight="none";tile.style.boxSizing="border-box";}
+}
 function renderDecor(){
  const display=state(current).pieces.map(o=>{
   const b=make("div","piece"+(o.id===selected?" selected":"")+(o.g==="tape"?" piece-tape":""));
   if(o.g==="photos"&&o.videoId)b.classList.add("video-piece");b.dataset.piece=o.id;b.dataset.positionLocked=String(positionLocked(o));b.dataset.edge=o.y<170?"top":o.x>800?"right":"";
   sizePiece(b,o);
   const core=make("button","piece-core");core.type="button";
+  if(pieceMirrored(o))core.style.transform="scaleX(-1)";
   core.tabIndex=(mode==="decor"&&!positionLocked(o)||mode==="browse"&&o.videoId)?0:-1;core.setAttribute("aria-label",(mode==="browse"&&o.videoId?"播放":"編輯已貼的")+pieceName(o));
-  core.append(material(o.g,o.i,o));
-  if(o.g==="tape"&&Number.isFinite(o.ratio)&&o.ratio>0)core.firstElementChild.style.aspectRatio=String(o.ratio);
+  core.append(placedArtwork(o));
+  if(o.g==="tape"&&Number.isFinite(o.ratio)&&o.ratio>0){if(o.tapeRepeat===true)updateTapeRepeat(core,o);else core.firstElementChild.style.aspectRatio=String(o.ratio);}
   core.setAttribute("aria-haspopup","dialog");core.setAttribute("aria-keyshortcuts","Shift+F10");
   core.addEventListener("keydown",e=>{
    if(mode!=="decor"||(e.key!=="ContextMenu"&&!(e.shiftKey&&e.key==="F10")))return;
@@ -2075,7 +2219,7 @@ page.addEventListener("pointermove",e=>{
  if(!g.changed){remember();g.changed=true;}
  g.o.x=cap(g.anchor.x+(edit.dx||0)/g.bounds.width*1000,24,976);
  g.o.y=cap(g.anchor.y+(edit.dy||0)/g.bounds.height*1000,25,975);
- g.o.w=cap(g.anchor.w*edit.ratio,5,88);
+ g.o.w=cap(g.anchor.w*edit.ratio,5,g.o.g==="tape"?100:88);
  if(g.anchor.noteEm!=null)g.o.noteEm=cap(g.anchor.noteEm*g.o.w/g.anchor.w,.2,25);
  g.o.spin=((g.anchor.spin+edit.turn)%360+360)%360;
  if(d||g.handle){
@@ -2109,12 +2253,19 @@ function straightenPiece(){
  textStatus("已擺正，位置和大小不變。");
 }
 $("quickLevel").onclick=$("levelBelow").onclick=straightenPiece;
+ $("quickMirror").onclick=()=>{
+  const o=state(current).pieces.find(p=>p.id===selected);
+  if(mode!=="decor"||positionLocked(o)||!canMirrorPiece(o))return;
+  const mirror=!pieceMirrored(o);
+  remember();if(mirror)o.mirrorX=true;else delete o.mirrorX;renderDecor();
+  if(safe())textStatus(mirror?"已左右翻轉，位置及大小不變。":"已翻回原方向。");
+ };
 function pieceEdit(fn){
  const data=state(current),idx=data.pieces.findIndex(x=>x.id===selected);if(idx<0)return;
  if(positionLocked(data.pieces[idx]))return;
  remember();fn(data.pieces[idx],data.pieces,idx);renderDecor();safe();
 }
-const scaleSticker=(o,ratio)=>{const w=cap(o.w*ratio,5,88),em=noteEm(o);if(em!=null)o.noteEm=cap(em*w/o.w,.2,25);o.w=w;};
+const scaleSticker=(o,ratio)=>{const w=cap(o.w*ratio,5,o.g==="tape"?100:88),em=noteEm(o);if(em!=null)o.noteEm=cap(em*w/o.w,.2,25);o.w=w;};
 $("smaller").onclick=()=>pieceEdit(o=>scaleSticker(o,.82));
 $("bigger").onclick=()=>pieceEdit(o=>scaleSticker(o,1.22));
 $("rotate").onclick=()=>pieceEdit(o=>o.spin=(o.spin+15)%360);
@@ -2376,6 +2527,9 @@ function backupTemplateImport(rows,apply=false){
     for(const k of ["color","noteEm","ratio","bloom"])if(Object.hasOwn(p,k)){
      if(typeof p[k]!=="number"||!Number.isFinite(p[k])||Math.abs(p[k])>10000)throw Error("piece");copy[k]=p[k];
     }
+    if(Object.hasOwn(p,"tapeRepeat")){if(p.g!=="tape"||typeof p.tapeRepeat!=="boolean")throw Error("piece");copy.tapeRepeat=p.tapeRepeat;}
+    if(Object.hasOwn(p,"mirrorX")){if(typeof p.mirrorX!=="boolean")throw Error("piece");copy.mirrorX=p.mirrorX;}
+    if(Object.hasOwn(p,"underText")){if(typeof p.underText!=="boolean")throw Error("piece");copy.underText=p.underText;}
     if(Object.hasOwn(p,"noteManual")){
      if(typeof p.noteManual!=="boolean")throw Error("piece");copy.noteManual=p.noteManual;
     }
@@ -2398,7 +2552,7 @@ function backupTemplateImport(rows,apply=false){
   return (apply?" 新增 ":" 可新增 ")+add+" 組。"+(keep?" 同組保留此裝置原有的 "+keep+" 組。":"")+(skip?" 組合數量或空間不足，略過 "+skip+" 組。":"");
  }catch{return apply?" 紙頁匯入已完成；組合未寫入，此裝置原有組合不變。":" 目前無法讀取此裝置的組合，將略過組合匯入。";}
 }
-function pickedGroupPieces(){const doc=state(current);return (isMixed(doc)?stackRows(doc).filter(r=>r.type==="piece").map(r=>r.o):doc.pieces).filter(p=>managePicked.has(p.id));}
+function pickedGroupPieces(){const doc=state(current);return stackRows(doc).filter(r=>r.type==="piece").map(r=>r.o).filter(p=>managePicked.has(p.id));}
 function groupSnapshot(o){
  const item=JSON.parse(JSON.stringify(o));delete item.id;delete item.locked;delete item.inkStack;return item;
 }
@@ -2491,11 +2645,13 @@ function canLayoutPiece(p){
   (p.g==="notes"?!!papers[p.i]&&papers[p.i][1]!=="bare":!p.text);
 }
 function layoutSnapshot(doc){
- const ordered=isMixed(doc)?stackRows(doc).filter(r=>r.type==="piece").map(r=>r.o):doc.pieces;
+ const ordered=stackRows(doc).filter(r=>r.type==="piece").map(r=>r.o);
  return ordered.filter(canLayoutPiece).map(p=>{
   // Copy only known layout properties. User-entered text, photo metadata and locks are intentionally not copied.
   const item={g:p.g,i:p.i,x:p.x,y:p.y,w:p.w,spin:p.spin};
-  if(p.g==="tape"&&Number.isFinite(p.ratio)&&p.ratio>0)item.ratio=p.ratio;
+  if(pieceMirrored(p))item.mirrorX=true;
+  if(typeof p.underText==="boolean")item.underText=p.underText;
+  if(p.g==="tape"&&Number.isFinite(p.ratio)&&p.ratio>0){item.ratio=p.ratio;if(p.tapeRepeat===true)item.tapeRepeat=true;}
   for(const k of ["color","bloom"])if(typeof p[k]==="number"&&Number.isFinite(p[k]))item[k]=p[k];
   if(p.g==="notes"){
    item.fit="pad";item.text="";
@@ -2606,7 +2762,8 @@ function renderManager(){
  if(!data.length){list.replaceChildren(make("li","manage-empty","這一頁還沒貼素材。"));return;}
  list.replaceChildren(...[...data].reverse().map(o=>{
   const row=make("li","manage-row"),choose=make("button","manage-choose"),thumb=make("span","manage-thumb"),removeButton=make("button","manage-delete","撕下");
-  choose.type=removeButton.type="button";thumb.append(material(o.g,o.i,o));
+  choose.type=removeButton.type="button";const thumbnail=material(o.g,o.i,o);
+  if(pieceMirrored(o))thumbnail.style.transform="scaleX(-1)";thumb.append(thumbnail);
   choose.append(thumb,make("span",null,pieceName(o)));choose.setAttribute("aria-label","選取 "+pieceName(o));setPressed(choose,o.id===selected);
   choose.onclick=()=>{selectPiece(o.id);};
   if(manageMulti){

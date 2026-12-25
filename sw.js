@@ -2,9 +2,15 @@
 // Use the legacy script URL, but never touch another GitHub Pages app's caches.
 const scope = new URL(self.registration.scope);
 const prefix = "tychen-daily-journal-pwa:" + scope.origin + scope.pathname + ":";
-const VERSION = "v0.80-catalog-backup";
+const VERSION = "v0.83-character-order";
 const CACHE = prefix + VERSION;
 const files = [
+  "art-v82-sticker-sheet-01.webp",
+  "art-v82-sticker-sheet-02.webp",
+  "art-v82-sticker-sheet-03.webp",
+  "art-v82-sticker-sheet-04.webp",
+  "art-v82-sticker-sheet-05.webp",
+
   "font-girl.woff2",
   "font-thin.woff2",
   "font-casual.woff2",
