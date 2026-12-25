@@ -3184,11 +3184,11 @@ showDate();setMode("browse");
  };
 }
 
-// v0.85 Back navigation. Browser history contains only a marker.
+// v0.86 Back navigation. Browser history contains only a marker and depth.
 // All actual page state stays in the existing in-memory editor.
 (()=>{
- const marker="__tingDiaryBack85";
- let removing=false,modalOrder=[];
+ const marker="__tingDiaryBack86",token=Math.random().toString(36).slice(2);
+ let removing=false,modalOrder=[],handling=false,activeDepth=0;
  const dirty=new WeakSet();
  const draftDialogs=new Set(["editMaterial","googleEditor","groupSaveDialog"]);
  function modals(){
@@ -3200,16 +3200,29 @@ showDate();setMode("browse");
  function innerDetails(dialog){
   return [...dialog.querySelectorAll("details[open]")].filter(d=>!d.closest("[hidden],details:not([open])")).at(-1);
  }
- function hasLayer(){
-  return modals().length>0||view!=="month"||mode!=="browse";
+function depth(){
+ let n=view==="month"?0:Math.max(1,diaryRouteTrail.length);
+ if(!journalOnly&&mode!=="browse"){
+  n++;
+  if(mode==="decor")n+=Number(!!materialPreviewChoice)+Number(!!chosen)+Number(!!manageMulti)+Number(!!selected)+Number(!!manageOpen);
+  if(mode==="ink")n+=Number(!!writingZoom)+Number(!!$("inkSettings").open)+Number(inkSet.size>0)+Number(inkTask!=="draw");
  }
- function syncBack(){
-  if(removing)return;
-  const marked=window.history.state?.[marker]===true;
-  if(hasLayer()&&!marked){
-   try{window.history.pushState({...window.history.state,[marker]:true},"",location.href);}catch{}
-  }else if(!hasLayer()&&marked){removing=true;window.history.back();}
+ const dialogs=modals();
+ n+=dialogs.length;
+ for(const d of dialogs)if(d.id==="diarySettings"){
+  n+=[...d.querySelectorAll("details[open]")].filter(x=>!x.closest("[hidden],details:not([open])")).length;
+  if(!$("backupPreview").hidden)n++;
  }
+ return n;
+}
+function historyDepth(){const s=window.history.state;return s?.[marker]===token&&Number.isSafeInteger(s.backDepth)?s.backDepth:0;}
+function goDepth(delta){if(delta){removing=true;window.history.go(delta);}}
+function syncBack(){
+ if(removing||handling)return;
+ const want=depth(),current=historyDepth();activeDepth=current;
+ if(want<current){goDepth(want-current);return;}
+ for(let level=current+1;level<=want;level++){window.history.pushState({...window.history.state,[marker]:token,backDepth:level},'',location.href);activeDepth=level;}
+}
  function cancelModal(d){
   // Dispatch the same cancellable event as native Back/Escape so the photo,
   // video and typing editors retain their original cleanup/commit handlers.
@@ -3264,10 +3277,13 @@ showDate();setMode("browse");
   if(e.target.tagName==="DIALOG"&&!e.target.open){dirty.delete(e.target);modalOrder=modalOrder.filter(d=>d!==e.target);}
   syncBack();
  },true);
- window.addEventListener("popstate",()=>{
-  if(removing){removing=false;syncBack();return;}
-  if(hasLayer())closeTop();
-  syncBack();
+window.addEventListener('popstate',()=>{
+ const landed=historyDepth(),prior=activeDepth;activeDepth=landed;
+ if(removing){removing=false;syncBack();return;}
+ if(landed>=prior){syncBack();return;}
+ handling=true;try{if(depth())closeTop();}finally{handling=false;}
+ const want=depth();if(want>landed&&want<=prior){goDepth(want-landed);return;}
+ syncBack();
  });
  new MutationObserver(syncBack).observe(document.body,{
   subtree:true,childList:true,attributes:true,attributeFilter:["open","hidden","data-mode","data-view","aria-pressed"]
