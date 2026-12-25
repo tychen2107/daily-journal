@@ -487,7 +487,28 @@ window.addEventListener("diary-official-holidays",()=>{
  if(view==="month"){renderGrid();renderGoogleEvents();}
  else paintDayHoliday(false);
 });
+// Record page transitions only, not edits or personal content.
+let diaryRouteTrail=[], diaryLastRoute=null, diaryRestoringRoute=false;
+function diaryRecordRoute(){
+ const next={kind:view==="month"?"month":journalOnly?"journal":"day",date:+date};
+ const prev=diaryLastRoute;
+ if(prev&&prev.kind!==next.kind&&!diaryRestoringRoute){
+  if(next.kind==="month")diaryRouteTrail=[];
+  else if(diaryRouteTrail.at(-1)?.kind===next.kind)diaryRouteTrail.pop();
+  else diaryRouteTrail.push(prev);
+ }
+ diaryLastRoute=next;
+}
+function diaryReturnRoute(){
+ const previous=diaryRouteTrail.pop()||{kind:"month",date:+date};
+ diaryRestoringRoute=true;
+ try{
+  setMode("browse");date=new Date(previous.date);view=previous.kind==="month"?"month":"day";
+  journalOnly=previous.kind==="journal";showDate();
+ }finally{diaryRestoringRoute=false;}
+}
 function showDate(){
+ diaryRecordRoute();
  closeMaterialPreview();closeWritingZoom();
  manageOpen=false;resetMulti();clearInkSelection();if($("editMaterial").open)$("editMaterial").close();
  date=new Date(date.getFullYear(),date.getMonth(),date.getDate(),12);current=pageKey();selected=null;chosen=null;stroke=null;endGesture();
@@ -3162,3 +3183,95 @@ showDate();setMode("browse");
   finally{setBusy(false);}
  };
 }
+
+// v0.85 Back navigation. Browser history contains only a marker.
+// All actual page state stays in the existing in-memory editor.
+(()=>{
+ const marker="__tingDiaryBack85";
+ let removing=false,modalOrder=[];
+ const dirty=new WeakSet();
+ const draftDialogs=new Set(["editMaterial","googleEditor","groupSaveDialog"]);
+ function modals(){
+  const open=[...document.querySelectorAll("dialog[open]")];
+  modalOrder=modalOrder.filter(d=>open.includes(d));
+  modalOrder.push(...open.filter(d=>!modalOrder.includes(d)));
+  return modalOrder;
+ }
+ function innerDetails(dialog){
+  return [...dialog.querySelectorAll("details[open]")].filter(d=>!d.closest("[hidden],details:not([open])")).at(-1);
+ }
+ function hasLayer(){
+  return modals().length>0||view!=="month"||mode!=="browse";
+ }
+ function syncBack(){
+  if(removing)return;
+  const marked=window.history.state?.[marker]===true;
+  if(hasLayer()&&!marked){
+   try{window.history.pushState({...window.history.state,[marker]:true},"",location.href);}catch{}
+  }else if(!hasLayer()&&marked){removing=true;window.history.back();}
+ }
+ function cancelModal(d){
+  // Dispatch the same cancellable event as native Back/Escape so the photo,
+  // video and typing editors retain their original cleanup/commit handlers.
+  if(d.dispatchEvent(new Event("cancel",{cancelable:true}))&&d.open)d.close();
+ }
+ function closeTop(){
+  const d=modals().at(-1);
+  if(d){cancelModal(d);return;}
+  // Never abandon a pointer stroke, eraser job or drag mid-gesture.
+  if(stroke||erasing||inkDrag||gesture)return;
+  if(!journalOnly&&mode==="decor"){
+   if(materialPreviewChoice){closeMaterialPreview(true,true);return;}
+   if(chosen){chosen=null;renderSwatches();renderDecor();textStatus(guides.decor);return;}
+   if(manageMulti){resetMulti();renderManager();return;}
+   if(selected){selected=null;renderDecor();renderSwatches();return;}
+   if(manageOpen){$("manageClose").click();return;}
+   // The original setMode keeps text drafts in the hidden composer.
+   // Do not clear the fields when navigating back.
+  }
+  if(!journalOnly&&mode==="ink"){
+   if(writingZoom){closeWritingZoom(true);return;}
+   if($("inkSettings").open){$("inkSettings").open=false;return;}
+   if(inkSet.size){clearInkSelection();renderInk();renderBrush();return;}
+   if(inkTask!=="draw"){steerInk("draw");return;}
+  }
+  if(!journalOnly&&mode!=="browse"){setMode("browse");return;}
+  if(view!=="month")diaryReturnRoute();
+ }
+ document.addEventListener("input",e=>{
+  const d=e.target.closest?.("dialog[open]");
+  if(d&&draftDialogs.has(d.id))dirty.add(d);
+ },true);
+ document.addEventListener("change",e=>{
+  const d=e.target.closest?.("dialog[open]");
+  if(d&&draftDialogs.has(d.id))dirty.add(d);
+ },true);
+ document.addEventListener("cancel",e=>{
+  const d=e.target;
+  if(d.tagName!=="DIALOG")return;
+  if(d.id==="diarySettings"){
+   // An import in progress must finish; otherwise cancel its review first.
+   if(!$("backupPreview").hidden){
+    e.preventDefault();if(!$("backupCancel").disabled)$("backupCancel").click();return;
+   }
+   const detail=innerDetails(d);
+   if(detail){e.preventDefault();detail.open=false;detail.querySelector("summary")?.focus({preventScroll:true});return;}
+   if($("backupCancel").disabled){e.preventDefault();return;}
+  }
+  if(dirty.has(d)&&!confirm("尚有未儲存的內容，確定要返回？"))e.preventDefault();
+ },true);
+ document.addEventListener("close",e=>{
+  if(e.target.tagName==="DIALOG"&&!e.target.open){dirty.delete(e.target);modalOrder=modalOrder.filter(d=>d!==e.target);}
+  syncBack();
+ },true);
+ window.addEventListener("popstate",()=>{
+  if(removing){removing=false;syncBack();return;}
+  if(hasLayer())closeTop();
+  syncBack();
+ });
+ new MutationObserver(syncBack).observe(document.body,{
+  subtree:true,childList:true,attributes:true,attributeFilter:["open","hidden","data-mode","data-view","aria-pressed"]
+ });
+ window.addEventListener("pageshow",syncBack);
+ syncBack();
+})();
